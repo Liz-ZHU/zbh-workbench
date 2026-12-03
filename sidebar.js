@@ -121,6 +121,11 @@ document.addEventListener('click',event=>{
  function scrollTopEdge(root){
   return root===document.scrollingElement?masthead.offsetHeight:root.getBoundingClientRect().top+root.clientTop;
  }
+ function directoryTopEdge(root,directory){
+  const inset=directory?parseFloat(getComputedStyle(directory).insetBlockStart)||0:0;
+  const edge=scrollTopEdge(root);
+  return root===document.scrollingElement?Math.max(edge,inset):edge+inset;
+ }
  function select(directory,current){
   directory.querySelectorAll('a[href^="#"]').forEach(link=>{
    if(link===current)link.setAttribute('aria-current','location');
@@ -131,7 +136,7 @@ document.addEventListener('click',event=>{
   for(const directory of directories){
    if(!directory.getClientRects().length)continue;
    const root=scrollRoot(directory),nav=directory.getBoundingClientRect();
-   directory.toggleAttribute('data-wb-scrolled',nav.top<=scrollTopEdge(root)+1&&root.scrollTop>1);
+   directory.toggleAttribute('data-wb-scrolled',nav.top<=directoryTopEdge(root,directory)+1&&root.scrollTop>1);
    if(destination?.directory===directory)continue;
    const anchors=[...directory.querySelectorAll('a[href^="#"]')].map(link=>{
     const target=document.getElementById(link.hash.slice(1));
@@ -145,7 +150,7 @@ document.addEventListener('click',event=>{
  }
  function scrollToSection(target,directory){
   const root=scrollRoot(directory||target),start=root.scrollTop;
-  const offset=scrollTopEdge(root)+(directory?.offsetHeight||0)+12;
+  const offset=directoryTopEdge(root,directory)+(directory?.offsetHeight||0)+12;
   const goal=Math.min(root.scrollHeight-root.clientHeight,Math.max(0,start+target.getBoundingClientRect().top-offset));
   target.setAttribute('tabindex','-1');
   target.focus({preventScroll:true});

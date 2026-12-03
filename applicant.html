@@ -35,9 +35,9 @@
 .application-switch{display:flex;flex-wrap:wrap;gap:var(--wb-action-gap);margin:0 0 var(--wb-title-gap)}
 .application-switch a{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:8px;color:var(--wb-heading);text-decoration:none;font-size:13px}
 .application-switch a:hover,.application-switch a[aria-current="page"]{background:var(--wb-selection);color:var(--wb-brand)}
-</style><meta name="robots" content="noindex"><script src="./demo-bootstrap.js"></script><link rel="stylesheet" href="./sidebar.css"><script src="./sidebar.js" defer></script></head>
-<body class="workbench-ui"><div class="shell sidebar-layout" data-sidebar-role="applicant"><header class="workbench-masthead"><span class="workbench-wordmark" role="img" aria-label="国泰君安期货"></span><h1 class="workbench-name">总办会工作台 · 演示版</h1><p id="identity"></p></header><nav><a class="on" href="./applicant.html" aria-label="事项申报"><span class="sidebar-link-label">事项申报</span><span data-sidebar-count="applicant-projects" data-sidebar-include="applicant-drafts" hidden></span></a><a href="./query.html" aria-label="申请查阅"><span class="sidebar-link-label">申请查阅</span><span data-sidebar-count="applicant-lookup" hidden></span></a><button id="logout">退出登录</button></nav><main><div class="form-view-toolbar"><h2 id="pageTitle" class="wb-page-title">事项申报</h2><button id="new" class="primary" type="button" disabled>新建</button><button id="backToApplications" class="wb-list-back" type="button" hidden><span aria-hidden="true">←</span>返回列表</button></div><p id="withdrawMessage" class="message" role="status" hidden></p><div id="applicationLayout" class="layout single-pane"><section id="applicationList" class="card"><div class="application-switch" role="group" aria-label="申报列表"><a id="submittedApplications" href="./applicant.html" aria-current="page">我的申报 <span data-sidebar-count="applicant-projects" data-sidebar-include="applicant-drafts" hidden></span></a><a id="draftApplications" href="./applicant.html?tab=drafts">草稿 <span data-sidebar-count="applicant-drafts" hidden></span></a></div><div class="toolbar"><input id="search" type="search" aria-label="搜索议题名称或汇报人" placeholder="输入议题名称或汇报人，多个关键词用空格分隔"></div><div id="projectList" data-notice-list="applicant-projects"></div></section><div id="detail" class="workspace-detail wb-list-detail" hidden><nav class="wb-section-nav" aria-label="事项申报章节" data-wb-directory><a href="#applicationFields">事项申报表</a><a href="#applicationProgress">申报进度</a></nav><section class="card" id="applicationFields"><div class="toolbar"><h3 id="formTitle" tabindex="-1" style="flex:1">事项申报表</h3><button id="withdraw" type="button" hidden>撤回申报</button></div><div class="line"><label for="date">申报日期 <span class="required">*</span></label><input id="date" type="date" required></div><div class="line"><label for="title">议题名称 <span class="required">*</span></label><input id="title" placeholder="关于……的议题" required></div><div class="line"><label id="reportingFieldsLabel" for="presenter">汇报人、列席人及汇报时长 <span class="required">*</span></label><div class="triple" role="group" aria-labelledby="reportingFieldsLabel"><input id="presenter" aria-label="汇报人" placeholder="汇报人" required><input id="attendees" aria-label="列席人" placeholder="列席人（没有可填无）" required><input id="duration" aria-label="汇报时长（分钟）" type="number" min="1" step="1" placeholder="时长（分钟）" required></div></div><div class="line"><label for="details">上会背景、议题内容 <span class="required">*</span></label><div class="agenda-example-field"><textarea id="details" required placeholder="1. 用通俗易懂的语言描述上会背景与缘由；&#10;2. 对上会材料内容进行简要说明。"></textarea><button type="button" id="openAgendaExample" aria-haspopup="dialog">查看填写样例</button></div></div><div class="line"><label>议题及附件 <span class="required">*</span></label><div><button id="chooseFiles" type="button">选择文件</button><input id="files" type="file" multiple accept=".html,.htm,.doc,.docx,.ppt,.pptx,.pdf" hidden aria-describedby="uploadFormats"><div id="fileNames"></div><div id="uploadFormats" class="upload-format-line"><span>支持文件格式：HTML、HTM、DOC、DOCX、PPT、PPTX、PDF。</span><button id="formatRequirements" type="button" aria-haspopup="dialog" aria-controls="formatDialog">格式要求 <span aria-hidden="true">▾</span></button></div><div id="materialHistory" class="material-history"></div></div></div><div class="line"><div class="note-label"><label for="note">备注 <span class="required">*</span></label><p id="noteHint" class="note-hint">填写已征询部门的意见，避免影响流程推进</p></div><textarea id="note" required aria-describedby="noteHint" placeholder="1.原则上所有上会议题都应征询合规部门意见&#10;2.如事项涉及其他部门，请做前置征询，并在此标注相关部门意见"></textarea></div><div class="line"><label for="urgency">紧急程度</label><div class="select-field"><select id="urgency"><option>普通</option><option>紧急</option><option>特急</option></select></div></div><section id="applicationTransfer" aria-labelledby="applicationTransferTitle"><h3 id="applicationTransferTitle">相关部门意向征集 <span class="required" aria-hidden="true">*</span></h3>
-<p class="form-guidance note-hint">已备注征询过的部门，无需重复征询，若不确定需征集的部门，请联系陈晓宁</p>
+</style><meta name="robots" content="noindex"><script src="./demo-bootstrap.js"></script><link rel="stylesheet" href="./sidebar.css?v=workbench-controls"><script src="./sidebar.js?v=workbench-controls" defer></script></head>
+<body class="workbench-ui"><div class="shell sidebar-layout" data-sidebar-role="applicant"><header class="workbench-masthead"><span class="workbench-wordmark" role="img" aria-label="国泰君安期货"></span><h1 class="workbench-name">总办会工作台 · 演示版</h1><p id="identity"></p><button id="logout" type="button">退出登录</button></header><nav><a class="on" href="./applicant.html" aria-label="事项申报"><span class="sidebar-link-label">事项申报</span><span data-sidebar-count="applicant-projects" data-sidebar-include="applicant-drafts" hidden></span></a><a href="./query.html" aria-label="申请查阅"><span class="sidebar-link-label">申请查阅</span><span data-sidebar-count="applicant-lookup" hidden></span></a></nav><main><div class="form-view-toolbar wb-return-toolbar"><h2 id="pageTitle" class="wb-page-title">事项申报</h2><button id="new" class="primary" type="button" disabled>新建</button><button id="backToApplications" class="wb-list-back" type="button" hidden><span aria-hidden="true">←</span>返回列表</button></div><p id="withdrawMessage" class="message" role="status" hidden></p><div id="applicationLayout" class="layout single-pane"><section id="applicationList" class="card"><div class="application-switch" role="group" aria-label="申报列表"><a id="submittedApplications" href="./applicant.html" aria-current="page">我的申报 <span data-sidebar-count="applicant-projects" data-sidebar-include="applicant-drafts" hidden></span></a><a id="draftApplications" href="./applicant.html?tab=drafts">草稿 <span data-sidebar-count="applicant-drafts" hidden></span></a></div><div class="toolbar"><input id="search" type="search" aria-label="搜索议题名称或汇报人" placeholder="输入议题名称或汇报人，多个关键词用空格分隔"></div><div id="projectList" data-notice-list="applicant-projects"></div></section><div id="detail" class="workspace-detail wb-list-detail" hidden><nav class="wb-section-nav" aria-label="事项申报章节" data-wb-directory><a href="#applicationFields">事项申报表</a><a href="#applicationProgress">申报进度</a></nav><section class="card" id="applicationFields"><div class="toolbar"><h3 id="formTitle" tabindex="-1" style="flex:1">事项申报表</h3><button id="withdraw" type="button" hidden>撤回申报</button></div><div class="line"><label for="date">申报日期 <span class="required">*</span></label><input id="date" type="date" required></div><div class="line"><label for="title">议题名称 <span class="required">*</span></label><input id="title" placeholder="关于……的议题" required></div><div class="line"><label id="reportingFieldsLabel" for="presenter">汇报人、列席人及汇报时长 <span class="required">*</span></label><div class="triple" role="group" aria-labelledby="reportingFieldsLabel"><input id="presenter" aria-label="汇报人" placeholder="汇报人" required><input id="attendees" aria-label="列席人" placeholder="列席人（没有可填无）" required><input id="duration" aria-label="汇报时长（分钟）" type="number" min="1" step="1" placeholder="时长（分钟）" required></div></div><div class="line"><label for="details">上会背景、议题内容 <span class="required">*</span></label><div class="agenda-example-field"><textarea id="details" required placeholder="1. 用通俗易懂的语言描述上会背景与缘由；&#10;2. 对上会材料内容进行简要说明。"></textarea><button type="button" id="openAgendaExample" aria-haspopup="dialog">查看填写样例</button></div></div><div class="line"><label>议题及附件 <span class="required">*</span></label><div><button id="chooseFiles" type="button">选择文件</button><input id="files" type="file" multiple accept=".html,.htm,.doc,.docx,.ppt,.pptx,.pdf" hidden aria-describedby="uploadFormats"><div id="fileNames"></div><div id="uploadFormats" class="upload-format-line"><span>支持文件格式：HTML、HTM、DOC、DOCX、PPT、PPTX、PDF。</span><button id="formatRequirements" type="button" aria-haspopup="dialog" aria-controls="formatDialog">格式要求 <span aria-hidden="true">▾</span></button></div><div id="materialHistory" class="material-history"></div></div></div><div class="line"><div class="note-label"><label for="note">备注 <span class="required">*</span></label><p id="noteHint" class="note-hint">填写已征询部门的意见，避免影响流程推进</p></div><textarea id="note" required aria-describedby="noteHint" placeholder="1.原则上所有上会议题都应征询合规部门意见&#10;2.如事项涉及其他部门，请做前置征询，并在此标注相关部门意见"></textarea></div><div class="line"><label for="urgency">紧急程度</label><div class="select-field"><select id="urgency"><option>普通</option><option>紧急</option><option>特急</option></select></div></div><section id="applicationTransfer" aria-labelledby="applicationTransferTitle"><h3 id="applicationTransferTitle">相关部门意向征集 <span class="required" aria-hidden="true">*</span></h3>
+<p class="form-guidance note-hint">（1）已备注征询过的部门，无需重复征询，若不确定需征集的部门，请微信联系陈晓宁。<br>（2）若部门意见已收齐，请选择「征集完毕」并提交审核。</p>
 <p id="transferRetryHint" class="note-hint" role="status" hidden></p>
 <div id="departments" role="group" aria-labelledby="applicationTransferTitle"></div><div id="transferList"></div></section>
 <div class="actions" id="applicationActions"><button id="save" type="button">保存草稿</button><button id="submit" class="primary" type="button">提交</button><button id="deleteDraft" class="danger" type="button" hidden>删除</button></div></section><section class="card" id="applicationProgress"><div class="toolbar"><h3>申报进度</h3><span id="status" class="status"></span></div><ol id="progress" class="application-timeline" aria-label="申报流程"></ol><p id="returnReason" class="return-reason"></p><details data-wb-reveal><summary>历史记录</summary><div id="history"></div></details></section><p id="message" class="message" role="status"></p></div></div></main></div>
@@ -45,6 +45,11 @@
 <h3 id="agendaExampleTitle">上会背景、议题内容样例</h3>
 <img src="./agenda-content-example.png" alt="三条填写样例，分别介绍办公设备报修、办公物品领用和档案抽查的上会背景。" width="1320" height="954" loading="lazy">
 <form method="dialog" class="actions"><button type="submit">关闭</button></form>
+</dialog>
+<dialog id="applicationMissingDialog" class="format-dialog" aria-labelledby="applicationMissingTitle" aria-describedby="applicationMissingFields">
+<h3 id="applicationMissingTitle">请补充以下申报信息</h3>
+<ul id="applicationMissingFields"></ul>
+<form method="dialog" class="actions"><button type="submit" class="primary" autofocus>返回填写</button></form>
 </dialog>
 <dialog id="formatDialog" class="format-dialog" aria-labelledby="formatTitle">
 <h3 id="formatTitle" tabindex="-1" autofocus>材料格式要求</h3>
@@ -172,7 +177,9 @@ function renderDetail(){
   return '<label class="check"><input type="checkbox" data-collect-department value="'+esc(name)+'"'+(checked?' checked':'')+(!editable||waiting?' disabled':'')+'><span>'+esc(name)+(reviewer?' · '+esc(reviewer):'')+'</span></label>';
  }).join('')+'<label class="check"><input id="collectionComplete" type="checkbox"'+
   ((editable?selected.draftCollectionComplete:selected.collectionComplete)?' checked':'')+(!editable||waiting?' disabled':'')+'><span>征集完毕</span></label>';
- const line=item=>'<div class="row"><strong>'+esc(item.name)+'</strong> · '+esc(item.result||(item.cancelled?'已撤回':'待回复'))+(item.person?' · '+esc(item.person):'')+(item.comment?'<br>'+esc(item.comment):'')+'</div>';
+ const line=item=>'<div class="row transfer-record"><div><strong>'+esc(item.name)+'</strong> · '+esc(item.result||(item.cancelled?'已撤回':'待回复'))+
+  (item.person?' · '+esc(item.person):'')+'</div>'+(item.comment?'<div class="transfer-comment">'+esc(item.comment)+'</div>':'')+
+  '<div class="transfer-round">系统转阅·第 '+(Number(item.round||0)+1)+' 轮</div></div>';
  $('transferList').innerHTML=active.map(line).join('')+(previous.length?'<details><summary>历史转阅意见</summary>'+previous.map(line).join('')+'</details>':'');
  renderApplicationProgress($('progress'),selected);
  $('returnReason').classList.toggle('return-reason',status==='退回待补充');
@@ -261,15 +268,32 @@ $('backToApplications').onclick=()=>{
  renderDetail();renderList();
  $('new').focus();
 };
+const requiredApplicationFields={
+ date:'申报日期',title:'议题名称',presenter:'汇报人',attendees:'列席人',duration:'汇报时长（大于 0 的整数）',
+ details:'上会背景、议题内容',note:'备注'
+};
+let firstIncompleteField;
+$('applicationMissingDialog').addEventListener('close',()=>firstIncompleteField?.focus());
 for(const name of ['save','submit'])$(name).onclick=()=>{
- const isDraft=selected?.status==='草稿';
- if(name==='submit'&&isDraft&&fields.some(key=>!$(key).reportValidity()))return;
+ if(!selected||draftActionLocks)return;
+ const isDraft=selected.status==='草稿';
  const departments=chosenDepartments(),collectionComplete=collectionCompleteSelected();
- if(name==='submit'&&!departments.length&&!collectionComplete){
-  $('message').textContent='请选择相关部门，或选择征集完毕。';
-  $('collectionComplete').focus();return;
+ const formValues=isDraft?values():selected.values;
+ if(name==='submit'){
+  const missing=Object.entries(requiredApplicationFields).filter(([key])=>
+   !String(formValues?.[key]??'').trim()||(isDraft&&!$(key).validity.valid));
+  if(!selected.files?.length)missing.push(['chooseFiles','议题及附件']);
+  if(!departments.length&&!collectionComplete)missing.push(['collectionComplete','相关部门意向征集（选择部门或「征集完毕」）']);
+  if(missing.length){
+   firstIncompleteField=missing.map(([key])=>$(key)).find(input=>input&&!input.disabled&&!input.hidden);
+   $('applicationMissingFields').replaceChildren(...missing.map(([,label])=>{
+    const item=document.createElement('li');item.textContent=label;return item;
+   }));
+   $('applicationMissingDialog').showModal();
+   return;
+  }
  }
- action(name,{...(isDraft?{values:values()}:{}),departments,collectionComplete,round:selected?.round||0});
+ action(name,{...(isDraft?{values:formValues}:{}),departments,collectionComplete,round:selected.round||0});
 };
 let draftActionLocks=0;
 function lockDraftActions(lock){

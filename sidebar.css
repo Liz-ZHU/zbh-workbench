@@ -100,9 +100,6 @@ html:has(.workbench-ui),.workbench-ui{overflow-x:clip}
 .workbench-ui .sidebar-layout>nav :is(.on,[aria-current="page"]){
  color:var(--wb-brand);background:var(--wb-selection);font-weight:600;box-shadow:inset 3px 0 var(--wb-primary);
 }
-.workbench-ui .sidebar-layout>nav .nav-title{margin:0;padding:0 24px 9px;font-size:12px;color:var(--wb-muted)}
-.workbench-ui .sidebar-layout>nav .agenda-nav-group{margin:18px 0}
-.workbench-ui .sidebar-layout>nav #logout{margin-top:24px;color:var(--wb-muted)}
 .workbench-ui .sidebar-layout>nav :is(a,button):focus-visible{outline-offset:-2px}
 .workbench-ui .sidebar-toggle{background:var(--wb-paper);box-shadow:none}
 .workbench-ui [data-sidebar-count]{
@@ -168,17 +165,47 @@ html:has(.workbench-ui),.workbench-ui{overflow-x:clip}
  transition:transform var(--wb-feedback) ease-out,background-color var(--wb-feedback) ease-out,box-shadow var(--wb-feedback) ease-out;
 }
 .workbench-ui button:is(.primary,.on){--wb-button-fill:var(--wb-primary);color:var(--wb-paper)}
-.workbench-ui{--wb-list-back-inset:clamp(24px,3.5vw,44px)}
-.workbench-ui button.wb-list-back{
+.workbench-ui{--wb-corner-inset:clamp(24px,3.5vw,44px);--wb-return-height:44px;--wb-return-top:0px}
+.workbench-ui .workbench-masthead:has(#logout){
+ padding-inline-end:calc(var(--wb-corner-inset) + 128px + env(safe-area-inset-right,0px));
+}
+.workbench-ui :is(#logout,button.wb-list-back){
  --wb-button-fill:var(--wb-paper);--wb-hover-transform:none;
- position:fixed;z-index:40;right:calc(var(--wb-list-back-inset) + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));
  display:inline-flex;align-items:center;justify-content:center;gap:8px;
- min-height:44px;margin:0;padding:7px 14px;border:1px solid var(--wb-rule);border-radius:10px;
- color:var(--wb-brand);box-shadow:var(--wb-float);font:600 14px/1.35 var(--wb-font);white-space:nowrap;
+ min-height:var(--wb-return-height);margin:0;padding:7px 14px;border:1px solid var(--wb-rule);
+ color:var(--wb-brand);box-shadow:var(--wb-lift);font:600 14px/1.35 var(--wb-font);white-space:nowrap;
+}
+.workbench-ui #logout{
+ position:fixed;top:calc(10px + env(safe-area-inset-top,0px));
+ right:calc(var(--wb-corner-inset) + env(safe-area-inset-right,0px));
 }
 .wb-list-back>span{font-size:17px;line-height:1}
-.workbench-ui:has(.wb-list-back:not([hidden], [hidden] *)) .workbench-masthead{
- padding-inline-end:calc(var(--wb-list-back-inset) + 128px + env(safe-area-inset-right,0px));
+.workbench-ui .wb-return-toolbar:has(>.wb-list-back:not([hidden])){
+ position:sticky;top:var(--wb-return-top);z-index:15;
+ display:flex;align-items:center;gap:var(--wb-action-gap);
+ width:auto;min-height:var(--wb-return-height);background:var(--wb-canvas);
+}
+.workbench-ui .wb-return-toolbar>.wb-list-back{margin-inline-start:auto}
+.workbench-ui :is(#detailView,#applicationLayout.single-pane) .wb-section-nav{
+ inset-block-start:calc(var(--wb-return-top) + var(--wb-return-height));
+}
+.workbench-ui .sidebar-group+.sidebar-group{margin-block-start:16px}
+.workbench-ui .sidebar-group>summary{
+ display:flex;align-items:center;justify-content:space-between;
+ min-height:36px;padding-inline:24px;color:var(--wb-muted);font-size:13px;cursor:pointer;
+}
+.workbench-ui .sidebar-group>summary:hover{background:var(--wb-row-hover)}
+.workbench-ui .sidebar-group>summary::after{
+ content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(-45deg);
+}
+.workbench-ui .sidebar-group[open]>summary::after{transform:rotate(45deg)}
+.workbench-ui .transfer-record.row{
+ display:block;margin-block:8px;padding:10px 12px;border:1px solid var(--wb-rule);overflow-wrap:anywhere;
+}
+.transfer-record .transfer-comment{white-space:pre-wrap}
+.transfer-record .transfer-round{margin-top:4px;color:var(--wb-muted);font-size:var(--wb-guide-size)}
+@media(max-width:720px){
+ .workbench-ui{--wb-return-top:var(--wb-masthead-height)}
 }
 .workbench-ui button.danger{--wb-button-fill:var(--wb-danger-bg);color:var(--wb-danger)}
 .workbench-ui button:is(.list-item,.example-link,.post-meeting):not(.on){--wb-button-fill:transparent}
