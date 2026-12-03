@@ -941,19 +941,23 @@ function openMailComposer(title,endpoint,payload,buttonText,onSent,ready){
 async function loadMailPreview(draft,ready){
  const dialog=$('mailComposeDialog'),fields=$('mailComposeFields'),submit=$('confirmMailCompose');
  const {endpoint,payload,buttonText}=draft;
+ const previous=draft.preview,request=(draft.previewRequest||0)+1;
+ draft.previewRequest=request;
+ const isCurrent=()=>dialog.open&&mailComposer===draft&&draft.previewRequest===request;
  $('mailComposeStatus').textContent='正在准备邮件…';
- submit.disabled=fields.disabled=true;submit.textContent=buttonText;
+ submit.disabled=true;submit.textContent=buttonText;
+ if(!previous)fields.disabled=true;
  try{
   await ready;
   const preview=await apiJson(endpoint+'/preview',payload);
-  if(!dialog.open||mailComposer!==draft)return;
+  if(!isCurrent())return;
   draft.preview=preview;
   const retry=preview.delivery?.state==='failed',resend=Boolean(preview.resendFrom);
   const recorded=Boolean(preview.delivery&&!retry&&!resend);
   if(preview.recipient&&!recorded){
    $('mailComposeRecipient').textContent=preview.recipient;
-   $('mailComposeSubject').value=preview.subject;
-   $('mailComposeBody').value=preview.body;
+   if(!previous||$('mailComposeSubject').value===previous.subject)$('mailComposeSubject').value=preview.subject;
+   if(!previous||$('mailComposeBody').value===previous.body)$('mailComposeBody').value=preview.body;
    $('mailComposeAttachments').innerHTML=preview.attachments.map((name,index)=>'<li>'+(payload.meetingMode==='online'?
     '<button type="button" data-online-attachment="'+(index===0?'ballot':'online-materials')+'">'+esc(name)+'</button>':esc(name))+'</li>').join('');
    $('mailLookupScopeHint').hidden=!preview.fullUploadedMinutes;
@@ -972,13 +976,36 @@ async function loadMailPreview(draft,ready){
    $('mailComposeStatus').textContent='发件邮箱未配置，仅在本机生成模拟邮件。';
    submit.textContent=endpoint==='./api/lookup-requests/review'?'确认同意并生成模拟邮件':resend?'确认重新生成模拟邮件':'确认生成模拟邮件';
   }
+  if(endpoint==='./api/lookup-requests/review'&&previous?.previewToken&&previous.previewToken!==preview.previewToken){
+   $('mailComposeStatus').textContent='纪要已更新，请核对新版附件后确认。';
+   const documentDialog=$('postRequestPreview');
+   if(documentDialog.open&&documentDialog.dataset.previewToken)showLookupDocument(payload.id,preview.previewToken);
+  }
   submit.disabled=recorded;
  }catch(error){
-  if(dialog.open&&mailComposer===draft)$('mailComposeStatus').textContent=
+  if(!isCurrent())return;
+  $('mailComposeStatus').textContent=
    endpoint==='./api/lookup-requests/review'&&error.message.includes('请先保存当前文书')?
     '请先在「会议档案」保存或上传该场会议纪要，再批复查阅申请。':error.message;
+  const documentDialog=$('postRequestPreview');
+  if(documentDialog.open&&documentDialog.dataset.previewToken){
+   lookupDocumentRequest?.abort();
+   $('postRequestPreviewFrame').hidden=true;$('postRequestWord').hidden=true;
+   $('postRequestPreviewStatus').textContent=$('mailComposeStatus').textContent;
+  }
  }
 }
+function refreshLookupMail(){
+ const draft=mailComposer;
+ if(draft?.endpoint==='./api/lookup-requests/review'&&$('mailComposeDialog').open&&!$('cancelMailCompose').disabled){
+  return loadMailPreview(draft);
+ }
+}
+window.addEventListener('focus',refreshLookupMail);
+navigator.serviceWorker?.addEventListener('controllerchange',refreshLookupMail);
+navigator.serviceWorker?.addEventListener('message',event=>{
+ if(event.data?.type==='meeting-document-saved')refreshLookupMail();
+});
 $('mailComposeAttachments').onclick=async event=>{
  const button=event.target.closest('[data-online-attachment]');
  if(!button||!mailComposer||button.disabled)return;
@@ -1007,8 +1034,15 @@ $('mailComposeForm').onsubmit=async e=>{
   const result=await apiJson(draft.endpoint,{...draft.payload,...edits});
   $('mailComposeDialog').close();
   draft.onSent(result);
- }catch(error){$('mailComposeStatus').textContent=error.message}
- finally{submit.disabled=cancel.disabled=false}
+ }catch(error){
+  $('mailComposeStatus').textContent=error.message;
+  if(draft.endpoint==='./api/lookup-requests/review'&&error.message.includes('邮件资料已变更或预览已失效')){
+   cancel.disabled=false;
+   await refreshLookupMail();
+   return;
+  }
+  submit.disabled=false;
+ }finally{cancel.disabled=false}
 };
 function normalizePostIssue(value){return String(value??'').trim().replace(/^第\s*|\s*期$/g,'').replace(/^0+(?=\d)/,'')}
 function postMeetingInfo(item){return Object.fromEntries(archivedMeetingFields.map(key=>[key,item[key]??'']))}
@@ -1532,20 +1566,25 @@ $('postMeetingDetail').onchange=async e=>{
 if(typeof window!=='undefined')window.addEventListener('beforeunload',e=>{
  if([...postDrafts.values()].some(draft=>draft.dirty.size)){e.preventDefault();e.returnValue=''}
 });
+let lookupDocumentRequest;
 async function showLookupDocument(id,previewToken){
  const dialog=$('postRequestPreview'),frame=$('postRequestPreviewFrame'),word=$('postRequestWord'),status=$('postRequestPreviewStatus');
  const params=new URLSearchParams({id});
  if(previewToken)params.set('previewToken',previewToken);
  const source='./api/lookup-document?'+params;
  const notices=globalThis.workbenchNotices,version=notices?.token('admin-lookup',id);
+ lookupDocumentRequest?.abort();
+ if(frame.src.startsWith('blob:'))URL.revokeObjectURL(frame.src);
+ frame.removeAttribute('src');
+ dialog.dataset.previewToken=previewToken||'';
  frame.hidden=true;word.hidden=true;status.textContent='正在生成预览…';
- const request=new AbortController();
+ const request=lookupDocumentRequest=new AbortController();
  dialog.onclose=()=>{
   request.abort();
   if(frame.src.startsWith('blob:'))URL.revokeObjectURL(frame.src);
   frame.removeAttribute('src');
  };
- dialog.showModal();
+ if(!dialog.open)dialog.showModal();
  try{
   const result=await fetch(source+'&preview=1',{signal:request.signal});
   if(!result.ok)throw new Error((await result.json()).error||'会议纪要预览失败');
@@ -1554,7 +1593,11 @@ async function showLookupDocument(id,previewToken){
   frame.src=URL.createObjectURL(pdf);frame.hidden=false;
   word.href=source;word.hidden=false;status.textContent='';
   if(version)notices.read('admin-lookup',id,version);
- }catch(error){if(!request.signal.aborted)status.textContent=error.message}
+ }catch(error){
+  if(request.signal.aborted)return;
+  status.textContent=error.message;
+  if(previewToken&&error.message.includes('纪要资料已变更'))await refreshLookupMail();
+ }
 }
 $('postRequestList').onclick=async e=>{
  const open=e.target.closest('[data-open-request]');

@@ -48,6 +48,10 @@ async function handle(request, path) {
   }
   if (method === 'POST') await sync(runtime);
   const [status, headers, encoded] = result;
+  if (method === 'POST' && status === 200 &&
+      ['/api/post-meetings/update','/api/post-document/upload','/api/archived-issue/update'].includes(path.split('?')[0])) {
+    for (const tab of await self.clients.matchAll({type:'window'})) tab.postMessage({type:'meeting-document-saved'});
+  }
   return new Response(Uint8Array.from(atob(encoded), char => char.charCodeAt(0)), {status, headers});
 }
 
