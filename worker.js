@@ -14,7 +14,7 @@ let queue = Promise.resolve();
 async function init() {
   const runtime = await loadPyodide({indexURL: asset('vendor/')});
   await runtime.loadPackage(['sqlite3', 'lxml', 'hashlib', 'tzdata']);
-  const archive = await fetch(asset('workbench-runtime.zip?v=31f8bf4ec740df0a'));
+  const archive = await fetch(asset('workbench-runtime.zip?v=9ea4f35453950a75'));
   if (!archive.ok) throw new Error('无法加载演示程序');
   runtime.unpackArchive(await archive.arrayBuffer(), 'zip', {extractDir: '/workbench'});
   const state = '/demo-state-' + encodeURIComponent(root.pathname);
