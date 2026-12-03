@@ -178,7 +178,7 @@ html:has(.workbench-ui),.workbench-ui{overflow-x:clip}
 }
 .wb-list-back>span{font-size:17px;line-height:1}
 .workbench-ui:has(.wb-list-back:not([hidden], [hidden] *)) .workbench-masthead{
- padding-inline-end:calc(var(--wb-list-back-inset) + 108px + env(safe-area-inset-right,0px));
+ padding-inline-end:calc(var(--wb-list-back-inset) + 128px + env(safe-area-inset-right,0px));
 }
 .workbench-ui button.danger{--wb-button-fill:var(--wb-danger-bg);color:var(--wb-danger)}
 .workbench-ui button:is(.list-item,.example-link,.post-meeting):not(.on){--wb-button-fill:transparent}
