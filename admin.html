@@ -222,6 +222,7 @@
 .meeting-person-option small{display:block;color:#6e6e73}
 </style>
 <meta name="robots" content="noindex"><script src="./demo-bootstrap.js"></script><link rel="stylesheet" href="./sidebar.css"><script src="./sidebar.js" defer></script><script src="./issue-search.js"></script><script src="./application-progress.js"></script>
+<script src="./vendor/jszip.min.js" defer></script><script src="./vendor/docx-preview.min.js" defer></script>
 <style>
 /* Hallmark · shape: app screen · genre: modern-minimal · theme: frosted surfaces · scope: admin status distribution · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V4 · weakest: preserve legible labels at narrow widths. */
@@ -493,7 +494,8 @@
 <p id="postIssueStatus" class="hint" role="status"></p>
 </dialog>
 <div id="postRequestsPanel" class="board-list" hidden><div class="post-toolbar"><h3>查阅申请</h3><button id="postRefresh">刷新</button></div><div id="postRequestList" data-notice-list="admin-lookup" class="workspace-scroll"></div><p id="postRequestMessage" class="hint" role="status"></p></div>
-<dialog id="postRequestPreview" class="post-preview-dialog" aria-labelledby="postRequestPreviewTitle"><div class="post-toolbar"><h3 id="postRequestPreviewTitle">查看会议纪要</h3><div class="actions"><a id="postRequestWord" class="post-link" hidden>下载 Word</a><button id="closePostRequestPreview" type="button">关闭</button></div></div><p id="postRequestPreviewStatus" class="hint" role="status"></p><iframe id="postRequestPreviewFrame" class="post-preview-frame" title="会议纪要预览" hidden></iframe></dialog>
+<dialog id="postRequestPreview" class="post-preview-dialog" aria-labelledby="postRequestPreviewTitle"><div class="post-toolbar"><h3 id="postRequestPreviewTitle">查看会议纪要</h3><div class="actions"><a id="postRequestWord" class="post-link" hidden>下载 Word</a><button id="closePostRequestPreview" type="button">关闭</button></div></div><p id="postRequestPreviewStatus" class="hint" role="status"></p><iframe id="postRequestPreviewFrame" class="post-preview-frame" title="会议纪要 PDF 预览" hidden></iframe>
+<iframe id="postRequestWordFrame" class="post-preview-frame" title="会议纪要 Word 预览" sandbox="allow-same-origin" srcdoc="&lt;!doctype html&gt;&lt;html lang='zh-CN'&gt;&lt;meta charset='utf-8'&gt;&lt;meta http-equiv='Content-Security-Policy' content=&quot;default-src 'none'; img-src data: blob:; font-src data: blob:; style-src 'unsafe-inline'&quot;&gt;&lt;style&gt;body{margin:0;background:#eef1f4} @media(max-width:840px){.docx-wrapper{align-items:flex-start!important}}&lt;/style&gt;&lt;main&gt;&lt;/main&gt;&lt;/html&gt;" hidden></iframe></dialog>
 </section>
 <dialog id="mailComposeDialog" class="post-preview-dialog" aria-labelledby="mailComposeTitle">
 <div class="post-toolbar"><h3 id="mailComposeTitle">邮件预览</h3></div>
@@ -505,7 +507,7 @@
 <label class="notice-copy">邮件正文<textarea id="mailComposeBody" rows="8" required maxlength="50000"></textarea></label>
 <p class="hint">附件</p><ul id="mailComposeAttachments"></ul>
 <p id="mailLookupScopeHint" class="hint" hidden>申请查阅单个议题。上传版无法准确摘取该议题，确认后将发送整场会议纪要。</p>
-<button id="mailLookupPreview" type="button" hidden>预览纪要</button>
+<button id="mailLookupPreview" type="button" hidden>预览 Word 纪要</button>
 </fieldset>
 <p id="mailComposeStatus" class="hint" role="status"></p>
 <div class="actions"><button id="cancelMailCompose" type="button">取消</button><button id="confirmMailCompose" class="primary" type="submit" disabled>确认发送</button></div>
@@ -990,7 +992,7 @@ async function loadMailPreview(draft,ready){
   const documentDialog=$('postRequestPreview');
   if(documentDialog.open&&documentDialog.dataset.previewToken){
    lookupDocumentRequest?.abort();
-   $('postRequestPreviewFrame').hidden=true;$('postRequestWord').hidden=true;
+   $('postRequestWordFrame').hidden=true;$('postRequestWord').hidden=true;
    $('postRequestPreviewStatus').textContent=$('mailComposeStatus').textContent;
   }
  }
@@ -1569,6 +1571,7 @@ if(typeof window!=='undefined')window.addEventListener('beforeunload',e=>{
 let lookupDocumentRequest;
 async function showLookupDocument(id,previewToken){
  const dialog=$('postRequestPreview'),frame=$('postRequestPreviewFrame'),word=$('postRequestWord'),status=$('postRequestPreviewStatus');
+ const wordFrame=$('postRequestWordFrame'),wordPreview=Boolean(previewToken);
  const params=new URLSearchParams({id});
  if(previewToken)params.set('previewToken',previewToken);
  const source='./api/lookup-document?'+params;
@@ -1577,21 +1580,35 @@ async function showLookupDocument(id,previewToken){
  if(frame.src.startsWith('blob:'))URL.revokeObjectURL(frame.src);
  frame.removeAttribute('src');
  dialog.dataset.previewToken=previewToken||'';
- frame.hidden=true;word.hidden=true;status.textContent='正在生成预览…';
+ frame.hidden=wordFrame.hidden=word.hidden=true;
+ $('postRequestPreviewTitle').textContent=wordPreview?'会议纪要 Word 预览':'查看会议纪要';
+ status.textContent='正在生成预览…';
  const request=lookupDocumentRequest=new AbortController();
  dialog.onclose=()=>{
   request.abort();
   if(frame.src.startsWith('blob:'))URL.revokeObjectURL(frame.src);
   frame.removeAttribute('src');
+  wordFrame.contentDocument?.querySelector('main')?.replaceChildren();
  };
  if(!dialog.open)dialog.showModal();
  try{
-  const result=await fetch(source+'&preview=1',{signal:request.signal});
+  const result=await fetch(source+(wordPreview?'&wordPreview=1':'&preview=1'),{signal:request.signal});
   if(!result.ok)throw new Error((await result.json()).error||'会议纪要预览失败');
-  const pdf=await result.blob();
+  const content=await result.blob();
   if(request.signal.aborted)return;
-  frame.src=URL.createObjectURL(pdf);frame.hidden=false;
-  word.href=source;word.hidden=false;status.textContent='';
+  word.href=source;word.hidden=false;
+  if(wordPreview){
+   const host=wordFrame.contentDocument.querySelector('main');
+   const draft=host.ownerDocument.createElement('div');
+   draft.addEventListener('click',event=>{if(event.target.closest('a[href]'))event.preventDefault()});
+   await docx.renderAsync(content,draft,draft,{useBase64URL:true,renderAltChunks:false});
+   if(request.signal.aborted)return;
+   host.replaceChildren(draft);
+   wordFrame.hidden=false;
+  }else{
+   frame.src=URL.createObjectURL(content);frame.hidden=false;
+  }
+  status.textContent='';
   if(version)notices.read('admin-lookup',id,version);
  }catch(error){
   if(request.signal.aborted)return;
