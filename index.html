@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="登录国泰君安期货总办会工作台。">
+<title>演示版 · 登录｜总办会工作台</title>
+<meta name="robots" content="noindex"><script src="./demo-bootstrap.js"></script><link rel="stylesheet" href="./sidebar.css">
+<style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: suspended glass · brand: supplied Guotai Junan Futures wordmark · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V4 · weakest: readability on the translucent form. */
+:root{
+ --signin-photo:url("login-background.jpg");
+ --signin-back:#dbe8f2;--signin-photo-wash:#eaf4fa24;
+ --signin-glass:#f2f9ffcd;--signin-solid:#f0f7fc;--signin-edge:#f9fdfff7;--signin-field:#ffffffea;
+ --signin-brand-ink:#214e78;--signin-heading:#2f516e;--signin-label:#334e66;--signin-rule:#c8dce9;
+ --signin-shadow:0 28px 72px #173c6252,0 2px 12px #102d481a;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip;margin:0}
+#workbenchLogin{
+ display:grid;place-items:center;min-block-size:100dvh;padding:24px;
+ font:14px/1.5 var(--wb-font);
+ background-color:var(--signin-back);
+ background-image:linear-gradient(var(--signin-photo-wash),var(--signin-photo-wash)),var(--signin-photo);
+ background-position:center,center;background-size:cover;background-repeat:no-repeat;
+}
+.wb-signin{
+ display:grid;grid-template-columns:minmax(0,250px) minmax(0,320px);justify-content:center;align-items:center;
+ gap:60px;width:min(100%,772px);min-block-size:336px;padding:var(--wb-panel-inset);
+ background:var(--signin-solid);border:1px solid var(--signin-edge);border-radius:var(--wb-radius);
+ box-shadow:var(--signin-shadow);
+}
+.wb-signin-brand{display:grid;align-content:center;justify-items:center;gap:16px;min-width:0;text-align:center}
+.wb-signin-brand .workbench-wordmark{width:176px;max-width:100%}
+.wb-signin h1,.wb-signin h2{margin:0;font-size:var(--wb-title-size);font-weight:600;line-height:1.3;text-wrap:balance;min-width:0;overflow-wrap:break-word}
+.wb-signin h1{color:var(--signin-brand-ink)}
+.wb-signin h2{color:var(--signin-heading)}
+.wb-signin form{
+ display:grid;gap:16px;position:relative;min-width:0;
+}
+.wb-signin form::before{
+ content:"";position:absolute;inset-block:0;inset-inline-start:-30px;border-inline-start:1px solid var(--wb-rule);
+}
+.wb-signin label{display:grid;gap:var(--wb-action-gap);font-size:var(--wb-text-size);color:var(--signin-label);font-weight:600}
+.workbench-ui .wb-signin input:not(:disabled){
+ display:block;width:100%;min-height:46px;padding:8px 12px;
+ border-color:var(--signin-rule);background:var(--signin-field);font:400 14px/1.4 var(--wb-font);
+}
+.wb-signin :is(input,button):focus-visible{outline:2px solid var(--wb-brand);outline-offset:3px}
+.wb-signin .primary{
+ width:100%;min-height:46px;border:0;padding:8px 16px;font:600 var(--wb-text-size)/1.4 var(--wb-font);cursor:pointer;
+}
+.workbench-ui .wb-signin button.primary{--wb-button-fill:var(--wb-brand)}
+.wb-signin .primary:not(:disabled):active{transform:translateY(0)}
+.workbench-ui .wb-signin button:disabled{background:var(--wb-rule);color:var(--wb-muted);cursor:not-allowed}
+.wb-signin .error{margin:0;color:var(--wb-danger);font-size:13px;overflow-wrap:anywhere}
+.wb-signin .error:empty{display:none}
+.demo-logins summary{cursor:pointer;color:var(--signin-heading)}
+.demo-accounts{display:grid;gap:6px;margin-top:8px}
+.demo-accounts button{text-align:left;font:inherit}
+.workbench-ui .demo-accounts button[aria-pressed="true"]{--wb-button-fill:var(--wb-selection);color:var(--wb-brand)}
+@supports (backdrop-filter:blur(24px)){
+ .wb-signin{background:var(--signin-glass);backdrop-filter:blur(24px) saturate(130%)}
+}
+@media(max-width:620px){
+ #workbenchLogin{padding:20px 20px clamp(20px,10vh,80px);background-position:center,76% center}
+ .wb-signin{grid-template-columns:minmax(0,1fr);justify-content:start;gap:24px;width:min(100%,390px);min-block-size:0}
+ .wb-signin-brand{gap:16px}
+ .wb-signin form{padding-block-start:20px;border-block-start:1px solid var(--wb-rule)}
+ .wb-signin form::before{content:none}
+ .workbench-ui .wb-signin input:not(:disabled){font-size:16px}
+}
+@media(prefers-reduced-transparency:reduce){.wb-signin{background:var(--signin-solid);backdrop-filter:none}}
+</style>
+</head>
+<body class="workbench-ui" id="workbenchLogin">
+<main class="wb-signin">
+ <div class="wb-signin-brand">
+  <span class="workbench-wordmark" role="img" aria-label="国泰君安期货"></span>
+  <h1>总办会工作台</h1>
+ </div>
+ <form id="loginForm" aria-labelledby="loginTitle" autocomplete="off">
+  <h2 id="loginTitle">登录</h2>
+  <label for="username">账号<input id="username" name="username" placeholder="请输入账号" inputmode="email" autocapitalize="none" spellcheck="false" required></label>
+  <label for="password">密码<input id="password" name="password" type="password" placeholder="请输入密码" required></label>
+  <p id="loginError" class="error" role="alert"></p>
+  <button class="primary" type="submit">登录</button>
+  <details class="demo-logins">
+   <summary>演示身份</summary>
+   <div class="demo-accounts">
+    <button type="button" data-account="applicant01" aria-pressed="false">申报人 · 林小禾</button>
+    <button type="button" data-account="applicant02" aria-pressed="false">申报人 · 周嘉宁</button>
+    <button type="button" data-account="finance" aria-pressed="false">财务部审批人 · 赵明远</button>
+    <button type="button" data-account="compliance" aria-pressed="false">合规部审批人 · 许清宁</button>
+    <button type="button" data-account="business" aria-pressed="false">战客部审批人 · 顾文舟</button>
+    <button type="button" data-account="hr" aria-pressed="false">人力部审批人 · 唐晓晴</button>
+    <button type="button" data-account="admin" aria-pressed="false">管理员 · 陈晓宁</button>
+   </div>
+  </details>
+ </form>
+</main>
+<script>
+
+const form=document.getElementById('loginForm');
+const button=form.querySelector('button[type=submit]');
+const errorMessage=document.getElementById('loginError');
+const routes={secretary:'./admin.html',applicant:'./applicant.html',department:'./department.html'};
+const presets=form.querySelectorAll('[data-account]');
+for(const preset of presets)preset.onclick=()=>{
+ for(const choice of presets)choice.setAttribute('aria-pressed',String(choice===preset));
+ form.elements.username.value=preset.dataset.account+'@demo.com';
+ form.elements.password.value='Meeting2026';
+ errorMessage.textContent='';
+ form.elements.password.focus();
+};
+form.addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(button.disabled)return;
+ const {username,password}=Object.fromEntries(new FormData(form));
+ errorMessage.textContent='';
+ if(!username.trim()){errorMessage.textContent='请输入账号';return}
+ const preset=form.querySelector('[data-account][aria-pressed="true"]');
+ if(preset&&username.trim()!==preset.dataset.account+'@demo.com'){
+  errorMessage.textContent='请输入所选身份对应的账号，或重新选择身份。';
+  form.elements.username.focus();
+  return;
+ }
+ button.disabled=true;
+ button.textContent='登录中…';
+ form.setAttribute('aria-busy','true');
+ try{
+  const response=await fetch('./api/login',{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({username:username.trim(),password})
+  });
+  const result=await response.json();
+  if(!response.ok){errorMessage.textContent=result.error||'登录失败';return}
+  const route=Object.hasOwn(routes,result.role)?routes[result.role]:null;
+  if(!route){errorMessage.textContent='账号暂未配置工作台权限';return}
+  location.assign(route);
+ }catch{
+  errorMessage.textContent='无法连接工作台，请稍后重试。';
+ }finally{
+  button.disabled=false;
+  button.textContent='登录';
+  form.removeAttribute('aria-busy');
+ }
+});
+</script>
+</body>
+</html>

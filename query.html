@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>申请查阅</title>
+<style>
+:root{font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#1d1d1f;background:#f5f5f7}*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:9px 14px;background:#e8e8ed;color:#1d1d1f;font-weight:600}button.primary{background:#007aff;color:#fff}main{width:100%;max-width:1160px;margin:auto}h1{font-size:30px;margin:0 0 5px}h2{font-size:18px;margin:0 0 14px}.muted{color:#86868b}.card{margin-top:var(--wb-action-offset)}.application label{color:var(--wb-muted)}.application input:not([type=radio]),.application textarea{display:block;width:100%;margin-top:6px;border:1px solid #d9d9de;border-radius:8px;padding:10px;background:#fff;color:#1d1d1f}.email-hint{color:#86868b}.scope{min-width:0;border:1px solid #e5e5e7;border-radius:8px;padding:6px 10px 10px;margin:0}.scope-option{display:grid;grid-template-rows:auto 1fr;gap:6px;min-width:0}.scope-option label{display:flex;align-items:center;gap:6px;padding:3px 0}.scope input{accent-color:#007aff}.example-paper{margin:12px 0;border:1px solid #e5e5e7;border-radius:8px;padding:14px;font:15px/1.65 "Songti SC",SimSun,serif}.example-paper h3,.example-paper .issue{text-align:center;color:#a42226;margin:0 0 8px}.example-paper p{margin:0}.example-paper ol{padding-left:23px}.apply-button{padding:5px 8px;margin-left:8px;background:#eaf3ff;color:#0066cc;font-size:12px;white-space:nowrap}dialog{width:min(550px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:16px;padding:24px;box-shadow:0 20px 70px #0003}dialog::backdrop{background:#1d1d1f77}.application{display:grid;gap:13px}.application[hidden]{display:none}.application p{margin:0}.actions{display:flex;justify-content:flex-end;flex-wrap:wrap}.notice{margin-top:14px;color:#0066cc;font-size:13px}@media(max-width:720px){}
+</style>
+<style>.shell{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100vh}.side-nav{background:#fff;border-right:1px solid #e5e5e7;padding:30px 16px}.side-nav h2{font-size:21px;margin:0 10px 28px}.side-nav a,.side-nav button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border-radius:9px;text-decoration:none;color:#1d1d1f;background:transparent;font-weight:600}.side-nav a.on{background:#eaf3ff;color:#0066cc}.side-nav p{font-size:12px;color:#86868b;margin:28px 10px 8px}@media(max-width:700px){.shell{grid-template-columns:1fr}.side-nav{border:0}}</style>
+<style>.request-head,.request-line{display:flex;justify-content:space-between;align-items:center;gap:12px}.request-head h2{margin:0}.request-record{padding:15px 0;border-top:1px solid #e5e5e7}.request-record:first-child{margin-top:16px}.request-record p{margin:6px 0 0}.request-status{color:#0066cc;font-weight:600;white-space:nowrap}.request-record .muted{font-size:13px}@media(max-width:600px){.request-line{align-items:start;flex-direction:column}}</style>
+<style>
+#applicationDialog{box-sizing:border-box}
+.scope-option .example-card{grid-area:auto;min-height:148px}
+#applicationDialog[data-preview]{
+ width:780px;max-width:calc(100% - 32px);padding:0;border:0;overflow:hidden;
+ background:transparent;box-shadow:none;border-radius:0;
+}
+#minutesExample{
+ display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;
+ max-height:calc(100dvh - 32px);perspective:1000px;
+}
+#minutesExample .example-paper{
+ min-height:0;margin:0;padding:clamp(14px,3vw,24px);overflow:auto;
+ border:0;border-radius:12px;background:var(--wb-paper);font-size:clamp(15px,2vw,19px);line-height:1.7;
+}
+#applicationDialog[data-preview] .example-paper{animation:minutes-page-turn 440ms ease-out}
+@keyframes minutes-page-turn{
+ from{transform:rotateY(-82deg);opacity:.65}
+ to{transform:none;opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+ #applicationDialog[data-preview] .example-paper{animation:none}
+}
+#minutesExample .example-paper h3{font-size:clamp(18px,2.6vw,24px)}
+#minutesExample .example-paper .issue{margin-bottom:18px}
+#minutesExample .actions{margin:0}
+.query-tabs{display:flex;flex-wrap:wrap;gap:var(--wb-action-gap)}
+.workbench-ui .query-tabs button{display:inline-flex;align-items:center;gap:var(--wb-action-gap)}
+</style>
+<meta name="robots" content="noindex"><script src="./demo-bootstrap.js"></script><link rel="stylesheet" href="./sidebar.css"><script src="./sidebar.js" defer></script><script src="./issue-search.js"></script></head>
+<body class="workbench-ui"><div class="shell sidebar-layout" data-sidebar-role="applicant"><header class="workbench-masthead"><span class="workbench-wordmark" role="img" aria-label="国泰君安期货"></span><div class="workbench-name">总办会工作台 · 演示版</div><p id="identity"></p></header><nav class="side-nav"><a href="./applicant.html" aria-label="事项申报"><span class="sidebar-link-label">事项申报</span><span data-sidebar-count="applicant-projects" data-sidebar-include="applicant-drafts" hidden></span></a><a class="on" href="./query.html" aria-label="申请查阅"><span class="sidebar-link-label">申请查阅</span><span data-sidebar-count="applicant-lookup" hidden></span></a><button id="logout">退出登录</button></nav>
+<main><h1 class="wb-page-title">申请查阅</h1>
+<div class="query-tabs" role="group" aria-label="申请查阅视图"><button type="button" class="on" aria-controls="querySearchSection" aria-pressed="true">检索议题</button><button type="button" aria-controls="queryRequestsSection" aria-pressed="false">已提交查阅 <span data-sidebar-count="applicant-lookup" hidden></span></button></div>
+<section id="querySearchSection" class="card"><h2>检索议题</h2><div id="issueSearch"><p class="muted">正在加载议题…</p></div><p id="listMessage" class="notice" role="status"></p></section>
+<section id="queryRequestsSection" class="card" hidden><div class="request-head"><h2>已提交查阅事项</h2><button id="refreshRequests">刷新</button></div><div id="myRequests" data-notice-list="applicant-lookup" class="workspace-scroll"></div><p id="requestsMessage" class="notice"></p></section>
+<dialog id="applicationDialog" aria-labelledby="applicationTitle">
+<form id="applicationForm" class="application">
+<h2 id="applicationTitle">申请查阅会议纪要</h2><p id="selectedIssue" class="muted"></p>
+<label>申请人（必填）<input id="applicant" required readonly></label>
+<label>查阅理由<textarea id="reason" required maxlength="4000" placeholder="简要说明查阅用途"></textarea></label>
+<label>接收邮箱 <small class="email-hint">建议填写工作邮箱</small><input id="recipientEmail" type="email" required maxlength="254"></label>
+<fieldset class="scope"><legend>纪要形式</legend>
+<div class="wb-flip-grid">
+ <div class="scope-option">
+  <label><input type="radio" name="scope" value="all" required> 所有议题</label>
+  <button class="wb-flip-face wb-flip-front example-card" type="button" data-example="all">
+   <span class="wb-flip-art document stack" aria-hidden="true"></span><strong>会议纪要原稿</strong><span class="wb-flip-prompt">翻看说明</span>
+  </button>
+ </div>
+ <div class="scope-option">
+  <label><input type="radio" name="scope" value="single" required> 单个议题</label>
+  <button class="wb-flip-face wb-flip-front example-card" type="button" data-example="single">
+   <span class="wb-flip-art document" aria-hidden="true"></span><strong>单项议题纪要</strong><span class="wb-flip-prompt">翻看说明</span>
+  </button>
+ </div>
+</div>
+</fieldset>
+<p id="applicationMessage" class="notice" role="status"></p><div class="actions"><button id="cancelApplication" type="button">取消</button><button class="primary" type="submit">提交申请</button></div>
+</form>
+<section id="minutesExample" hidden>
+<article id="examplePaper" class="example-paper" tabindex="0" aria-label="会议纪要示例正文"><h3 id="exampleDocumentTitle" tabindex="-1">国泰君安期货｜总裁办公会议纪要</h3><p class="issue">（2026-XX）</p>
+<p>时　间：11月×日 14:30</p><p>地　点：某会议室</p><p>主持人：甲某</p><p>出席人：乙某、丙某</p>
+<p>列席人：丁某（议题1）；戊某（议题2）；己某（议题3）</p><p>记录人：庚某</p>
+<ol id="exampleOutcomes"></ol><p>主送：会议参会人员</p><p>抄送：有关人员</p>
+</article>
+<div class="actions"><button id="backToApplication" type="button">返回申请单</button></div>
+</section></dialog>
+</main></div>
+<script>
+
+const $=id=>document.getElementById(id),esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let selected=null,myRequests=[],exampleTrigger=null,applicationScrollTop=0;
+const scopeNames={all:'所有议题',single:'单个议题'};
+const mailLabels={queued:'待发送',sending:'发送中',sent:'已发送',simulated:'已模拟发送（本机）',failed:'发送失败',uncertain:'发送结果待核对'};
+const examples=['审议通过《关于完善合同审核流程的议题》。','审议通过《关于修订档案归档指引的议题》。','审议通过《关于更新办公用品领用指引的议题》。'];
+const queryTabs=[...document.querySelectorAll('.query-tabs button')];
+function showQueryPanel(id){
+ for(const tab of queryTabs){
+  const panel=tab.getAttribute('aria-controls'),active=panel===id;
+  $(panel).hidden=!active;
+  tab.classList.toggle('on',active);
+  tab.setAttribute('aria-pressed',String(active));
+ }
+}
+if(location.hash==='#queryRequestsSection')showQueryPanel('queryRequestsSection');
+for(const tab of queryTabs)tab.onclick=()=>{
+ const id=tab.getAttribute('aria-controls');
+ showQueryPanel(id);
+ window.history.replaceState(null,'','#'+id);
+ if(id==='queryRequestsSection')loadRequests();
+};
+async function request(path,data){
+ const response=await fetch(path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ const result=await response.json();
+ if(!response.ok)throw new Error(result.error||'操作失败');
+ return result;
+}
+function renderRequests(){
+ $('myRequests').innerHTML=myRequests.map(item=>{
+  const feedback=(item.delivery?'<p>邮件：'+esc(mailLabels[item.delivery.state]||'—')+'</p>':'')+
+   (item.reviewNote?'<p>批复意见：'+esc(item.reviewNote)+'</p>':'');
+  const reviewed=['同意','不同意'].includes(item.status);
+  const review=reviewed?'<details data-notice-read><summary>查看批复</summary><p>批复结果：'+esc(item.status)+'</p>'+feedback+'</details>':feedback;
+  return '<div class="request-record"'+(reviewed?' data-wb-row="summary"':'')+' data-request-id="'+esc(item.id)+'"><div class="request-line"><strong>'+esc(item.issueTitle)+'</strong><span class="request-status">'+esc(item.status)+'</span></div><p class="muted">会议：'+esc(item.meetingDate)+(item.meetingIssue?' · 第'+esc(item.meetingIssue)+'期':'')+'　提交时间：'+esc(new Date(item.createdAt).toLocaleString('zh-CN',{hour12:false}))+'</p><p>查阅理由：'+esc(item.reason)+(item.email?'　接收邮箱：'+esc(item.email):item.recipient?'　原接收人：'+esc(item.recipient):'')+(item.scope?'　纪要形式：'+esc(scopeNames[item.scope]||'—'):'')+'</p>'+review+
+   (item.status==='同意'&&item.delivery?'<p><a class="post-link" download href="./api/lookup-attachment?id='+encodeURIComponent(item.id)+'">下载纪要 PDF</a></p>':'')+
+   (item.status==='待批复'?'<button type="button" class="danger" data-withdraw-request>撤回申请</button>':'')+'</div>';
+ }).join('')||'<p class="muted">暂无已提交的查阅申请</p>';
+}
+async function loadRequests(){
+ try{const response=await fetch('./api/lookup-requests'),data=await response.json();if(!response.ok)throw new Error(data.error||'申请记录加载失败');myRequests=data;renderRequests();$('requestsMessage').textContent='';globalThis.workbenchNotices?.refresh()}catch(error){$('requestsMessage').textContent=error.message}
+}
+function showExample(scope){
+ const dialog=$('applicationDialog');
+ $('applicationForm').hidden=!!scope;
+ $('minutesExample').hidden=!scope;
+ dialog.toggleAttribute('data-preview',Boolean(scope));
+ dialog.setAttribute('aria-labelledby',scope?'exampleDocumentTitle':'applicationTitle');
+ dialog.scrollTop=0;
+ if(scope){
+  $('exampleOutcomes').innerHTML=examples.map((text,i)=>scope==='all'||i===1?'<li value="'+(i+1)+'">'+esc(text)+'</li>':'').join('');
+  $('examplePaper').scrollTop=0;
+  $('exampleDocumentTitle').focus({preventScroll:true});
+ }
+}
+function openApplication(item){
+ selected=item;
+ $('applicationForm').reset();
+ showExample();
+ $('selectedIssue').textContent=(item.meetingIssue?'第'+item.meetingIssue+'期 · ':'')+item.title;
+ $('applicationMessage').textContent='';
+ $('applicationDialog').showModal();
+}
+$('applicationForm').onclick=event=>{
+ const button=event.target.closest('button[data-example]');
+ if(button){
+  exampleTrigger=button;
+  applicationScrollTop=$('applicationDialog').scrollTop;
+  showExample(button.dataset.example);
+ }
+};
+function backToApplication(){
+ showExample();
+ $('applicationDialog').scrollTop=applicationScrollTop;
+ exampleTrigger.focus({preventScroll:true});
+}
+$('backToApplication').onclick=backToApplication;
+$('applicationDialog').oncancel=event=>{
+ if(!$('applicationDialog').hasAttribute('data-preview'))return;
+ event.preventDefault();
+ backToApplication();
+};
+$('cancelApplication').onclick=()=>$('applicationDialog').close();
+$('applicationForm').onsubmit=async e=>{
+ e.preventDefault();if(!selected)return;
+ const button=e.submitter;
+ if(button)button.disabled=true;
+ const data={meetingId:selected.meetingId,issueId:selected.issueId,reason:$('reason').value.trim(),
+  email:$('recipientEmail').value.trim(),scope:new FormData(e.target).get('scope')};
+ try{
+  const result=await request('./api/lookup-requests',data);
+  $('applicationDialog').close();$('listMessage').textContent='申请已提交，等待管理员批复。申请编号：'+result.id;
+  await loadRequests();
+ }catch(error){$('applicationMessage').textContent=error.message}
+ finally{if(button)button.disabled=false}
+};
+$('myRequests').onclick=async e=>{
+ const button=e.target.closest('[data-withdraw-request]');
+ if(!button||!confirm('撤回这条查阅申请？'))return;
+ const id=button.closest('[data-request-id]').dataset.requestId;
+ button.disabled=true;
+ try{
+  const updated=await request('./api/lookup-requests/withdraw',{id});
+  myRequests=myRequests.map(item=>item.id===id?updated:item);
+  renderRequests();
+  globalThis.workbenchNotices?.refresh();
+  $('requestsMessage').textContent='申请已撤回。';
+ }catch(error){$('requestsMessage').textContent=error.message}
+ finally{button.disabled=false}
+};
+$('refreshRequests').onclick=loadRequests;
+document.addEventListener('workbench-notices-arrived',event=>{if(event.detail.includes('applicant-lookup'))loadRequests()});
+$('logout').onclick=async()=>{await request('./api/logout',{});location.href='./index.html'};
+Promise.all([request('./api/me'),request('./api/query-issues')]).then(([user,issues])=>{
+ $('applicant').defaultValue=user.display_name;$('recipientEmail').defaultValue=user.work_email||'';
+ $('identity').textContent=user.display_name;
+ mountIssueSearch($('issueSearch'),issues,{onRequest:openApplication});
+}).catch(error=>{$('issueSearch').textContent=error.message});
+loadRequests();
+</script>
+</body>
+</html>

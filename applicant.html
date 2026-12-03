@@ -1,0 +1,394 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>事项申报</title>
+<style>:root{font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#1d1d1f;background:#f5f5f7}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:9px 14px;background:#e8e8ed;font-weight:600;color:#1d1d1f}button.primary{background:#007aff;color:#fff}button:disabled{opacity:.45;cursor:not-allowed}.shell{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100vh}nav{background:white;border-right:1px solid #e5e5e7;padding:30px 16px}nav h1{font-size:21px;margin:0 10px 28px}nav a,nav button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border-radius:9px;text-decoration:none;color:#1d1d1f;background:transparent;font-weight:600}nav a.on{background:#eaf3ff;color:#0066cc}nav p{font-size:12px;color:#86868b;margin:28px 10px 8px}main{max-width:1260px;width:100%;margin:auto}h2{font-size:28px;margin:0 0 4px}h3{font-size:17px;margin:0 0 12px}.sub,.muted{color:#86868b}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;margin-top:22px}.card{margin-bottom:var(--wb-action-offset)}.toolbar{display:flex;gap:var(--wb-action-gap);align-items:center;margin-bottom:var(--wb-title-gap)}.toolbar input{flex:1;min-width:0}.list-item{width:100%;display:block;text-align:left;background:transparent;padding:12px 5px;border-radius:0;border-bottom:1px solid #e5e5e7}.list-item strong{display:block;font-size:14px}.list-item small{color:#86868b}.list-item.on{color:#0066cc}.line{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #e5e5e7}.line>label{font-weight:600;padding-top:8px}.line input,.line textarea,.line select{width:100%;padding:8px;border:0;background:#f8f8fa;border-radius:7px}.line textarea{min-height:100px}.triple{display:grid;grid-template-columns:1fr 1fr 120px;gap:8px}.actions{display:flex;flex-wrap:wrap}.check{display:inline-flex;align-items:center;gap:6px;margin:7px 15px 7px 0}.check input{width:16px;height:16px}.message{font-size:13px;color:#0066cc;min-height:19px}.row{border-top:1px solid #eee;padding:10px 0;font-size:13px}.status{display:inline-block;background:#eaf3ff;color:#0066cc;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700}details{margin-top:14px}summary{cursor:pointer}@media(max-width:900px){.layout{grid-template-columns:1fr}}@media(max-width:700px){.shell{grid-template-columns:1fr}nav{border:0}.line{grid-template-columns:1fr}.triple{grid-template-columns:1fr}}.return-reason{color:#b43a30;font-size:13px}.layout{align-items:start}#projectList{max-height:min(60dvh,var(--workspace-panel-height));overflow:auto}.list-group+.list-group{margin-top:18px}.list-group h3{font-size:13px;color:#6e6e73;margin:0 0 6px}.list-group h3 span{font-weight:400}.upload-format-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;color:#6e6e73;font-size:13px}.upload-format-line button{padding:3px 7px;background:transparent;color:#0066cc;font-size:13px}.format-dialog{width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}.format-dialog::backdrop{background:#0007}.format-dialog h3{margin:0}.format-dialog>p{font-size:13px}.format-dialog .ppt-guide{--flip-accent:#a94a2e}.format-dialog .actions{justify-content:flex-end;position:sticky;bottom:calc(-1 * var(--wb-panel-inset));padding-bottom:var(--wb-title-gap);background:var(--wb-paper)}@media(max-width:580px){.format-dialog .wb-flip-grid{grid-template-columns:minmax(0,1fr)}}
+.draft-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;border-bottom:1px solid #e5e5e7}.draft-row .list-item{border-bottom:0;overflow-wrap:anywhere}.draft-row .delete-draft-button{padding:6px 8px;font-size:12px;white-space:nowrap}
+.layout:has(>#detail[hidden]){grid-template-columns:minmax(0,1fr)}
+.agenda-example-field{display:grid;justify-items:start;gap:var(--wb-action-gap);min-width:0}
+.workbench-ui #openAgendaExample{padding:4px 8px;font-size:12px}
+.format-dialog.agenda-example-dialog{width:min(940px,calc(100vw - 32px))}
+#materialUpdateDialog{width:min(460px,calc(100vw - 32px))}
+.agenda-example-dialog img{display:block;width:100%;height:auto;margin-top:12px}
+#formTitle{margin:0;min-width:0;overflow-wrap:anywhere}
+#applicationTransferTitle{margin:var(--wb-action-offset) 0 var(--wb-title-gap)}
+#applicationFields .line{grid-template-columns:13.5rem minmax(0,1fr);align-items:start}
+#applicationFields .line>label{line-height:1.45;text-wrap:balance}
+#applicationFields .line :is(input,select,textarea){min-width:0}
+#applicationFields .line textarea{display:block;resize:vertical}
+#applicationFields .line .triple{grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
+#applicationFields .note-label>label{display:block;padding-top:8px;font-weight:600;line-height:1.45}
+#applicationFields .note-hint{margin:6px 0 0;font-size:13px;color:var(--wb-guide)}
+#applicationFields .select-field{position:relative}
+#applicationFields .select-field select{appearance:none;padding-left:36px}
+#applicationFields .select-field::after{content:"";position:absolute;top:50%;left:13px;width:9px;height:9px;border-right:2px solid var(--wb-brand);border-bottom:2px solid var(--wb-brand);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+#applicationFields #date{position:relative;padding-left:39px}
+#date::-webkit-calendar-picker-indicator{position:absolute;top:50%;left:10px;transform:translateY(-50%);width:21px;height:21px;margin:0;padding:0;opacity:1;cursor:pointer}
+#formatRequirements span{font-size:18px;line-height:1;vertical-align:-1px}
+#departments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+#departments .check{min-width:0;min-height:40px;margin:0;padding:6px 9px;border:1px solid var(--wb-rule);border-radius:8px}
+#departments .check input{margin:0;flex:none;accent-color:var(--wb-primary)}
+#departments .check span{line-height:1.4}
+@media(max-width:940px){
+ #applicationFields .line{grid-template-columns:minmax(0,1fr);gap:6px}
+ #applicationFields .line>label,#applicationFields .note-label>label{padding-top:0}
+}
+@media(max-width:640px){#departments{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){#applicationFields .line .triple{grid-template-columns:minmax(0,1fr)}}
+.application-switch{display:flex;flex-wrap:wrap;gap:var(--wb-action-gap);margin:0 0 var(--wb-title-gap)}
+.application-switch a{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:8px;color:var(--wb-heading);text-decoration:none;font-size:13px}
+.application-switch a:hover,.application-switch a[aria-current="page"]{background:var(--wb-selection);color:var(--wb-brand)}
+</style><meta name="robots" content="noindex"><script src="./demo-bootstrap.js"></script><link rel="stylesheet" href="./sidebar.css"><script src="./sidebar.js" defer></script></head>
+<body class="workbench-ui"><div class="shell sidebar-layout" data-sidebar-role="applicant"><header class="workbench-masthead"><span class="workbench-wordmark" role="img" aria-label="国泰君安期货"></span><h1 class="workbench-name">总办会工作台 · 演示版</h1><p id="identity"></p></header><nav><a class="on" href="./applicant.html" aria-label="事项申报"><span class="sidebar-link-label">事项申报</span><span data-sidebar-count="applicant-projects" data-sidebar-include="applicant-drafts" hidden></span></a><a href="./query.html" aria-label="申请查阅"><span class="sidebar-link-label">申请查阅</span><span data-sidebar-count="applicant-lookup" hidden></span></a><button id="logout">退出登录</button></nav><main><div class="form-view-toolbar"><h2 id="pageTitle" class="wb-page-title">事项申报</h2><button id="new" class="primary" type="button" disabled>新建</button><button id="backToApplications" class="wb-list-back" type="button" hidden><span aria-hidden="true">←</span>返回列表</button></div><p id="withdrawMessage" class="message" role="status" hidden></p><div id="applicationLayout" class="layout single-pane"><section id="applicationList" class="card"><div class="application-switch" role="group" aria-label="申报列表"><a id="submittedApplications" href="./applicant.html" aria-current="page">我的申报 <span data-sidebar-count="applicant-projects" data-sidebar-include="applicant-drafts" hidden></span></a><a id="draftApplications" href="./applicant.html?tab=drafts">草稿 <span data-sidebar-count="applicant-drafts" hidden></span></a></div><div class="toolbar"><input id="search" type="search" aria-label="搜索议题名称或汇报人" placeholder="输入议题名称或汇报人，多个关键词用空格分隔"></div><div id="projectList" data-notice-list="applicant-projects"></div></section><div id="detail" class="workspace-detail wb-list-detail" hidden><nav class="wb-section-nav" aria-label="事项申报章节" data-wb-directory><a href="#applicationFields">事项申报表</a><a href="#applicationProgress">申报进度</a></nav><section class="card" id="applicationFields"><div class="toolbar"><h3 id="formTitle" tabindex="-1" style="flex:1">事项申报表</h3><button id="withdraw" type="button" hidden>撤回申报</button></div><div class="line"><label for="date">申报日期 <span class="required">*</span></label><input id="date" type="date" required></div><div class="line"><label for="title">议题名称 <span class="required">*</span></label><input id="title" placeholder="关于……的议题" required></div><div class="line"><label id="reportingFieldsLabel" for="presenter">汇报人、列席人及汇报时长 <span class="required">*</span></label><div class="triple" role="group" aria-labelledby="reportingFieldsLabel"><input id="presenter" aria-label="汇报人" placeholder="汇报人" required><input id="attendees" aria-label="列席人" placeholder="列席人（没有可填无）" required><input id="duration" aria-label="汇报时长（分钟）" type="number" min="1" step="1" placeholder="时长（分钟）" required></div></div><div class="line"><label for="details">上会背景、议题内容 <span class="required">*</span></label><div class="agenda-example-field"><textarea id="details" required placeholder="1. 用通俗易懂的语言描述上会背景与缘由；&#10;2. 对上会材料内容进行简要说明。"></textarea><button type="button" id="openAgendaExample" aria-haspopup="dialog">查看填写样例</button></div></div><div class="line"><label>议题及附件 <span class="required">*</span></label><div><button id="chooseFiles" type="button">选择文件</button><input id="files" type="file" multiple accept=".html,.htm,.doc,.docx,.ppt,.pptx,.pdf" hidden aria-describedby="uploadFormats"><div id="fileNames"></div><div id="uploadFormats" class="upload-format-line"><span>支持文件格式：HTML、HTM、DOC、DOCX、PPT、PPTX、PDF。</span><button id="formatRequirements" type="button" aria-haspopup="dialog" aria-controls="formatDialog">格式要求 <span aria-hidden="true">▾</span></button></div><div id="materialHistory" class="material-history"></div></div></div><div class="line"><div class="note-label"><label for="note">备注 <span class="required">*</span></label><p id="noteHint" class="note-hint">填写已征询部门的意见，避免影响流程推进</p></div><textarea id="note" required aria-describedby="noteHint" placeholder="1.原则上所有上会议题都应征询合规部门意见&#10;2.如事项涉及其他部门，请做前置征询，并在此标注相关部门意见"></textarea></div><div class="line"><label for="urgency">紧急程度</label><div class="select-field"><select id="urgency"><option>普通</option><option>紧急</option><option>特急</option></select></div></div><section id="applicationTransfer" aria-labelledby="applicationTransferTitle"><h3 id="applicationTransferTitle">相关部门意向征集 <span class="required" aria-hidden="true">*</span></h3>
+<p class="form-guidance note-hint">已备注征询过的部门，无需重复征询，若不确定需征集的部门，请联系陈晓宁</p>
+<p id="transferRetryHint" class="note-hint" role="status" hidden></p>
+<div id="departments" role="group" aria-labelledby="applicationTransferTitle"></div><div id="transferList"></div></section>
+<div class="actions" id="applicationActions"><button id="save" type="button">保存草稿</button><button id="submit" class="primary" type="button">提交</button><button id="deleteDraft" class="danger" type="button" hidden>删除</button></div></section><section class="card" id="applicationProgress"><div class="toolbar"><h3>申报进度</h3><span id="status" class="status"></span></div><ol id="progress" class="application-timeline" aria-label="申报流程"></ol><p id="returnReason" class="return-reason"></p><details data-wb-reveal><summary>历史记录</summary><div id="history"></div></details></section><p id="message" class="message" role="status"></p></div></div></main></div>
+<dialog id="agendaExample" class="format-dialog agenda-example-dialog" aria-labelledby="agendaExampleTitle">
+<h3 id="agendaExampleTitle">上会背景、议题内容样例</h3>
+<img src="./agenda-content-example.png" alt="三条填写样例，分别介绍办公设备报修、办公物品领用和档案抽查的上会背景。" width="1320" height="954" loading="lazy">
+<form method="dialog" class="actions"><button type="submit">关闭</button></form>
+</dialog>
+<dialog id="formatDialog" class="format-dialog" aria-labelledby="formatTitle">
+<h3 id="formatTitle" tabindex="-1" autofocus>材料格式要求</h3>
+<p class="muted">支持文件格式：HTML、HTM、DOC、DOCX、PPT、PPTX、PDF。</p>
+<div class="wb-flip-grid">
+ <div class="wb-flip"><div class="wb-flip-inner">
+  <button class="wb-flip-face wb-flip-front" type="button" data-flip-toggle><span class="wb-flip-art" aria-hidden="true">DOCX</span><strong>Word 材料格式标准</strong><span class="wb-flip-prompt">翻看规范</span></button>
+  <section class="wb-flip-face wb-flip-back" aria-labelledby="wordGuideTitle" tabindex="-1" inert>
+   <h4 id="wordGuideTitle">Word 材料格式标准</h4>
+   <ul><li>标题：小二号宋体，加粗、居中。</li><li>正文：四号仿宋，行距 29 磅。</li><li>序号层级：“一、”黑体三号；“（一）”楷体三号；“1.”仿宋三号；“（1）”仿宋三号。</li></ul>
+   <div class="wb-flip-actions"><button class="example-link" type="button" data-flip-toggle>返回封面</button></div>
+  </section>
+ </div></div>
+ <div class="wb-flip ppt-guide"><div class="wb-flip-inner">
+  <button class="wb-flip-face wb-flip-front" type="button" data-flip-toggle><span class="wb-flip-art" aria-hidden="true">PPTX</span><strong>PPT 视觉呈现规范</strong><span class="wb-flip-prompt">翻看规范</span></button>
+  <section class="wb-flip-face wb-flip-back" aria-labelledby="pptGuideTitle" tabindex="-1" inert>
+   <h4 id="pptGuideTitle">PPT 视觉呈现规范</h4>
+   <ul><li>字体统一使用微软雅黑，字号保持层级一致。</li><li>序号字体使用微软雅黑，层级可参照 Word 材料。</li><li>字号可根据稿件实际情况微调。</li></ul>
+   <div class="wb-flip-actions"><button class="example-link" type="button" data-flip-toggle>返回封面</button></div>
+  </section>
+ </div></div>
+</div>
+<div class="actions"><button id="formatClose" type="button">关闭</button><button id="formatConfirm" type="button" class="primary" hidden disabled>继续选择文件</button></div>
+</dialog>
+<dialog id="materialUpdateDialog" class="format-dialog" aria-labelledby="materialUpdateTitle" aria-describedby="materialUpdateHint">
+<h3 id="materialUpdateTitle">更新材料</h3>
+<p id="materialUpdateHint">更新后的材料需给相关部门重新确认。</p>
+<form method="dialog" class="actions"><button type="submit" autofocus>取消</button><button id="materialUpdateConfirm" type="button" class="primary">继续选择文件</button></form>
+</dialog>
+<script src="./issue-search.js"></script><script src="./application-progress.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('openAgendaExample').onclick=()=>$('agendaExample').showModal();
+const fields=['date','title','presenter','attendees','duration','details','urgency','note'];
+let projects=[],selected=null,departments=[],selectionRequest=0,draftPage;
+function selectApplicationTab(drafts){
+ if(draftPage!==undefined&&draftPage!==drafts)window.history.replaceState(null,'',drafts?'./applicant.html?tab=drafts':'./applicant.html');
+ draftPage=drafts;
+ $('projectList').dataset.noticeList=drafts?'applicant-drafts':'applicant-projects';
+ $('submittedApplications').setAttribute('aria-current',drafts?'false':'page');
+ $('draftApplications').setAttribute('aria-current',drafts?'page':'false');
+}
+selectApplicationTab(new URLSearchParams(location.search).get('tab')==='drafts');
+async function api(path,data){
+ const response=await fetch(path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ const result=await response.json();
+ if(!response.ok)throw Error(result.error||'操作失败');
+ if(path==='./api/projects/action')globalThis.workbenchNotices?.refresh();
+ return result;
+}
+function renderList(){
+ const query=issueSearchTerms($('search').value);
+ const unread=new Map((globalThis.workbenchNotices?.unreadIds($('projectList').dataset.noticeList)||[]).map((id,index)=>[id,index]));
+ const list=projects.filter(item=>item.isDraft===draftPage&&issueSearchMatches(query,[item.values?.title,item.values?.presenter])).sort((a,b)=>
+  (unread.get(a.id)??unread.size)-(unread.get(b.id)??unread.size)||(b.pendingEnteredAt||0)-(a.pendingEnteredAt||0));
+ const rows=list.map(item=>{
+  const id=esc(item.id),title=esc(item.values?.title||(item.status==='草稿'?'未命名草稿':'未命名议题'));
+  const entry='<button type="button" class="list-item '+(selected?.id===item.id?'on':'')+'" data-id="'+id+'"><strong>'+title+
+   '</strong><small>'+esc(item.isDraft&&item.status!=='草稿'?'待补全 · '+applicationStatus(item):applicationStatus(item))+' · '+esc(item.values?.date||'未填日期')+'</small></button>';
+  return item.status!=='草稿'?entry:'<div class="draft-row">'+entry+
+   '<button type="button" class="danger delete-draft-button" data-delete-draft="'+id+'" aria-label="删除草稿：'+title+'"'+
+   ($('deleteDraft').disabled?' disabled':'')+'>删除草稿</button></div>';
+ }).join('');
+ $('projectList').innerHTML='<div class="list-group"><h3>'+(draftPage?'草稿':'我的申报')+' <span>('+list.length+
+  ')</span></h3>'+(rows||'<p class="muted">暂无记录</p>')+'</div>';
+}
+function applicantCanUpdateMaterials(item){
+ return !item.submittedMeetingId;
+}
+function applicantHasUploaded(item){
+ return Boolean(item.files?.length||item.materialHistory?.length);
+}
+function renderApplicantMaterials(){
+ const editable=applicantCanUpdateMaterials(selected);
+ $('chooseFiles').hidden=!editable;
+ $('chooseFiles').disabled=$('files').disabled=!editable||materialBusy;
+ $('chooseFiles').textContent=applicantHasUploaded(selected)?'更新材料':'选择文件';
+ $('fileNames').innerHTML=projectMaterialList(selected,editable&&!materialBusy,false);
+ renderMaterialHistory($('materialHistory'),selected);
+}
+function applyApplicantMaterialUpdate(item){
+ const previous=projects.find(row=>row.id===item.id);
+ if((item.materialVersion||0)<(previous?.materialVersion||0))return;
+ projects=projects.map(row=>row.id===item.id?item:row);
+ if(selected?.id===item.id){
+  const stateChanged=selected.status!==item.status||selected.submittedMeetingId!==item.submittedMeetingId||
+   (selected.status==='已通过'&&selected.isDraft!==item.isDraft);
+  selected=item;
+  selectApplicationTab(item.isDraft);
+  if(stateChanged)renderDetail();else renderApplicantMaterials();
+ }
+ renderList();
+}
+function refreshApplicantMaterials(item){
+ if(!item||materialBusy)return;
+ api('./api/projects?id='+encodeURIComponent(item.id)).then(applyApplicantMaterialUpdate).catch(()=>{});
+}
+function renderDetail(){
+ const open=Boolean(selected),alongside=selected?.status==='已通过'&&!draftPage;
+ $('applicationLayout').classList.toggle('single-pane',!alongside);
+ $('detail').hidden=!open;
+ $('applicationList').hidden=open&&!alongside;$('new').hidden=open;$('backToApplications').hidden=!open;
+ if(!open)return;
+ const status=applicationStatus(selected),isDraft=status==='草稿',editable=['草稿','待提交','退回待补充'].includes(status);
+ $('formTitle').textContent=selected.values?.title||'事项申报表';
+ $('status').textContent=status;
+ for(const key of fields){$(key).value=selected.values?.[key]||'';$(key).disabled=!isDraft}
+ renderApplicantMaterials();
+ $('applicationActions').hidden=!editable;
+ $('save').hidden=$('save').disabled=!isDraft;
+ $('submit').disabled=!editable;
+ $('withdraw').hidden=status==='草稿'||!!selected.submittedMeetingId;
+ $('deleteDraft').hidden=status!=='草稿';
+ const round=selected.round||0,allTransfers=selected.transfers||[];
+ const transfers=allTransfers.filter(item=>!removedDepartment(item.name));
+ const active=transfers.filter(item=>(item.round||0)===round),previous=transfers.filter(item=>(item.round||0)!==round);
+ const waiting=active.some(item=>!item.result&&!item.cancelled);
+ const replied=active.length&&!waiting&&status==='待提交';
+ $('transferRetryHint').hidden=!waiting&&!replied;
+ $('transferRetryHint').textContent=waiting?'本轮部门意见尚未收齐。':active.some(item=>item.result==='不同意')?
+  '部门意见已收齐，含不同意见。可继续征集，也可选择「征集完毕」并提交审核。':
+  '部门意见已收齐。请选择「征集完毕」并提交审核，或选择部门继续征集。';
+ $('departments').innerHTML=departments.map(({name,reviewer})=>{
+  const checked=editable?selected.draftDepartments?.includes(name):active.some(item=>item.name===name);
+  return '<label class="check"><input type="checkbox" data-collect-department value="'+esc(name)+'"'+(checked?' checked':'')+(!editable||waiting?' disabled':'')+'><span>'+esc(name)+(reviewer?' · '+esc(reviewer):'')+'</span></label>';
+ }).join('')+'<label class="check"><input id="collectionComplete" type="checkbox"'+
+  ((editable?selected.draftCollectionComplete:selected.collectionComplete)?' checked':'')+(!editable||waiting?' disabled':'')+'><span>征集完毕</span></label>';
+ const line=item=>'<div class="row"><strong>'+esc(item.name)+'</strong> · '+esc(item.result||(item.cancelled?'已撤回':'待回复'))+(item.person?' · '+esc(item.person):'')+(item.comment?'<br>'+esc(item.comment):'')+'</div>';
+ $('transferList').innerHTML=active.map(line).join('')+(previous.length?'<details><summary>历史转阅意见</summary>'+previous.map(line).join('')+'</details>':'');
+ renderApplicationProgress($('progress'),selected);
+ $('returnReason').classList.toggle('return-reason',status==='退回待补充');
+ $('returnReason').textContent=status==='退回待补充'?'退回原因：'+(selected.returnReason||selected.reviewNote||'请补充材料'):
+  selected.status==='已通过'&&selected.reviewNote?'管理员审核意见：'+selected.reviewNote:'';
+ $('history').innerHTML=(selected.history||[]).map(filingHistoryLine).filter(Boolean)
+  .map(text=>'<div class="row">'+esc(text.replace(/秘书|管理人(?!员)/g,'管理员'))+'</div>').join('')||'暂无记录';
+ renderList();
+}
+function removedDepartment(name){return name==='风控部'||name==='风险管理部'}
+function filingHistoryLine(text){
+ if(/^(风控部|风险管理部)\s.*转阅[：:]/.test(text))return '';
+ const prefix='申报人发起转阅：';
+ if(!text.startsWith(prefix))return text;
+ const names=text.slice(prefix.length).split('、').filter(name=>!removedDepartment(name));
+ return names.length?prefix+names.join('、'):'';
+}
+function chosenDepartments(){return [...$('departments').querySelectorAll('[data-collect-department]:checked:not(:disabled)')].map(input=>input.value)}
+function collectionCompleteSelected(){return $('collectionComplete').matches(':checked:not(:disabled)')}
+$('departments').onchange=event=>{
+ if(!event.target.checked)return;
+ if(event.target.id==='collectionComplete'){
+  for(const input of $('departments').querySelectorAll('[data-collect-department]'))input.checked=false;
+ }else $('collectionComplete').checked=false;
+};
+function values(){return Object.fromEntries(fields.map(key=>[key,$(key).value.trim()]))}
+async function action(name,extra={}){
+ if(!selected||draftActionLocks)return;
+ lockDraftActions(true);
+ try{
+  const item=await api('./api/projects/action',{id:selected.id,action:name,...extra});
+  projects=projects.map(x=>x.id===item.id?item:x);selected=item;selectApplicationTab(item.isDraft);renderDetail();$('message').textContent='操作已保存。';
+ }catch(error){$('message').textContent=error.message}
+ finally{lockDraftActions(false)}
+}
+function openApplication(item){
+ selected=item;
+ selectApplicationTab(item.isDraft);
+ $('message').textContent='';
+ $('withdrawMessage').hidden=true;
+ renderDetail();
+ refreshApplicantMaterials(item);
+ if($('applicationList').hidden){
+  document.querySelector('main').scrollTop=0;
+  document.scrollingElement.scrollTop=0;
+  $('formTitle').focus({preventScroll:true});
+ }
+}
+$('projectList').onclick=async event=>{
+ const remove=event.target.closest('[data-delete-draft]');
+ if(remove){deleteDraft(projects.find(item=>item.id===remove.dataset.deleteDraft));return}
+ const row=event.target.closest('[data-id]');
+ if(!row)return;
+ const noticeSection=$('projectList').dataset.noticeList;
+ const id=row.dataset.id,notices=globalThis.workbenchNotices,version=notices?.token(noticeSection,id),request=++selectionRequest;
+ try{
+  const item=version?await api('./api/projects?id='+encodeURIComponent(id)):projects.find(item=>item.id===id);
+  if(!item||request!==selectionRequest)return;
+  if(version)projects=projects.map(project=>project.id===id?item:project);
+  openApplication(item);
+  if(version)notices.read(noticeSection,id,version);
+ }catch(error){$('withdrawMessage').hidden=false;$('withdrawMessage').textContent=error.message}
+};
+$('search').oninput=renderList;
+$('new').onclick=async()=>{
+ const button=$('new'),list=$('applicationList');
+ selectionRequest++;
+ button.disabled=list.inert=true;
+ try{
+  const item=await api('./api/projects/action',{action:'new'});
+  projects=[item,...projects.filter(project=>project.id!==item.id)];
+  $('search').value='';
+  openApplication(item);
+ }catch(error){
+  $('withdrawMessage').textContent=error.message;
+  $('withdrawMessage').hidden=false;
+ }finally{button.disabled=list.inert=false}
+};
+$('backToApplications').onclick=()=>{
+ if(!selected||draftActionLocks)return;
+ if(!$('submit').disabled&&((selected.status==='草稿'&&Object.entries(values()).some(([key,value])=>value!==String(selected.values?.[key]??'').trim()))||
+  chosenDepartments().sort().join()!==(selected.draftDepartments||[]).filter(name=>!removedDepartment(name)).sort().join()||
+  collectionCompleteSelected()!==Boolean(selected.draftCollectionComplete))&&
+  !confirm('还有未保存的修改。确定放弃修改并返回列表？'))return;
+ selected=null;
+ renderDetail();renderList();
+ $('new').focus();
+};
+for(const name of ['save','submit'])$(name).onclick=()=>{
+ const isDraft=selected?.status==='草稿';
+ if(name==='submit'&&isDraft&&fields.some(key=>!$(key).reportValidity()))return;
+ const departments=chosenDepartments(),collectionComplete=collectionCompleteSelected();
+ if(name==='submit'&&!departments.length&&!collectionComplete){
+  $('message').textContent='请选择相关部门，或选择征集完毕。';
+  $('collectionComplete').focus();return;
+ }
+ action(name,{...(isDraft?{values:values()}:{}),departments,collectionComplete,round:selected?.round||0});
+};
+let draftActionLocks=0;
+function lockDraftActions(lock){
+ draftActionLocks+=lock?1:-1;
+ const disabled=draftActionLocks>0;
+ $('deleteDraft').disabled=disabled;
+ $('backToApplications').disabled=disabled;
+ $('projectList').querySelectorAll('[data-delete-draft]').forEach(button=>button.disabled=disabled);
+}
+async function deleteDraft(item){
+ if(item?.status!=='草稿'||$('deleteDraft').disabled||!confirm('删除草稿「'+(item.values?.title||'未命名草稿')+'」？'))return;
+ const feedback=$('withdrawMessage');
+ lockDraftActions(true);
+ try{
+  await api('./api/projects/action',{id:item.id,action:'delete'});
+  projects=projects.filter(project=>project.id!==item.id);
+  if(selected?.id===item.id){selected=null;renderDetail()}
+  renderList();
+  feedback.textContent='草稿已删除。';
+ }catch(error){feedback.textContent=error.message}
+ finally{feedback.hidden=false;lockDraftActions(false)}
+}
+$('deleteDraft').onclick=()=>deleteDraft(selected);
+$('withdraw').onclick=async()=>{
+ const item=selected,button=$('withdraw');
+ if(!item||draftActionLocks||item.status==='草稿'||item.submittedMeetingId||!confirm('撤回「'+(item.values.title||'未命名事项')+'」？撤回后恢复为草稿。'+(item.agenda?'该事项也会移出会议议程。':'')))return;
+ button.disabled=true;
+ lockDraftActions(true);
+ try{
+  const updated=await api('./api/projects/action',{id:item.id,action:'withdraw'});
+  projects=projects.map(project=>project.id===updated.id?updated:project);
+  if(selected?.id===updated.id){selected=updated;selectApplicationTab(updated.isDraft);renderDetail()}
+  renderList();
+  const message=$('withdrawMessage');
+  message.textContent='事项已撤回，可在「草稿」中修改后重新提交。';
+  message.hidden=false;
+ }catch(error){$('message').textContent=error.message}
+ finally{button.disabled=false;lockDraftActions(false)}
+};
+let formatCountdown,materialBusy=false;
+function showFormatRequirements(chooseFile=false){
+ clearInterval(formatCountdown);
+ $('formatDialog').querySelectorAll('.wb-flip').forEach(card=>setWorkbenchCardFace(card,chooseFile));
+ $('formatClose').textContent=chooseFile?'取消':'关闭';
+ $('formatConfirm').hidden=!chooseFile;
+ $('formatConfirm').disabled=chooseFile;
+ $('formatDialog').showModal();
+ if(chooseFile){let seconds=3;$('formatConfirm').textContent='继续选择文件（'+seconds+' 秒）';formatCountdown=setInterval(()=>{seconds--;$('formatConfirm').textContent=seconds?'继续选择文件（'+seconds+' 秒）':'继续选择文件';if(!seconds){clearInterval(formatCountdown);$('formatConfirm').disabled=false}},1000)}
+}
+$('formatRequirements').onclick=()=>showFormatRequirements();
+$('chooseFiles').onclick=()=>{
+ if(applicantHasUploaded(selected))$('materialUpdateDialog').showModal();
+ else showFormatRequirements(true);
+};
+$('formatClose').onclick=()=>$('formatDialog').close();
+$('formatDialog').onclose=()=>clearInterval(formatCountdown);
+$('formatConfirm').onclick=()=>{if($('formatConfirm').disabled)return;$('formatDialog').close();$('files').click()};
+$('materialUpdateConfirm').onclick=()=>{$('materialUpdateDialog').close();$('files').click()};
+async function changeApplicantMaterials(work,message){
+ const item=selected;
+ if(!item||!applicantCanUpdateMaterials(item)||materialBusy)return;
+ const saveDisabled=$('save').disabled,submitDisabled=$('submit').disabled;
+ materialBusy=true;lockDraftActions(true);$('save').disabled=$('submit').disabled=true;
+ renderApplicantMaterials();
+ try{
+  await work(item);
+  globalThis.workbenchNotices?.refresh();
+  if(selected?.id===item.id)$('message').textContent=message;
+ }catch(error){if(selected?.id===item.id)$('message').textContent=error.message}
+ finally{
+  materialBusy=false;lockDraftActions(false);
+  if(selected?.id===item.id){
+   const frozen=selected.status!==item.status||!!selected.submittedMeetingId;
+   if(frozen)renderDetail();else{
+    $('save').disabled=saveDisabled;$('submit').disabled=submitDisabled;
+    renderApplicantMaterials();
+   }
+  }else if(selected)renderDetail();
+ }
+}
+$('fileNames').onclick=event=>{
+ const button=event.target.closest('[data-remove-material]');
+ if(!button||materialBusy)return;
+ const name=button.dataset.removeMaterial;
+ if(!confirm('移除附件「'+name+'」？'))return;
+ changeApplicantMaterials(async item=>{
+  applyApplicantMaterialUpdate(await api('./api/projects/action',{id:item.id,action:'remove-material',name}));
+ },'附件已移除。');
+};
+$('files').onchange=async event=>{
+ const files=[...event.target.files];
+ event.target.value='';
+ if(!files.length||!selected)return;
+ if(files.some(file=>!['html','htm','doc','docx','ppt','pptx','pdf'].includes(file.name.split('.').pop().toLowerCase()))){$('message').textContent='请选择页面列出的文件格式。';return}
+ if(selected.status==='已通过'&&!confirm('确认保存选中的会议附件？'))return;
+ await changeApplicantMaterials(async item=>{
+  for(const file of files){
+   const response=await fetch('./api/upload?'+new URLSearchParams({id:item.id,name:file.name}),{method:'POST',body:file});
+   const result=await response.json();
+   if(!response.ok)throw Error(result.error||'上传失败');
+   applyApplicantMaterialUpdate(result.project);
+  }
+ },'附件已上传。');
+};
+window.addEventListener('focus',()=>refreshApplicantMaterials(selected));
+document.addEventListener('workbench-projects-changed',event=>{
+ if(!event.detail.includes('applicant-projects'))return;
+ api('./api/projects').then(items=>{
+  const known=new Map(projects.map(item=>[item.id,item]));
+  projects=items.map(item=>(known.get(item.id)?.materialVersion||0)>(item.materialVersion||0)?known.get(item.id):item);
+  const latest=projects.find(item=>item.id===selected?.id);
+  if(latest&&!materialBusy&&(latest.status!==selected.status||latest.submittedMeetingId!==selected.submittedMeetingId||
+     (latest.materialVersion||0)>(selected.materialVersion||0)))applyApplicantMaterialUpdate(latest);
+  else if(!$('applicationList').hidden)renderList();
+ }).catch(()=>{});
+});
+document.addEventListener('workbench-notices-cleared',event=>{
+ if(event.detail.includes($('projectList').dataset.noticeList)&&!$('applicationList').hidden)renderList();
+});
+$('logout').onclick=async()=>{await api('./api/logout',{});location.href='./index.html'};
+Promise.all([api('./api/me'),api('./api/projects'),api('./api/departments')]).then(([me,items,names])=>{$('identity').textContent=me.display_name;projects=items;departments=names;renderList();$('new').disabled=false}).catch(error=>{$('projectList').textContent=error.message});
+</script></body></html>

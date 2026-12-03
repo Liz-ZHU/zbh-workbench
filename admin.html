@@ -1,0 +1,2168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>总办会事项申报</title>
+<style>
+:root{font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;color:#1d1d1f;background:#f5f5f7}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}header{max-width:1060px;margin:auto;padding:44px 24px 18px}h1{font-size:32px;letter-spacing:-.03em;margin:0 0 5px}h2{font-size:18px;margin:0 0 15px}h3{font-size:15px;margin:0 0 12px}.sub,.hint{color:#86868b}.sub{margin:0}.hint{font-size:12px;margin:8px 0}.wrap{max-width:1060px;margin:auto;padding:0 24px 50px}.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:20px}.card{margin:0 0 var(--wb-action-offset);box-shadow:0 1px 4px #00000008}.list{border-top:1px solid #e5e5e7}.line{display:grid;grid-template-columns:145px 1fr;gap:15px;align-items:start;padding:13px 0;border-bottom:1px solid #e5e5e7}.line>label{font-weight:600;padding-top:9px}.line input:not([type=file]):not([type=checkbox]),.line textarea,.line select{width:100%;border:0;outline:0;background:transparent;color:#1d1d1f;padding:8px 0}.line textarea{min-height:76px;resize:vertical}.line input[type=file]{max-width:100%;padding:8px 0}.line input:focus,.line textarea:focus{background:#f7f7f9;border-radius:6px}.actions{display:flex;flex-wrap:wrap}button{border:0;border-radius:9px;padding:9px 15px;background:#e8e8ed;color:#1d1d1f;font-weight:600}button.primary{background:#007aff;color:white}button.danger{background:#fff0ef;color:#bc3535}button:disabled{opacity:.42;cursor:not-allowed}.badge{display:inline-block;padding:5px 11px;border-radius:30px;background:#eaf3ff;color:#0067d8;font-size:13px;font-weight:700}.stack{display:grid;gap:9px}.check{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee}.check input{width:16px;height:16px}.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee}.row:last-child{border:0}.muted{color:#86868b}.notice{padding:12px 14px;border-radius:10px;background:#f5f5f7;margin-top:13px}.result{display:grid;grid-template-columns:100px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #eee}.result:last-child{border:0}.small{font-size:12px}.sectiontitle{display:flex;justify-content:space-between;align-items:center;gap:var(--wb-action-gap);margin-bottom:var(--wb-title-gap)}.sectiontitle h2{margin:0}.step{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #eee}.num{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e8e8ed;color:#666;font-size:12px}.step.active .num{background:#007aff;color:white}.step.done .num{background:#dff5e6;color:#1d8a45}.step span:last-child{margin-left:auto;color:#86868b;font-size:12px}@media(max-width:760px){.grid{grid-template-columns:1fr}.line{grid-template-columns:1fr;gap:2px}.line>label{padding-top:0}header{padding-top:28px}}
+</style>
+<style>.triple{display:grid;grid-template-columns:1fr 1fr 120px;gap:10px}.triple input{min-width:0;border-bottom:1px solid #e5e5e7!important}.project-status{margin-top:18px;border-top:1px solid #eee;padding-top:15px;display:flex;justify-content:space-between}.project-status strong{color:#007aff}details summary{cursor:pointer;font-weight:600;list-style:none}details summary:after{content:'⌄';float:right;color:#86868b}details[open] summary:after{content:'⌃'}@media(max-width:600px){.triple{grid-template-columns:1fr}}</style>
+<style>
+.app-shell{display:grid;grid-template-columns:218px minmax(0,1fr);min-height:100vh}.side-nav{background:#fff;border-right:1px solid #e5e5e7;padding:34px 16px;position:sticky;top:0;height:100vh}.side-nav h1{font-size:21px;margin:0 10px 30px}.side-nav .nav-title{font-size:12px;color:#86868b;margin:0 10px 12px}.side-nav button{display:flex;justify-content:space-between;width:100%;margin:4px 0;background:transparent;text-align:left}.side-nav button.on{background:#eaf3ff;color:#0066cc}.work-main{min-width:0}.board{max-width:1420px;margin:auto}.board-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.board-head h2{font-size:29px;margin:0}.board-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(340px,1fr);gap:18px}.board-grid.pending{grid-template-columns:1fr}.board-list,.agenda{min-width:0}.board-list input{width:100%;padding:12px 14px;border:0;border-radius:10px;background:#f5f5f7;font:inherit;margin:10px 0 20px}.item-head,.item-card{display:grid;grid-template-columns:minmax(190px,2.7fr) minmax(60px,.7fr) minmax(85px,1fr) 70px 54px;gap:12px;align-items:center}.item-head{font-size:12px;color:#86868b;padding:0 8px 11px;border-bottom:1px solid #e5e5e7}.item-card{padding:17px 8px;border-bottom:1px solid #e5e5e7;cursor:grab}.item-card:hover,.agenda-item:hover{background:#f8faff}.item-card span{color:var(--wb-muted)}.item-card .priority{font-weight:600}.priority.特急{color:#d53b31}.priority.紧急{color:#bc7700}.item-card:focus-visible,.agenda-item:focus-visible{outline:2px solid #007aff;outline-offset:2px}.agenda-tabs{display:flex;gap:8px;margin:18px 0}.agenda-tabs button.on{background:#007aff;color:white}.agenda-zone{min-height:270px;border:1px dashed #d9d9de;border-radius:12px;padding:9px}.agenda-zone.over{border-color:#007aff;background:#f2f7ff}.agenda-item{display:flex;gap:12px;align-items:flex-start;background:#fafafd;border:1px solid #e5e5e7;border-radius:10px;padding:13px;margin:8px 0;cursor:grab}.agenda-item b{color:#007aff}.agenda-item strong{font-size:14px}.agenda-item small{display:block;color:#86868b;margin-top:5px}.empty-list{padding:32px 10px;text-align:center;color:#86868b}.work-main header{max-width:1060px}.work-main .wrap{max-width:1060px}@media(max-width:1050px){.board-grid{grid-template-columns:1fr}}@media(max-width:720px){.app-shell{grid-template-columns:1fr}.side-nav{position:static;height:auto;padding:16px}.side-nav h1{margin-bottom:10px}.side-nav button{display:inline-flex;width:auto}.item-head{display:none}.item-card{grid-template-columns:1fr 1fr;gap:5px}.item-card strong{grid-column:1/-1}}
+</style>
+<style>
+.board-grid.pending .item-head,.board-grid.pending .item-card{grid-template-columns:minmax(190px,2.7fr) minmax(60px,.7fr) minmax(85px,1fr) 70px 54px 120px}.item-card .review-progress{font-size:12px;color:#0066cc}.meeting-fields{display:grid;gap:12px;margin:12px 0 18px}.meeting-fields label{font-size:12px;color:#6e6e73}.meeting-fields input{display:block;width:100%;height:38px;margin-top:5px;padding:0 10px;border:1px solid #d9d9de;border-radius:8px;background:#fff}.drop-line{height:3px;background:#007aff;border-radius:3px;margin:4px 2px;box-shadow:0 0 0 3px #007aff22}@media(max-width:720px){.board-grid.pending .item-card{grid-template-columns:1fr 1fr}}
+</style>
+<style>
+.item-head,.item-card{grid-template-columns:94px 36px minmax(190px,2.7fr) minmax(60px,.7fr) minmax(85px,1fr) 70px 54px}.board-grid.pending .item-head,.board-grid.pending .item-card{grid-template-columns:94px 36px minmax(190px,2.7fr) minmax(60px,.7fr) minmax(85px,1fr) 70px 54px 120px}.item-card .item-date,.item-card .item-seq{color:#86868b;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}.list-tools{display:flex;align-items:center;gap:8px;margin:10px 0 20px}.board-list .list-tools input{flex:1;min-width:120px;margin:0}.list-tools button{white-space:nowrap}.filter-panel{display:flex;gap:12px;align-items:end;padding:12px;margin:-8px 0 18px;background:#f5f5f7;border-radius:10px}.filter-panel[hidden],.filter-panel label[hidden]{display:none}.filter-panel label{flex:1;font-size:12px;color:#6e6e73}.filter-panel select{display:block;width:100%;height:36px;margin-top:5px;border:1px solid #d9d9de;border-radius:8px;background:white;padding:0 8px}.meeting-fields{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:1360px){.board-grid{grid-template-columns:1fr}}@media(max-width:1120px){.item-head{display:none}.list-tools{flex-wrap:wrap}.board-list .list-tools input{flex-basis:100%}.filter-panel{flex-wrap:wrap}.filter-panel label{min-width:130px}.item-card,.board-grid.pending .item-card{grid-template-columns:94px 1fr}.item-card .item-date{grid-column:1;grid-row:1}.item-card .item-seq{grid-column:2;grid-row:1}.item-card strong{grid-column:1/-1;grid-row:2}}@media(max-width:460px){.meeting-fields{grid-template-columns:1fr}}
+</style>
+<style>.board-list.return-over{outline:2px dashed #007aff;background:#f2f7ff}</style>
+<style>
+.board-grid.approved{grid-template-columns:minmax(0,1.65fr) 48px minmax(310px,1fr);gap:12px}
+.board-grid.approved.compact{grid-template-columns:clamp(176px,18%,204px) 48px minmax(0,1fr)}
+#approvedDropZone{display:flex;flex-direction:column;height:max(260px,calc(100dvh - 152px))}
+#approvedDropZone #projectList{min-height:0;overflow:auto}
+#projectListScroll{display:contents}
+#approvedDropZone>:not(#projectListScroll),#listHead{flex-shrink:0}
+.board-grid.approved .item-head,.board-grid.approved .item-card{grid-template-columns:18px 76px minmax(0,2.6fr) minmax(64px,1fr) minmax(40px,.8fr) minmax(40px,1fr) 44px 30px;gap:8px}
+.board-grid.approved .item-card{padding:13px 8px}
+.board-grid.approved .item-card>*{min-width:0;overflow-wrap:anywhere;grid-row:auto;grid-column:auto}
+.board-grid.approved.compact #approvedDropZone{padding-inline:12px}
+.board-grid.approved.compact .list-tools{flex-wrap:wrap;gap:var(--wb-action-gap);margin-block:0 var(--wb-title-gap)}
+.board-grid.approved.compact .list-tools input{flex-basis:100%;min-width:0}
+.board-grid.approved.compact .list-tools>button,.board-grid.approved.compact #filterButton{padding:6px 8px}
+.board-grid.approved.compact #projectListScroll{display:block;min-height:0;overflow:auto;overscroll-behavior-inline:contain}
+.board-grid.approved.compact #projectListScroll:focus-visible{outline:2px solid var(--wb-brand);outline-offset:-2px}
+.board-grid.approved.compact #approvedDropZone #projectList{overflow:visible}
+.board-grid.approved.compact :is(.item-head,.item-card){min-width:650px;grid-template-columns:18px minmax(122px,1.25fr) 72px 76px minmax(98px,1fr) 56px 44px 92px}
+.board-grid.approved.compact .item-head{display:grid;position:sticky;top:0;z-index:1;padding-inline:8px;background:var(--wb-paper)}
+#agendaScrollHint{margin:2px 0 6px}
+.board-list input[type=checkbox]{width:16px;height:16px;padding:0;margin:0;accent-color:#007aff}.batch-select{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;color:#6e6e73;font-size:12px}.batch-select label{display:flex;align-items:center;gap:7px;cursor:pointer}.batch-import{display:grid;place-items:start center;padding-top:150px}.batch-select[hidden],.batch-import[hidden]{display:none}.batch-import button{width:42px;height:42px;padding:0;border-radius:50%;background:#007aff;color:white;font-size:25px;line-height:1}.batch-import button:disabled{background:#e8e8ed;color:#86868b}.agenda-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.agenda-heading h2{margin:0}.agenda-heading button{font-size:12px;white-space:nowrap}.agenda-item input[type=checkbox]{width:16px;height:16px;flex:none;margin:3px 0 0;accent-color:#007aff}
+#agendaImportMessage:empty{display:none}
+@media(max-width:1100px){.board-grid.approved,.board-grid.approved.compact{grid-template-columns:1fr}.batch-import{padding:0}.batch-import button{transform:rotate(90deg);--wb-hover-transform:translateY(-2px) rotate(90deg)}}
+@media(min-width:1101px){#agendaPanel{max-height:max(260px,calc(100dvh - 152px));overflow:auto;padding-bottom:clamp(48px,12dvh,108px)}}
+@media(max-width:600px){
+ .board-grid.approved:not(.compact) .item-card{grid-template-columns:18px repeat(3,minmax(0,1fr))}
+ .board-grid.approved:not(.compact) .item-card strong{grid-column:2/-1;grid-row:1}
+}
+</style>
+<style>
+.post-toolbar{display:flex;justify-content:space-between;align-items:center;gap:var(--wb-action-gap);margin-bottom:var(--wb-title-gap)}.post-row{display:flex;align-items:start;gap:10px;padding:13px 0;border-bottom:1px solid #e5e5e7}.post-row input[type=checkbox]{width:16px;height:16px;flex:none;margin:4px 0;accent-color:#007aff}.post-row button{flex:1;text-align:left;background:transparent;padding:2px 4px}.post-row button strong{display:block}.post-row button small{display:block;color:#86868b;margin-top:4px}.post-row button.on{color:#0066cc}.post-detail-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.post-meta{color:#86868b;font-size:12px;margin:8px 0 14px}.post-agenda{padding-left:22px}.post-agenda li{margin:8px 0}.post-agenda details{margin-top:4px;font-size:12px;color:#6e6e73}.post-agenda summary{font-weight:400}.post-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.post-fields label,.post-full-label{font-size:12px;color:#6e6e73}.post-fields input,.post-full-label textarea,.post-files input{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid #d9d9de;border-radius:8px;background:white;color:#1d1d1f}.post-full-label textarea{min-height:100px;resize:vertical}.post-files{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.post-files label{font-size:12px;font-weight:600}.post-files small{display:block;color:#86868b;font-size:11px;margin-top:5px}.post-request{padding:16px 0;border-top:1px solid #e5e5e7}.post-request h3{margin-bottom:4px}.post-request .small{color:#6e6e73}.post-request textarea{display:block;width:100%;min-height:60px;margin:10px 0;padding:9px;border:1px solid #d9d9de;border-radius:8px}.post-link{color:#0066cc;font-weight:600;text-decoration:none}@media(max-width:600px){.post-fields,.post-files{grid-template-columns:1fr}.post-toolbar{align-items:start;flex-direction:column}}
+</style>
+<style>
+.side-nav .post-nav-title{margin-top:24px}
+.post-filters{display:grid;grid-template-columns:minmax(200px,1.6fr) repeat(2,minmax(130px,.8fr)) auto;gap:12px;align-items:end;margin:0 0 14px}
+.post-filters label{min-width:0;font-size:12px;color:#6e6e73}
+.post-filters input{width:100%;min-width:0;height:38px;margin-top:5px;padding:0 10px;border:1px solid #d9d9de;border-radius:8px;background:#fff;color:#1d1d1f}
+.post-filter-actions,.post-selection{display:flex;align-items:center;gap:8px}
+#postMeetingOverview>.post-toolbar,#postArchiveExports{flex-wrap:wrap}
+#postFilterMessage:empty,#postMessage:empty{display:none}
+#postMessage{white-space:pre-line;max-height:9em;overflow:auto}
+.post-year{border-top:1px solid #e5e5e7}
+.post-year-head{display:flex;align-items:center;gap:10px;padding:8px 0}
+.post-year-head input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:#007aff}
+.post-year-head button{display:flex;align-items:center;gap:8px;flex:1;padding:6px 0;background:transparent;text-align:left}
+.post-year-head button::before{content:"›";display:inline-block;color:#0066cc}
+.post-year-head button[aria-expanded=true]::before{transform:rotate(90deg)}
+.post-year-head small{margin-left:auto;color:#6e6e73;font-weight:400}
+.post-year-rows{padding-left:20px}
+#postMeetingList{min-height:0;overflow:auto;overscroll-behavior:contain}
+#postAgendaPane{margin-top:12px;padding:12px 16px}
+#postAgendaPane>summary{cursor:pointer}
+#postMeetingOverview #postMeetingList{max-height:max(240px,calc(100dvh - 295px))}
+.post-overview-head,.post-overview-row{display:grid;grid-template-columns:24px minmax(130px,1.25fr) 58px minmax(80px,1fr) 54px 66px 66px;gap:8px;align-items:center;min-width:535px}
+.post-overview-head{position:sticky;top:0;z-index:1;background:white;color:#6e6e73;font-size:12px;padding:9px 0;border-bottom:1px solid #e5e5e7}
+.post-overview-row button{flex:none}
+.post-overview-row button small{margin-top:5px;color:#566b84}
+.post-agenda-match{color:#0066cc;font-weight:600}
+.issue-title-button{text-align:left;padding:0;font:inherit;font-weight:600}
+#postIssueEditor{width:min(690px,calc(100% - 32px))}
+#postIssueForm fieldset{min-width:0;border:1px solid #e5e5e7;border-radius:10px;margin:12px 0;padding:12px}
+#postIssueForm legend{padding:0 4px;font-weight:600}
+#postIssueForm .post-fields{margin:0}
+#postIssueForm .wide{grid-column:1/-1}
+#postIssueForm textarea,#postIssueForm select{width:100%;display:block;padding:8px;border:1px solid #d9d9de;border-radius:8px;background:#fff;color:#1d1d1f;margin-top:5px;font:inherit}
+#postIssueForm textarea{resize:vertical}
+#postIssueForm .actions{justify-content:flex-end}
+.post-detail-top{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.post-detail-top h3{margin:0;flex:1}
+#postMeetingEditor{width:min(510px,calc(100% - 32px))}
+.post-preview-frame{display:block;width:100%;height:100%;min-height:280px;border:0;background:white}
+.post-preview-frame[hidden]{display:none}
+.post-preview-origin{margin:0 0 8px}
+.post-preview-dialog{width:min(940px,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+.post-preview-dialog::backdrop{background:#0007}
+.post-preview-dialog iframe{height:min(70dvh,900px)}
+.side-nav .agenda-nav-group{margin-top:16px}
+.side-nav .agenda-nav-group .nav-title{margin-bottom:4px}
+.side-nav .agenda-nav-group button{width:100%;padding-inline-start:18px}
+.agenda-draft-dialog h3{margin:0}
+.agenda-draft-dialog .actions,#agendaDraftPreview .actions{justify-content:flex-end}
+.agenda-draft-scroll{overflow-x:auto;margin-bottom:12px}
+.agenda-draft-table{width:100%;border-collapse:collapse;text-align:left}
+.agenda-draft-table th,.agenda-draft-table td{border-bottom:1px solid var(--wb-soft-line);padding:8px;white-space:nowrap}
+.agenda-draft-table th{font-weight:600;color:var(--wb-muted)}
+.agenda-draft-table td button+button{margin-left:6px}
+.agenda-draft-detail{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:12px 0}
+.agenda-draft-detail dd{margin:0;overflow-wrap:anywhere}
+.agenda-draft-topics{padding-inline-start:24px}
+.agenda-draft-topics li{margin-block:5px;overflow-wrap:anywhere}
+#postExportDialog{width:min(390px,calc(100% - 32px))}
+#postExportDialog h3{margin:0}
+#postMeetingDetail{background:#e9edf1}
+#postMeetingDetail .post-preview-frame{height:min(76dvh,900px)}
+.post-document-toolbar{display:flex;align-items:center;justify-content:space-between;gap:var(--wb-action-gap);flex-wrap:wrap;margin-bottom:var(--wb-title-gap);flex:none}
+.post-document-tabs,.post-document-actions{display:flex;flex-wrap:wrap;gap:var(--wb-action-gap);align-items:center}
+.post-document-tabs button.on{background:#fff;color:#0066cc;box-shadow:0 1px 4px #0002}
+.post-document-actions button,.post-document-tabs button{padding:7px 10px}
+.post-materials{margin-top:var(--wb-action-offset)}
+.post-materials ul{list-style:none;margin:0;padding:0}
+.post-materials .post-row{justify-content:space-between;align-items:center}
+.post-materials .post-row:last-child{border-bottom:0}
+.post-materials .post-row>div{min-width:0;overflow-wrap:anywhere}
+.post-materials .post-row small{display:block;margin-top:3px}
+.post-materials .post-row button{flex:none}
+.post-doc-message{margin:10px 0;color:#37536b;flex:none}
+.post-doc-message:empty{display:none}
+.post-paper{padding:22px clamp(15px,4vw,52px) 30px;background:#fff url('./post-document-watermark.png') center top/100% auto repeat-y;color:#171717;font:16px/1.7 'Songti SC',SimSun,serif;overflow-wrap:anywhere;box-shadow:0 1px 5px #0002}
+.post-paper-brand{border-bottom:1px solid #333;padding:0 0 6px}
+.post-paper-brand img{display:block;width:185px;height:auto;max-width:100%}
+.post-paper-title{margin:12px 0;font-size:24px;line-height:1.4;color:#bb1c23;text-align:center}
+.post-paper-issue{margin:0 0 12px;color:#bb1c23;font-weight:bold;text-align:center;border-bottom:2px solid #bb1c23;padding-bottom:6px}
+.post-paper-line{display:grid;grid-template-columns:4em minmax(0,1fr);align-items:baseline;gap:5px;margin:2px 0}
+.post-paper input,.post-paper textarea{width:100%;min-width:0;padding:3px 5px;border:1px solid #d9dfe7;border-radius:4px;background:#ffffffc9;color:inherit}
+.post-paper textarea{resize:vertical;display:block;line-height:1.55}
+.post-paper-datetime{display:flex;gap:5px;flex-wrap:wrap}
+.post-paper-datetime input,.post-paper-issue input{width:auto;max-width:100%}
+.post-paper-issue input{width:5em;color:#bb1c23;text-align:center}
+.post-minute-list>li{padding:4px 0 10px}
+.post-minute-list textarea{font:inherit;background:transparent}
+.post-minute-supplement{display:flex;align-items:flex-start;gap:8px}
+.post-minute-supplement button,#postAddMinute{flex:none;font-size:12px;padding:6px 9px}
+.post-paper-address{border-block:2px solid #bb1c23;margin-top:16px;padding:7px 0}
+.post-word-meta{margin-top:12px}
+.post-word-meta textarea,.post-legacy-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.transfer-note-text,.transfer-opinion-text{white-space:pre-wrap;overflow-wrap:anywhere}
+#transferList .transfer-note{margin:0 0 10px}
+.post-word-meta summary,.post-legacy summary{color:#425e75}
+.post-legacy{margin:10px 0;background:#f2f5f9;border-radius:6px;padding:8px;font:12px/1.6 -apple-system,BlinkMacSystemFont,sans-serif}
+@media(max-width:1100px){#postMeetingList{overscroll-behavior:auto}}
+@media(max-width:850px){.post-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.post-filters{grid-template-columns:1fr}.post-selection{flex-wrap:wrap}}
+#boardActionMessage:empty{display:none}
+.agenda-tools-wrap{container-type:inline-size;margin:var(--wb-action-offset) 0}
+.agenda-tools{display:grid;gap:var(--wb-title-gap)}
+.agenda-tool{min-width:0;padding:12px;border:1px solid var(--wb-rule);background:var(--wb-glass)}
+.agenda-tool .meeting-fields{grid-template-columns:minmax(110px,1.3fr) minmax(56px,1fr);gap:8px;margin:0}
+.agenda-tool .meeting-fields input{min-width:0;padding-inline:6px}
+.meeting-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:min(100%,280px);margin:14px 0;padding:4px;border:1px solid var(--wb-soft-line);border-radius:12px;background:var(--wb-glass)}
+.workbench-ui .meeting-mode button:not(.on){--wb-button-fill:transparent;color:var(--wb-muted);box-shadow:none}
+.agenda.online-agenda .agenda-tool{background:var(--wb-paper)}
+.workbench-ui #editOnlineBallot{--wb-button-fill:var(--wb-selection);color:var(--wb-brand)}
+#onlineBallotDialog{width:min(870px,calc(100% - 28px));padding:0;overflow:hidden;background:#f5f7fa}
+#onlineBallotDialog::backdrop{background:#182c4769;backdrop-filter:blur(3px)}
+#onlineBallotForm{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:calc(100dvh - 32px)}
+.online-ballot-toolbar,.online-ballot-actions{padding:var(--wb-title-gap) var(--wb-panel-inset);background:var(--wb-paper)}
+.online-ballot-toolbar{max-width:none;margin:0;border-bottom:1px solid var(--wb-soft-line)}
+.online-ballot-toolbar h3{margin:0}
+.online-ballot-toolbar p{margin:3px 0 0;color:var(--wb-muted);font-size:13px}
+.online-ballot-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(10px,3vw,24px)}
+.online-ballot-sheet{width:min(100%,720px);margin:auto;padding:clamp(16px,5vw,42px) 7%;background:#fff;color:#171717;border:1px solid #e3e7ec;box-shadow:0 3px 16px #253b5910;font:clamp(13px,1.4vw,16px)/1.65 'Songti SC',SimSun,serif}
+.online-ballot-letterhead{padding-bottom:5px;border-bottom:1px solid #222;margin:0 4%}
+.online-ballot-letterhead img{display:block;width:min(145px,48%);height:auto}
+.online-ballot-company,#onlineBallotTitle{color:#151515;text-align:center;font-family:'PingFang SC','Microsoft YaHei',sans-serif;font-size:clamp(15px,2.15vw,21px);font-weight:700;line-height:1.5;text-wrap:balance}
+.online-ballot-company{margin:10px 0 3px}
+#onlineBallotTitle{margin:0 0 19px}
+.online-ballot-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.online-ballot-table colgroup:first-child col{width:76%}
+.online-ballot-table :is(th,td){padding:5px 3px;border:1px solid #303030;vertical-align:middle}
+.online-ballot-table th{font-weight:700;text-align:center}
+.online-ballot-table td{height:48px}
+.online-ballot-topic{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:start;gap:2px;padding:3px}
+.online-ballot-topic span{padding-block:2px;font-variant-numeric:tabular-nums}
+#onlineBallotDialog textarea{display:block;min-width:0;width:100%;padding:1px 3px;border:1px solid transparent;border-radius:3px;background:none;color:inherit;box-shadow:none;font:inherit;resize:vertical;field-sizing:content}
+#onlineBallotDialog textarea:hover{background:#f2f7fd}
+#onlineBallotDialog textarea:focus{outline:2px solid #3674b8;outline-offset:-1px;background:#f2f7fd}
+@supports(field-sizing:content){#onlineBallotDialog textarea{resize:none}}
+.online-ballot-instructions{margin:clamp(15px,4vw,32px) 4% 0;font-weight:600}
+.online-ballot-instructions p{margin:3px 0;text-indent:2em}
+.online-ballot-instructions .online-ballot-signature-line{margin-top:clamp(18px,5vw,42px)}
+.online-ballot-signature{margin:clamp(16px,4vw,35px) 4% 6px;text-align:right;font-weight:600}
+.online-ballot-actions{display:flex;justify-content:flex-end;gap:var(--wb-action-gap);border-top:1px solid var(--wb-soft-line)}
+.online-ballot-actions button{min-height:var(--wb-action-height)}
+@media(max-width:540px){.online-ballot-sheet{padding-inline:4%}.online-ballot-table colgroup:first-child col{width:69%}.online-ballot-actions button{min-height:44px}}
+.agenda-tool-actions{display:grid;gap:var(--wb-action-gap)}
+.agenda-tool-actions button{padding:7px 8px;line-height:1.35}
+.agenda-tool .hint{margin:8px 0 0;overflow-wrap:anywhere}
+@container (min-width:500px){.agenda-tools{grid-template-columns:minmax(204px,1.4fr) repeat(2,minmax(0,1fr))}}
+@container (max-width:215px){.agenda-tool .meeting-fields{grid-template-columns:1fr}}
+#meetingPeopleDialog,#confirmBookingDialog,#mailComposeDialog{width:min(640px,calc(100% - 32px))}
+#meetingPeopleDialogTitle{margin:0}
+#meetingPeopleDialog .meeting-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+#meetingPeopleDialog .booking-place{grid-column:1/-1}
+.booking-people{min-width:0;margin:0;padding:12px;border:1px solid var(--wb-rule);border-radius:10px}
+.booking-people legend{padding:0 5px;font-size:13px;font-weight:600}
+.booking-selected{display:flex;flex-wrap:wrap;gap:6px;max-height:96px;overflow:auto;margin:0 0 8px}
+.workbench-ui .booking-selected button{padding:4px 8px;font-size:12px}
+.booking-notice{display:flex;align-items:center;gap:8px;margin-top:14px}
+.notice-copy{display:block;margin-top:14px;font-size:13px;color:var(--wb-ink)}
+.notice-copy :is(input,textarea){display:block;width:100%;margin-top:5px;padding:8px;box-sizing:border-box}
+.notice-copy textarea{resize:vertical}
+.notice-attachment{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13px}
+.notice-attachment button{font-size:12px;overflow-wrap:anywhere;text-align:start}
+#mailComposeFields{min-width:0;padding:0;border:0;margin:0}
+#mailComposeAttachments{padding-inline-start:20px;margin:4px 0;font-size:13px;overflow-wrap:anywhere}
+#mailComposeStatus:empty{display:none}
+#mailComposeForm .actions{justify-content:flex-end}
+#meetingPeopleDialog .actions{justify-content:flex-end}
+#meetingPeopleSearch{width:100%;padding:9px 10px;border:1px solid #d2d2d7;border-radius:8px}
+#meetingPeopleChoices{margin-top:8px;max-height:min(28dvh,230px);overflow:auto}
+.meeting-person-option{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid #eee}
+.meeting-person-option input{flex:none;accent-color:#007aff}
+.meeting-person-option small{display:block;color:#6e6e73}
+</style>
+<meta name="robots" content="noindex"><script src="./demo-bootstrap.js"></script><link rel="stylesheet" href="./sidebar.css"><script src="./sidebar.js" defer></script><script src="./issue-search.js"></script><script src="./application-progress.js"></script>
+<style>
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: frosted surfaces · scope: admin status distribution · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V4 · weakest: preserve legible labels at narrow widths. */
+:root{
+ --wb-next:#7954aa;--wb-wait-route:#2580b8;--wb-routing:#00877a;
+ --wb-wait-review:#415da9;--wb-review:#0057df;--wb-return:#bd5700;
+}
+.admin-workbench .board-head{width:fit-content;max-width:100%}
+.board-grid.approved :is(#approvedDropZone,#agendaPanel){box-shadow:none}
+.board-grid.approved:not(.compact) .list-tools{margin-block:0 var(--wb-title-gap)}
+.board-grid.approved .list-tools input{min-height:var(--wb-action-height)}
+.board-grid.approved #searchProjects{padding-inline:12px}
+.board-grid.approved .batch-select{padding-block:5px 8px}
+.board-grid.approved .item-head{background:#f4f7fa;padding:10px 8px;border-block:1px solid var(--wb-soft-line)}
+.admin-workbench :is(.item-card,.agenda-item){cursor:pointer}
+.admin-workbench .agenda-item:active{cursor:grabbing}
+.workbench-ui #importSelected:not(:disabled){--wb-button-fill:var(--wb-selection);color:var(--wb-brand);box-shadow:none}
+#agendaPanel .agenda-tabs{gap:0;margin:var(--wb-title-gap) 0;border:1px solid var(--wb-rule);background:#f6f8fa}
+.workbench-ui #agendaPanel .agenda-tabs button{
+ flex:1;min-height:var(--wb-action-height);background:transparent;color:var(--wb-muted);box-shadow:none;transform:none;
+}
+.workbench-ui #agendaPanel .agenda-tabs button+button{border-inline-start:1px solid var(--wb-rule)}
+.workbench-ui #agendaPanel .agenda-tabs button.on{
+ background:var(--wb-selection);color:var(--wb-brand);box-shadow:inset 0 -2px var(--wb-primary);
+}
+.workbench-ui #agendaPanel .agenda-tabs button:not(.on):hover{background:var(--wb-row-hover)}
+#agendaPanel .agenda-zone{min-height:76px;padding:0;border:1px solid var(--wb-rule)}
+#agendaPanel .agenda-zone.over{border-color:var(--wb-primary)}
+#agendaPanel .agenda-item{margin:0;padding:10px 12px;background:var(--wb-paper);border:0;border-bottom:1px solid var(--wb-soft-line)}
+#agendaPanel .agenda-item:hover{background:var(--wb-row-hover)}
+#agendaPanel .agenda-item:last-child{border-bottom:0}
+#agendaPanel .agenda-item b{color:var(--wb-brand);font-variant-numeric:tabular-nums}
+#agendaPanel .agenda-item small{color:var(--wb-muted);margin-top:3px}
+#agendaPanel .meeting-mode{margin-block:11px;padding:0;gap:0;border-color:var(--wb-rule)}
+#agendaPanel .agenda-tool{background:#fafbfd;border-color:var(--wb-rule)}
+#agendaPanel .agenda-heading button:disabled{border:1px solid var(--wb-soft-line);background:#f6f8fb;color:#77879a}
+#detailView>header{padding:var(--wb-page-inset) var(--wb-page-inset) var(--wb-action-offset)}
+#detailView>.wrap{padding-inline:var(--wb-page-inset)}
+#detailView>header .wb-page-title{margin-bottom:0}
+#detailView :is(.small,.badge,.application-timeline li){font-size:var(--wb-text-size)}
+#reviewModes button{--wb-button-fill:transparent;color:var(--wb-muted);padding:7px 14px}
+#reviewModes button[aria-pressed=true]{--wb-button-fill:var(--wb-selection);color:var(--wb-brand)}
+.review-read-title{margin:0;color:var(--wb-heading);line-height:1.45;text-wrap:balance;overflow-wrap:anywhere}
+.review-read-meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin:8px 0 18px;color:var(--wb-muted)}
+.review-read-block{padding:14px 0;border-top:1px solid var(--wb-soft-line)}
+.review-read-block h4,#reviewTransfer h3{margin:0 0 var(--wb-title-gap)}
+.review-read-body{white-space:pre-wrap;line-height:1.75;overflow-wrap:anywhere}
+#readFileNames,#readReporting,#transferList{overflow-wrap:anywhere}
+#reviewTransfer{border-top:1px solid var(--wb-soft-line);padding-top:14px}
+#reviewEdit .triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+#reviewEdit .reporting-heading{font-weight:600}
+#reviewEdit .triple label{display:grid;gap:4px;min-width:0;color:var(--wb-muted)}
+@media(max-width:560px){#reviewEdit .triple{grid-template-columns:1fr}}
+.admin-workbench .item-head,.admin-workbench .item-card{border-bottom-color:var(--wb-soft-line)}
+.admin-workbench .item-card .review-progress{color:color-mix(in srgb,var(--review-color,var(--wb-muted)) 78%,var(--wb-heading))}
+.review-summary{
+ margin-bottom:var(--wb-action-offset);padding:var(--wb-panel-inset);
+ border:1px solid var(--wb-rule);background:var(--wb-glass);
+}
+.review-summary-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.review-summary h3{margin:0}
+.review-total{color:var(--wb-muted);font-size:12px;white-space:nowrap}
+.review-total strong{margin-inline-end:4px;color:var(--wb-heading);font-size:16px;font-variant-numeric:tabular-nums}
+.review-track{display:flex;gap:2px;height:8px;border-radius:4px;overflow:clip;background:var(--wb-rule)}
+.review-track span{min-width:0;background:var(--review-color,var(--wb-muted))}
+.review-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:12px 0 0}
+.review-stats>div{display:flex;align-items:baseline;gap:8px;min-width:0}
+.review-stats dt{display:flex;align-items:baseline;gap:4px;font-size:12px;color:var(--wb-muted)}
+.review-stats dt::before{content:"";flex:none;width:4px;height:8px;background:var(--review-color,var(--wb-muted))}
+.review-stats dd{margin:0;color:var(--wb-heading);font-size:16px;font-weight:650;font-variant-numeric:tabular-nums}
+.admin-workbench [data-status="待提交"]{--review-color:var(--wb-next)}
+
+.admin-workbench [data-status="转阅中"]{--review-color:var(--wb-routing)}
+
+.admin-workbench [data-status="审核中"]{--review-color:var(--wb-review)}
+.admin-workbench [data-status="退回待补充"]{--review-color:var(--wb-return)}
+@media(min-width:721px){
+ .admin-workbench #approvedDropZone,.admin-workbench #agendaPanel{
+  max-height:max(260px,calc(100dvh - 152px - var(--wb-masthead-height)));
+ }
+}
+@media(min-width:1101px){
+ .admin-workbench #boardView:has(.board-grid.approved){display:flex;flex-direction:column;height:100%;min-height:360px;padding-bottom:20px}
+ .board-grid.approved{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+ .admin-workbench .board-grid.approved :is(#approvedDropZone,#agendaPanel){height:auto;min-height:0;max-height:none}
+}
+@media(min-width:1121px){
+ .board-grid.approved.compact .wb-flyout .filter-panel{inset-inline-start:0;inset-inline-end:auto}
+}
+@media(max-width:720px){.review-stats>div{padding-inline-end:4px}}
+@media(prefers-reduced-transparency:reduce){.review-summary{background:var(--wb-glass-fallback)}}
+</style>
+</head>
+<body class="workbench-ui">
+<div class="app-shell sidebar-layout admin-workbench" data-sidebar-role="secretary">
+<header class="workbench-masthead"><span class="workbench-wordmark" role="img" aria-label="国泰君安期货"></span><h1 class="workbench-name">总办会工作台 · 演示版</h1><p id="secretaryIdentity"></p></header>
+<nav class="side-nav" aria-label="事项分类"><p class="nav-title">事项管理</p><button id="pendingNav" class="on" data-wb-anchor="boardTitle">待审核事项 <span id="pendingCount" data-sidebar-count="admin-review">0</span></button><div class="agenda-nav-group" role="group" aria-labelledby="agendaNavigationTitle">
+<p id="agendaNavigationTitle" class="nav-title">议程安排</p>
+<button id="approvedNav" type="button" aria-controls="boardView" data-wb-anchor="boardTitle">编辑议程 <span id="approvedCount" data-sidebar-count="agenda-edit">0</span></button>
+<button id="agendaDraftsNav" type="button" aria-controls="agendaDraftView" data-wb-anchor="agendaDraftTitle">议程草稿 <span data-sidebar-count="agenda-drafts">0</span></button>
+</div><p class="nav-title post-nav-title">会后事项管理</p><button id="postArchiveTab" data-post-tab="archive" data-wb-anchor="postTitle">会议档案</button><button id="postIssuesTab" data-post-tab="issues" data-wb-anchor="postTitle">事项档案</button><button id="postRequestsTab" data-post-tab="requests" data-wb-anchor="postTitle">查阅申请 <span data-sidebar-count="admin-lookup" hidden></span></button><button id="logout">退出登录</button></nav><div class="work-main">
+<section id="boardView" class="board"><div class="board-head"><h2 id="boardTitle" class="wb-page-title" tabindex="-1">待审核事项</h2></div>
+<p id="boardActionMessage" class="hint" role="status"></p>
+<nav id="pendingDirectory" class="wb-section-nav" aria-label="待审核事项章节" data-wb-directory><a href="#reviewSummary">审核进度统计</a><a href="#approvedDropZone">事项列表</a></nav>
+<section id="reviewSummary" class="review-summary" aria-labelledby="reviewSummaryTitle">
+ <div class="review-summary-head"><h3 id="reviewSummaryTitle">审核进度统计</h3><div class="review-total"><strong id="reviewTotal">0</strong>项待审核</div></div>
+ <div id="reviewTrack" class="review-track" aria-hidden="true"></div>
+ <dl id="reviewStats" class="review-stats"></dl>
+</section>
+<div class="board-grid"><div id="approvedDropZone" class="board-list">
+<div class="list-tools"><input id="searchProjects" aria-label="搜索议题或汇报人" placeholder="搜索议题或汇报人"><div class="wb-flyout"><button id="filterButton" aria-expanded="false" aria-controls="filterPanel">筛选</button><div id="filterPanel" class="filter-panel" hidden><label id="statusFilterWrap">审核进度<select id="filterStatus"><option value="">全部进度</option><option>转阅中</option><option>审核中</option><option>退回待补充</option><option>待提交</option></select></label><label>紧急程度<select id="filterUrgency"><option value="">全部程度</option><option>普通</option><option>紧急</option><option>特急</option></select></label><button id="resetFilter">清除筛选</button></div></div><button id="sortButton">最新优先 ↓</button></div>
+<div id="batchSelect" class="batch-select" hidden><label><input id="selectAllApproved" type="checkbox">全选当前结果</label><span id="selectedApprovedCount">已选 0 项</span></div>
+<p id="agendaScrollHint" class="hint" hidden>左右滑动查看其他列</p>
+<div id="projectListScroll" role="region" aria-label="议题选择列表"><div id="listHead" class="item-head"><span>填写日期</span><span>序号</span><span>议题</span><span>汇报人</span><span>列席人</span><span>时长</span><span>紧急</span><span>审核进度</span></div><div id="projectList" data-notice-list="admin-review"></div></div>
+</div><div id="batchImport" class="batch-import" hidden><button id="importSelected" title="导入所选议题至当前会议" aria-label="导入所选议题至当前会议" disabled>→</button></div><aside id="agendaPanel" class="agenda"><div class="agenda-heading"><h2>会议议程安排</h2><button id="removeSelected" class="danger" disabled>删除所选</button></div><p class="hint">点击箭头可放大议程。勾选左侧议题后点击箭头可批量导入，勾选右侧议题可批量移回待安排议题列表。点击议题可查看详情。</p>
+<div class="agenda-tabs"><button id="currentTab" class="on">当期会议</button><button id="nextTab">下期会议</button></div>
+<p id="agendaImportMessage" class="hint" role="status"></p><div id="agendaZone" class="agenda-zone"></div><p class="hint">拖动时蓝色横线标出放置位置；议题顺序自动重排。</p>
+<div class="meeting-mode" role="group" aria-label="会议方式"><button id="onsiteMeeting" type="button" class="on" aria-pressed="true">线下会议</button><button id="onlineMeeting" type="button" aria-pressed="false">线上会议</button></div>
+<div class="agenda-tools-wrap"><div class="agenda-tools">
+<section class="agenda-tool" aria-labelledby="agendaMeetingInfo">
+<h3 id="agendaMeetingInfo">会议信息</h3>
+<div class="meeting-fields"><label>会议日期 <span class="required">*</span><input id="meetingDate" type="date"></label><label>会议期次 <span id="onlineIssueRequired" class="required" hidden>*</span><input id="meetingIssue" inputmode="numeric"></label><label id="onsiteMeetingTime">会议时间<input id="meetingTime" type="time" placeholder="沿用模板13:00"></label><label id="onsiteMeetingPlace">会议地点<input id="meetingPlace"></label></div>
+</section>
+<section id="onsiteExports" class="agenda-tool" aria-labelledby="agendaExports">
+<h3 id="agendaExports">导出材料</h3>
+<div class="agenda-tool-actions"><button data-export="notes">通知（带备注）</button><button data-export="plain">通知</button><button data-export="zip">议题附件 ZIP</button></div>
+<p id="exportMessage" class="hint" role="status">会议日期必填；其他信息留空时沿用模板。</p><a id="exportDownload" class="post-link small" hidden>手动下载</a>
+</section>
+<section id="onsiteBooking" class="agenda-tool" aria-labelledby="meetingPeopleHeading">
+<h3 id="meetingPeopleHeading">企微预约</h3>
+<div class="agenda-tool-actions"><button id="openMeetingBooking" type="button" aria-haspopup="dialog" disabled>预约企微会议</button></div>
+<p id="meetingPeopleSummary" class="hint" aria-live="polite"></p>
+</section>
+<section id="onlineBallotTool" class="agenda-tool" aria-labelledby="onlineBallotHeading" hidden><h3 id="onlineBallotHeading">表决票</h3><div class="agenda-tool-actions"><button id="editOnlineBallot" type="button" aria-haspopup="dialog">预览并修改</button><button id="downloadOnlineBallot" type="button">下载 Word</button></div><p id="onlineBallotStatus" class="hint" role="status"></p></section>
+<section id="onlineMaterialsTool" class="agenda-tool" aria-labelledby="onlineMaterialsHeading" hidden><h3 id="onlineMaterialsHeading">会议材料</h3><div class="agenda-tool-actions"><button id="downloadOnlineMaterials" type="button">下载材料 ZIP</button></div><p id="onlineMaterialsStatus" class="hint" role="status"></p></section>
+</div></div>
+<div class="actions"><button id="sendMeetingMail" type="button" title="发送会议通知和本场材料" disabled>发送至公邮</button><button id="saveAgendaDraft" type="button" disabled>保存草稿</button><button id="submitMeeting" class="primary" title="保存至会议档案" aria-haspopup="dialog">提交</button></div>
+<p id="agendaDraftStatus" class="hint" role="status"></p>
+<p id="meetingMailRecipient" class="hint"></p><p id="meetingMailMessage" class="hint" role="status"></p><a id="meetingMailDownload" class="post-link small" hidden>下载模拟邮件</a>
+<p id="submitMeetingMessage" class="hint" role="status">提交后可在会议档案查看。</p></aside></div>
+<dialog id="onlineBallotDialog" class="post-preview-dialog" aria-labelledby="onlineBallotDialogTitle">
+<form id="onlineBallotForm">
+ <header class="online-ballot-toolbar"><h3 id="onlineBallotDialogTitle" tabindex="-1" autofocus>表决票预览</h3><p>可直接修改表格内的议题文字。</p></header>
+ <div class="online-ballot-scroll">
+  <article class="online-ballot-sheet" aria-labelledby="onlineBallotTitle">
+   <div class="online-ballot-letterhead"><img src="./online-ballot-logo.png" alt="国泰君安期货" loading="lazy"></div>
+   <p class="online-ballot-company">国泰君安期货有限公司</p><h4 id="onlineBallotTitle"></h4>
+   <table class="online-ballot-table"><colgroup><col></colgroup><colgroup><col><col></colgroup><thead><tr><th rowspan="2" scope="col">议题</th><th colspan="2" scope="colgroup">表决意见</th></tr><tr><th scope="col">同意</th><th scope="col">不同意</th></tr></thead><tbody id="onlineBallotRows"></tbody></table>
+   <div class="online-ballot-instructions">
+    <p>请在表决意见栏中打“√”，未列明意见的视为弃权。</p>
+    <p id="onlineBallotWaiver" hidden>因本次会议涉及议案紧急，本人同意豁免本次线上总办会提前通知的日期要求,并同意以书面形式对议案进行表决。</p>
+    <p class="online-ballot-signature-line">参会人签名：</p>
+   </div>
+   <p class="online-ballot-signature">综合管理部<br><span id="onlineBallotSignature"></span></p>
+  </article>
+ </div>
+ <footer class="online-ballot-actions"><button id="cancelOnlineBallot" type="button">取消</button><button class="primary" type="submit">保存表决票</button></footer>
+</form>
+</dialog>
+<dialog id="meetingPeopleDialog" class="post-preview-dialog" aria-labelledby="meetingPeopleDialogTitle">
+<div class="post-toolbar"><h3 id="meetingPeopleDialogTitle">预约企微会议</h3></div>
+<p id="bookingMeetingTitle"></p>
+<form id="meetingBookingForm">
+<div class="meeting-fields">
+<label>会议日期<input name="meetingDate" type="date"></label>
+<label>会议时间<input name="meetingTime" type="time"></label>
+<label class="booking-place">会议地点<input name="meetingPlace"></label>
+</div>
+<fieldset class="booking-people"><legend>参与人 · <span id="bookingPeopleCount" aria-live="polite"></span></legend>
+<div id="bookingSelected" class="booking-selected"></div>
+<input id="meetingPeopleSearch" type="search" aria-label="搜索参与人" placeholder="输入部分姓名或部门">
+<div id="meetingPeopleChoices"></div>
+</fieldset>
+<label class="notice-copy">描述<textarea id="bookingNoticeContent" rows="6" maxlength="50000"></textarea></label>
+<div class="notice-attachment"><span>附件</span><button id="bookingNoticeDownload" type="button" disabled aria-describedby="bookingAttachmentHint">下载会议通知 PDF</button></div>
+<p id="bookingAttachmentHint" class="hint" role="status"></p>
+<label class="booking-notice"><input type="checkbox" id="notifyWecom">发送会议通知</label>
+<p class="hint">当前可保存预约，企微发送待接入。</p>
+<p id="bookingMessage" class="hint" role="status"></p>
+<div class="actions"><button id="cancelMeetingPeople" type="button">取消</button><button class="primary" type="submit" aria-haspopup="dialog">确认预约</button></div>
+</form>
+</dialog>
+<dialog id="confirmBookingDialog" class="post-preview-dialog agenda-draft-dialog" aria-labelledby="confirmBookingTitle">
+<div class="post-toolbar"><h3 id="confirmBookingTitle">核对企微预约</h3></div>
+<div id="bookingConfirmationDetails"></div>
+<section id="bookingConfirmationNotice" hidden>
+<h4>描述</h4><p id="bookingConfirmationDescription" class="review-read-body"></p>
+</section>
+<div class="actions"><form method="dialog"><button>返回修改</button></form><button id="confirmBooking" type="button" class="primary">确认保存预约</button></div>
+</dialog>
+</section>
+<dialog id="confirmMeetingDialog" class="post-preview-dialog agenda-draft-dialog" aria-labelledby="confirmMeetingTitle">
+<div class="post-toolbar"><h3 id="confirmMeetingTitle">确认提交会议</h3></div>
+<div id="meetingSubmissionDetails"></div>
+<p id="meetingConfirmMessage" class="hint" role="status"></p>
+<div class="actions"><form method="dialog"><button id="returnToAgenda">返回编辑</button></form><button id="confirmMeetingSubmission" class="primary" type="button">确认提交</button></div>
+</dialog>
+<section id="agendaDraftView" class="board" aria-labelledby="agendaDraftTitle" hidden>
+<div class="board-head"><h2 id="agendaDraftTitle" class="wb-page-title" tabindex="-1">议程草稿</h2></div>
+<div class="board-list">
+<div id="agendaDraftList">
+<div class="agenda-draft-scroll"><table class="agenda-draft-table"><thead><tr><th scope="col">会议</th><th scope="col">会议日期及期次</th><th scope="col">议题数</th><th scope="col">保存时间</th><th scope="col">状态</th><th scope="col">操作</th></tr></thead><tbody id="agendaDraftRows"></tbody></table></div>
+</div>
+<div id="agendaDraftPreview" class="wb-list-detail" hidden>
+<div id="agendaDraftDetails"></div>
+<div class="actions"><button id="backToAgendaDrafts" class="wb-list-back" type="button"><span aria-hidden="true">←</span>返回列表</button><button id="deleteAgendaDraft" class="danger" type="button">删除草稿</button><button id="loadAgendaDraft" type="button">编辑</button><button id="submitAgendaDraft" class="primary" type="button" aria-haspopup="dialog">提交</button></div>
+</div>
+<p id="agendaDraftViewStatus" class="hint" role="status"></p>
+</div>
+</section>
+<section id="postView" class="board" hidden>
+<div class="board-head"><h2 id="postTitle" class="wb-page-title">会议档案</h2></div>
+<div id="postArchivePanel"><div id="postMeetingOverview">
+<form id="postArchiveFilters" class="post-filters">
+<label>关键词<input id="postIssueFilter" type="search" placeholder="议题名称、期数，多个词用空格分隔"></label>
+<label>起始日期<input id="postDateFrom" type="date"></label>
+<label>结束日期<input id="postDateTo" type="date"></label>
+<div class="post-filter-actions"><button type="submit" class="primary">筛选</button><button id="postFilterReset" type="button">清除</button></div>
+</form>
+<p id="postFilterMessage" class="hint" role="status"></p>
+<div id="postArchiveResults" class="post-toolbar"><div class="post-selection"><button id="postArchiveSelectAll" type="button" disabled>全选</button><span id="postArchiveCount" class="hint" role="status">已选 0 场</span></div><div id="postArchiveExports" class="post-selection">
+<button type="button" data-post-batch-kind="record" aria-haspopup="dialog" disabled>导出会议记录</button>
+<button type="button" data-post-batch-kind="minutes" aria-haspopup="dialog" disabled>导出会议纪要</button>
+<button type="button" data-post-batch-kind="materials" disabled>导出会议材料</button>
+<button id="postExport" type="button" disabled>生成备查 Excel</button>
+</div></div>
+<p id="postMessage" class="hint" role="status"></p>
+<section class="board-list"><h3>已提交会议</h3><div id="postMeetingList"></div></section>
+</div>
+<div id="postArchiveDetail" class="wb-list-detail" hidden><div class="post-detail-top"><button id="postArchiveBack" class="wb-list-back" type="button"><span aria-hidden="true">←</span>返回列表</button><h3 id="postMeetingHeading" tabindex="-1"></h3><button id="editPostMeeting" type="button" aria-haspopup="dialog">编辑会议信息</button></div>
+<div class="board-list" id="postMeetingDetail"></div>
+<details id="postAgendaPane" class="board-list"><summary id="postAgendaSummary">本场议题</summary><section id="postMeetingAgenda"></section></details></div>
+</div>
+<dialog id="postMeetingEditor" class="post-preview-dialog" aria-labelledby="postMeetingEditorTitle">
+<h3 id="postMeetingEditorTitle">编辑会议信息</h3>
+<form id="postMeetingEditForm">
+<div class="post-fields">
+<label>会议日期<input name="meetingDate" type="date" required></label><label>会议时间<input name="meetingTime" type="time"></label>
+<label>会议地点<input name="meetingPlace" maxlength="4000"></label><label>会议编号（期数）<input name="meetingIssue" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4"></label>
+</div>
+<p id="postMeetingEditMessage" class="hint" role="status"></p>
+<div class="actions"><button id="cancelPostMeetingEdit" type="button">取消</button><button id="savePostMeetingEdit" class="primary" type="submit">保存修改</button></div>
+</form>
+</dialog>
+<dialog id="postExportDialog" class="post-preview-dialog" aria-labelledby="postExportTitle">
+<div class="post-toolbar"><h3 id="postExportTitle">选择导出格式</h3><form method="dialog"><button>取消</button></form></div>
+<div class="actions"><button type="button" data-post-export-format="word">导出 Word</button><button type="button" data-post-export-format="pdf">导出 PDF</button></div>
+</dialog>
+<div id="postIssuesPanel" class="board-list" hidden><p class="muted">正在加载事项档案…</p></div>
+<dialog id="postIssueEditor" class="post-preview-dialog" aria-labelledby="postIssueEditorTitle">
+<div class="post-toolbar"><h3 id="postIssueEditorTitle">议题详情</h3><button id="closePostIssue" type="button">关闭</button></div>
+<p id="postIssueOwner" class="hint"></p>
+<form id="postIssueForm" hidden>
+<fieldset><legend>申报信息</legend><div class="post-fields">
+<label>填写日期<input name="date" type="date"></label><label>议题名称<input name="title" required></label>
+<label>汇报人<input name="presenter"></label><label>列席人<input name="attendees"></label>
+<label>汇报时长（分钟）<input name="duration" type="number" min="1" step="1"></label>
+<label>紧急程度<select name="urgency"><option value="">未填写</option><option>普通</option><option>紧急</option><option>特急</option></select></label>
+<label class="wide">上会背景、议题内容<textarea name="details" rows="4"></textarea></label>
+<label class="wide">备注<textarea name="note" rows="3"></textarea></label>
+<div class="wide small"><b>议题及附件</b><div id="postIssueFiles"></div><div id="postIssueMaterialHistory" class="material-history"></div></div>
+</div></fieldset>
+<fieldset><legend>所在会议</legend><div class="post-fields">
+<label>召开日期<input name="meetingDate" type="date" required></label><label>召开时间<input name="meetingTime" type="time"></label>
+<label>会议地点<input name="meetingPlace"></label><label>会议编号（期数）<input name="meetingIssue" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4"></label>
+</div><p class="hint">修改会议信息会同步本场会议下的全部议题。</p></fieldset>
+<div class="actions"><button id="savePostIssue" class="primary" type="submit">保存修改</button></div>
+</form>
+<p id="postIssueStatus" class="hint" role="status"></p>
+</dialog>
+<div id="postRequestsPanel" class="board-list" hidden><div class="post-toolbar"><h3>查阅申请</h3><button id="postRefresh">刷新</button></div><div id="postRequestList" data-notice-list="admin-lookup" class="workspace-scroll"></div><p id="postRequestMessage" class="hint" role="status"></p></div>
+<dialog id="postRequestPreview" class="post-preview-dialog" aria-labelledby="postRequestPreviewTitle"><div class="post-toolbar"><h3 id="postRequestPreviewTitle">查看会议纪要</h3><div class="actions"><a id="postRequestWord" class="post-link" hidden>下载 Word</a><button id="closePostRequestPreview" type="button">关闭</button></div></div><p id="postRequestPreviewStatus" class="hint" role="status"></p><iframe id="postRequestPreviewFrame" class="post-preview-frame" title="会议纪要预览" hidden></iframe></dialog>
+</section>
+<dialog id="mailComposeDialog" class="post-preview-dialog" aria-labelledby="mailComposeTitle">
+<div class="post-toolbar"><h3 id="mailComposeTitle">邮件预览</h3></div>
+<form id="mailComposeForm">
+<fieldset id="mailComposeFields" hidden disabled>
+<p>收件人 <strong id="mailComposeRecipient"></strong></p>
+<p id="mailOnlineDatesHint" class="hint" hidden>会议日期、回收时间和落款在会议信息中修改，并同步到邮件与表决票。</p>
+<label class="notice-copy">邮件主题<input id="mailComposeSubject" required maxlength="200"></label>
+<label class="notice-copy">邮件正文<textarea id="mailComposeBody" rows="8" required maxlength="50000"></textarea></label>
+<p class="hint">附件</p><ul id="mailComposeAttachments"></ul>
+<p id="mailLookupScopeHint" class="hint" hidden>申请查阅单个议题。上传版无法准确摘取该议题，确认后将发送整场会议纪要。</p>
+<button id="mailLookupPreview" type="button" hidden>预览纪要</button>
+</fieldset>
+<p id="mailComposeStatus" class="hint" role="status"></p>
+<div class="actions"><button id="cancelMailCompose" type="button">取消</button><button id="confirmMailCompose" class="primary" type="submit" disabled>确认发送</button></div>
+</form>
+</dialog>
+<div id="detailView" class="wb-list-detail" hidden><button id="backToBoard" class="wb-list-back" type="button"><span aria-hidden="true">←</span>返回列表</button>
+<header><h1 class="wb-page-title">总办会事项申报</h1></header>
+<main class="wrap"><nav id="reviewModes" class="wb-section-nav" aria-label="事项查看方式"><button id="reviewReadMode" type="button" aria-controls="reviewRead" aria-pressed="true">阅读</button><button id="reviewEditMode" type="button" aria-controls="reviewEdit" aria-pressed="false">修改</button></nav><div class="grid"><div>
+<section id="reviewApplication" class="card"><div class="sectiontitle"><h2>事项申报表</h2><span class="badge" id="status">草稿</span></div>
+<article id="reviewRead" aria-labelledby="readTopicTitle"><h3 id="readTopicTitle" class="review-read-title"></h3><div class="review-read-meta"><span id="readFilingDate"></span></div>
+<div class="review-read-block"><h4>上会背景、议题内容</h4><div id="readTopicDetails" class="review-read-body"></div></div>
+<div class="review-read-block"><h4>议题及附件</h4><div id="readFileNames"></div><div id="readMaterialHistory" class="material-history"></div></div>
+<div class="review-read-block"><h4>汇报安排</h4><div id="readReporting"></div></div>
+</article>
+<div id="reviewEdit" class="list" hidden>
+<div class="line"><label for="date">日期</label><input id="date" type="date"></div>
+<div class="line"><label for="title">议题名称</label><input id="title" placeholder="关于……的议题"></div>
+<div class="line"><label for="details">上会背景、议题内容</label><textarea id="details" placeholder="1. 用通俗易懂的语言描述上会背景与缘由；&#10;2. 对上会材料内容进行简要说明。"></textarea></div>
+<div class="line"><label for="files">议题及附件</label><div><input id="files" type="file" multiple accept=".html,.htm,.doc,.docx,.ppt,.pptx,.pdf"><div class="hint">支持多文件上传：HTML、HTM、DOC、DOCX、PPT、PPTX、PDF。通过本地服务打开网页时会保存附件内容。</div><div id="fileNames" class="small"></div><div id="editMaterialHistory" class="material-history"></div></div></div>
+<div class="line"><span id="reviewReportingHeading" class="reporting-heading">汇报安排</span><div class="triple" role="group" aria-labelledby="reviewReportingHeading">
+<label for="presenter">汇报人<input id="presenter"></label>
+<label for="attendees">列席人<input id="attendees"></label>
+<label for="duration">汇报时长（分钟）<input id="duration" type="number" min="1"></label>
+</div></div>
+</div>
+<section id="reviewTransfer"><h3>转阅历史</h3><div id="transferList"></div></section>
+<div id="reviewReadUrgency" class="review-read-block"><h4>紧急程度</h4><div id="readUrgency"></div></div>
+<div id="reviewEditActions" hidden>
+<div class="line"><label for="urgency">紧急程度</label><select id="urgency"><option>普通</option><option>紧急</option><option>特急</option></select></div>
+<div class="actions"><button id="save" class="primary">保存申报表</button><button id="submit" hidden>提交申报</button><button id="deleteProject" class="danger" type="button" hidden>删除事项</button></div><p id="formMessage" class="hint" role="status"></p></div></section>
+</div><aside>
+<section id="reviewProgress" class="card"><h2>申报进度</h2><ol id="steps" class="application-timeline" aria-label="申报流程"></ol><div class="project-status"><span>项目进度</span><strong id="projectStatus">待申报</strong></div></section>
+<section id="reviewDecision" class="card"><h2>审核</h2><div class="line"><label for="reviewNote">审核备注</label><textarea id="reviewNote" placeholder="填写退回原因及需补充的内容"></textarea></div><div class="actions"><button id="return" class="danger">审核不通过</button><button id="approve" class="primary">审核通过</button></div><div id="reviewMessage"></div></section>
+</aside></div></main></div></div></div>
+<script>
+
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fields=['date','title','presenter','attendees','duration','details','urgency','note'];
+const reviewFields=fields.filter(key=>key!=='note');
+let projects=[];
+const meetingStorageKey='gbh-meetings-v2:'+location.pathname;
+let s=projects[0],activeList='pending',activeAgenda='current',draggedId=null,dropBeforeId=null;
+let compactAgenda=false,importingAgenda=false;
+const selectedApproved=new Set(),selectedAgenda=new Set();
+const filters={pending:{status:'',urgency:''},approved:{urgency:''}},sortNewest={pending:true,approved:true};
+const emptyMeeting=()=>({meetingDate:'',meetingTime:'',meetingPlace:'',meetingIssue:''});
+let meetings={current:emptyMeeting(),next:emptyMeeting()};
+try{const old=JSON.parse(localStorage.getItem(meetingStorageKey));if(old)meetings=old}catch{}
+let agendaDrafts=[],viewedAgendaDraft=null,draftsReady=false,draftBusy=false,meetingSubmission=null;
+let meetingNoticeOptions=null,meetingPeopleSelection=null;
+function showReviewMode(edit){
+ $('reviewRead').hidden=$('reviewReadUrgency').hidden=edit;
+ $('reviewEdit').hidden=$('reviewEditActions').hidden=!edit;
+ $('reviewReadMode').setAttribute('aria-pressed',String(!edit));
+ $('reviewEditMode').setAttribute('aria-pressed',String(edit));
+}
+$('reviewReadMode').onclick=()=>showReviewMode(false);
+$('reviewEditMode').onclick=()=>showReviewMode(true);
+function loadProject(item,edit=false){
+ s=item;
+ for(const key of reviewFields)$(key).value=s.values?.[key]||'';
+ $('formMessage').textContent='';$('reviewNote').value=s.reviewNote||'';
+ showAdminView('detailView');showReviewMode(edit);render();
+}
+function renderReviewRead(item){
+ const v=item.values||{};
+ $('readTopicTitle').textContent=v.title||'未命名议题';
+ $('readFilingDate').textContent='申报日期 '+(v.date||'—');
+ $('readUrgency').textContent=v.urgency||'—';
+ $('readTopicDetails').textContent=v.details||'—';
+ $('readReporting').textContent='汇报人：'+(v.presenter||'—')+'　列席人：'+(v.attendees||'—')+'　汇报时长：'+(v.duration?v.duration+'分钟':'—');
+ $('fileNames').innerHTML=projectMaterialList(item,!item.submittedMeetingId&&!adminMaterialBusy);
+ $('readFileNames').innerHTML=projectMaterialList(item);
+ renderMaterialHistory($('readMaterialHistory'),item);
+ renderMaterialHistory($('editMaterialHistory'),item);
+}
+let agendaSave=Promise.resolve();
+function agendaItems(slot){return projects.filter(item=>item.agenda===slot).sort((a,b)=>a.order-b.order)}
+function agendaPayload(){return {current:agendaItems('current').map(item=>item.id),next:agendaItems('next').map(item=>item.id)}}
+function persistAgenda(){
+ const payload=agendaPayload();
+ agendaSave=agendaSave.then(()=>apiJson('./api/secretary/agenda',payload)).then(()=>{globalThis.workbenchNotices?.refresh()})
+  .catch(async error=>{alert(error.message);projects=await apiJson('./api/projects');s=projects.find(x=>x.id===s.id)||projects[0];render()});
+}
+function renderTransferHistory(item){
+ const note=item.values?.note||'';
+ const rows=(item.transfers||[]).map(t=>{
+  const comment=t.comment?.trim(),person=t.person?.trim();
+  return '<div class="row"><div><strong>'+esc(t.name)+'</strong> · '+esc(t.result||(t.cancelled?'已撤回':'待批复'))+
+   (person?' · '+esc(person):'')+(comment?'<span class="transfer-opinion-text">（'+esc(comment)+'）</span>':'')+
+   '<div class="small muted">系统转阅·第 '+(Number(t.round||0)+1)+' 轮</div></div></div>';
+ }).join('');
+ return '<div class="notice small transfer-note"><strong>申报备注中的转阅情况</strong>'+
+  (note.trim()?'<div class="transfer-note-text">'+esc(note)+'</div>':'<div class="muted">未填写申报备注</div>')+'</div>'+
+  (rows?'<div class="list">'+rows+'</div>':'<p class="muted">暂无系统转阅记录</p>');
+}
+function render(){
+ if(!s){renderDashboard();return}
+ const status=applicationStatus(s);
+ $('status').textContent=status;
+ renderApplicationProgress($('steps'),s);
+ $('projectStatus').textContent=status==='草稿'?'待申报':status;
+ renderReviewRead(s);
+ $('transferList').innerHTML=renderTransferHistory(s);
+ for(const key of reviewFields)$(key).disabled=!!s.submittedMeetingId;
+ $('files').disabled=!!s.submittedMeetingId||adminMaterialBusy;
+ $('save').disabled=!!s.submittedMeetingId;
+ $('deleteProject').hidden=!!s.submittedMeetingId;
+ $('return').disabled=s.status!=='审核中';$('approve').disabled=s.status!=='审核中';
+ $('reviewMessage').innerHTML=status==='退回待补充'?'<div class="notice">退回原因：'+esc(s.returnReason||'请补充材料')+'</div>':s.status==='已通过'?'<div class="notice">审核已通过。</div>':'';
+ renderDashboard();
+}
+function renderDashboard(){
+ const pending=projects.filter(x=>x.status!=='草稿'&&x.status!=='已通过'),approved=projects.filter(x=>x.status==='已通过'&&!x.agenda&&!x.submittedMeetingId);
+ const isApproved=activeList==='approved',compact=isApproved&&compactAgenda;
+ $('reviewSummary').hidden=$('pendingDirectory').hidden=isApproved;
+ if(!isApproved)renderReviewStats(pending);
+ for(const id of selectedApproved)if(!approved.some(x=>x.id===id))selectedApproved.delete(id);
+ for(const id of selectedAgenda)if(!projects.some(x=>x.id===id&&x.agenda===activeAgenda))selectedAgenda.delete(id);
+ if(!$('pendingCount').dataset.noticeReady)$('pendingCount').textContent=pending.length;
+ if(!$('approvedCount').dataset.noticeReady)$('approvedCount').textContent=approved.length;
+ renderAdminNavigation();
+ $('boardTitle').textContent=activeList==='pending'?'待审核事项':'议程安排';
+ $('agendaPanel').hidden=!isApproved;$('batchSelect').hidden=!isApproved;$('batchImport').hidden=!isApproved;
+ const boardGrid=document.querySelector('.board-grid');
+ boardGrid.classList.toggle('pending',!isApproved);boardGrid.classList.toggle('approved',isApproved);boardGrid.classList.toggle('compact',compact);
+ for(const key of ['meetingDate','meetingTime','meetingPlace','meetingIssue'])$(key).value=meetings[activeAgenda][key]||'';
+ renderMeetingNoticeControls();
+ renderAgendaDraftStatus();
+ $('statusFilterWrap').hidden=activeList!=='pending';$('filterStatus').value=filters.pending.status;$('filterUrgency').value=filters[activeList].urgency;
+ $('filterButton').textContent='筛选'+(filters[activeList].urgency||filters[activeList].status?' · 已应用':'');
+ $('sortButton').textContent=sortNewest[activeList]?'最新优先 ↓':'最早优先 ↑';
+ const search=$('searchProjects'),query=search.value.trim().toLowerCase();
+ const keywords=isApproved?issueSearchTerms(query):[];
+ search.placeholder=isApproved?'议题、部门、汇报人':'搜索议题或汇报人';
+ search.setAttribute('aria-label',isApproved?'搜索议题、申报部门或汇报人':search.placeholder);
+ $('projectList').dataset.noticeList=isApproved?'':'admin-review';
+ const selected=filters[activeList];
+ const list=(isApproved?approved:pending).filter(x=>{
+  const title=x.values?.title||'',presenter=x.values?.presenter||'';
+  const matches=isApproved?issueSearchMatches(keywords,[title,x.applicantDepartment,presenter]):(title+' '+presenter).toLowerCase().includes(query);
+  return matches&&(!selected.urgency||x.values.urgency===selected.urgency)&&(!selected.status||applicationStatus(x)===selected.status);
+ }).sort((a,b)=>{
+  const key=activeList==='pending'?'pendingEnteredAt':'approvedEnteredAt';
+  return (sortNewest[activeList]?-1:1)*((a[key]-b[key])||a.id.localeCompare(b.id));
+ });
+ $('agendaScrollHint').hidden=!compact||!list.length;
+ $('projectListScroll').tabIndex=compact&&list.length?0:-1;
+ const approvedHeading=compact?'<span></span><span>议题</span>':'<span></span><span>审核日期</span><span>议题</span>';
+ $('listHead').innerHTML=(isApproved?approvedHeading+'<span>申报部门</span>':'<span>填写日期</span><span>序号</span><span>议题</span>')+
+  '<span>汇报人</span><span>列席人</span><span>时长</span><span>紧急</span>'+
+  (compact?'<span>审核日期</span>':isApproved?'':'<span>审核进度</span>');
+ $('projectList').innerHTML=list.map((x,i)=>{
+  const title=esc(x.values.title||'未命名议题');
+  const row='<div class="item-card" role="button" tabindex="0" draggable="'+isApproved+'" data-id="'+esc(x.id)+'">';
+  const checkbox=isApproved?'<input type="checkbox" aria-label="选择'+title+'" '+(selectedApproved.has(x.id)?'checked':'')+'>':'';
+  const titleCell='<strong title="'+title+'">'+title+'</strong>';
+  const dateText=isApproved?(x.reviewedAt?new Date(x.reviewedAt).toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'}):'—'):(x.values.date||'—');
+  const dateCell='<span class="item-date">'+esc(dateText)+'</span>';
+  const subject=isApproved?titleCell+'<span class="item-department">'+esc(x.applicantDepartment||'—')+'</span>':'<span class="item-seq">'+(i+1)+'</span>'+titleCell;
+  return row+checkbox+(compact?'':dateCell)+subject+
+   '<span>'+esc(x.values.presenter||'—')+'</span><span>'+esc(x.values.attendees||'—')+'</span><span>'+esc(x.values.duration||'—')+'分钟</span><span class="priority '+esc(x.values.urgency||'普通')+'">'+esc(x.values.urgency||'普通')+'</span>'+
+   (compact?dateCell:isApproved?'':'<span class="review-progress" data-status="'+esc(applicationStatus(x))+'">'+esc(applicationStatus(x))+'</span>')+'</div>';
+ }).join('')||'<div class="empty-list">暂无议题</div>';
+ $('selectedApprovedCount').textContent='已选 '+selectedApproved.size+' 项';
+ const arrow=$('importSelected');
+ arrow.textContent=compact?'←':'→';
+ arrow.title=compact?'恢复完整事项列表':selectedApproved.size?'导入所选议题至'+(activeAgenda==='current'?'当期会议':'下期会议'):'放大会议议程安排';
+ arrow.setAttribute('aria-label',arrow.title);
+ arrow.disabled=importingAgenda;
+ $('selectAllApproved').checked=!!list.length&&list.every(x=>selectedApproved.has(x.id));$('selectAllApproved').indeterminate=list.some(x=>selectedApproved.has(x.id))&&!$('selectAllApproved').checked;
+ $('currentTab').classList.toggle('on',activeAgenda==='current');$('nextTab').classList.toggle('on',activeAgenda==='next');
+ $('currentTab').disabled=$('nextTab').disabled=importingAgenda;
+ const agenda=agendaItems(activeAgenda);
+ $('agendaZone').innerHTML=agenda.map((x,i)=>'<div class="agenda-item" role="button" tabindex="0" draggable="true" data-id="'+esc(x.id)+'"><input type="checkbox" aria-label="选择'+esc(x.values.title)+'" '+(selectedAgenda.has(x.id)?'checked':'')+'><b>'+String(i+1).padStart(2,'0')+'</b><div><strong>'+esc(x.values.title)+'</strong><small>'+esc(x.values.presenter||'—')+' · '+esc(x.values.duration||'—')+'分钟 · '+esc(x.values.urgency||'普通')+'</small></div></div>').join('')||'<div class="empty-list">将左侧议题拖入此处</div>';
+ $('removeSelected').disabled=importingAgenda||!selectedAgenda.size;$('removeSelected').textContent=selectedAgenda.size?'删除所选（'+selectedAgenda.size+'）':'删除所选';
+}
+function openFrom(event){
+ if(event.target.closest('input,button,label'))return;
+ const item=projects.find(row=>row.id===event.target.closest('[data-id]')?.dataset.id);
+ if(!item)return;
+ const notices=globalThis.workbenchNotices,version=notices?.token('admin-review',item.id);
+ loadProject(item);
+ refreshAdminMaterials(item.id)?.then(latest=>{if(latest&&version)notices.read('admin-review',item.id,version)});
+}
+function moveToAgenda(id,beforeId){
+ if(importingAgenda)return;
+ const item=projects.find(x=>x.id===id);if(!item||item.status!=='已通过'||item.submittedMeetingId)return;
+ const previous=item.agenda;item.agenda=activeAgenda;
+ const ordered=projects.filter(x=>x.agenda===activeAgenda&&x.id!==id).sort((a,b)=>a.order-b.order);
+ const at=beforeId?ordered.findIndex(x=>x.id===beforeId):-1;ordered.splice(at<0?ordered.length:at,0,item);
+ ordered.forEach((x,i)=>x.order=i);
+ if(previous&&previous!==activeAgenda)projects.filter(x=>x.agenda===previous).sort((a,b)=>a.order-b.order).forEach((x,i)=>x.order=i);
+ render();persistAgenda();
+}
+function moveBackToApproved(id){
+ if(importingAgenda)return;
+ const item=projects.find(x=>x.id===id);if(!item||item.status!=='已通过'||!item.agenda)return;
+ const previous=item.agenda;
+ item.agenda=null;item.order=null;item.approvedEnteredAt=Date.now();
+ item.history.unshift('从'+(previous==='current'?'当期':'下期')+'会议议程移回待安排议题列表');
+ projects.filter(x=>x.agenda===previous).sort((a,b)=>a.order-b.order).forEach((x,i)=>x.order=i);
+ render();persistAgenda();
+}
+const archiveFields=[['meetingNumber','会议编号'],['chair','主持人'],['recorder','记录人'],['present','出席人'],['attendees','列席人'],['department','负责部门'],['retention','保管期限'],['pages','页数'],['remarks','备注'],['box','盒号'],['carton','箱号']];
+const paperFields=[['meetingPlace','地 点'],['chair','主持人'],['present','出席人'],['attendees','列席人'],['recorder','记录人']];
+const postDocumentNames={minutes:'会议纪要',record:'会议记录'};
+const postMailLabels={queued:'待发送',sending:'发送中',sent:'已发送',simulated:'已模拟发送（本机）',failed:'发送失败',uncertain:'发送结果待核对'};
+const postDrafts=new Map();
+let postDocumentKind='minutes',postDocumentBusy=false;
+let postBatchExporting=false;
+const postTabs={
+ archive:['postArchiveTab','postArchivePanel','会议档案'],
+ issues:['postIssuesTab','postIssuesPanel','事项档案'],
+ requests:['postRequestsTab','postRequestsPanel','查阅申请']
+};
+let postMeetings=[],postRequests=[],selectedPostId=null,postSelectedIds=new Set(),postTab='archive';
+let postMeetingFilter={};
+let replaceIssueRows=null,editingArchivedIssue=null,editingPostMeeting=null;
+const archivedMeetingFields=['meetingDate','meetingTime','meetingPlace','meetingIssue'];
+const collapsedPostYears=new Set();
+async function apiJson(path,data){
+ const response=await fetch(path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ const result=await response.json();
+ if(!response.ok)throw new Error(result.error||'操作失败');
+ return result;
+}
+function renderReviewStats(pending){
+ const counts=new Map(['转阅中','审核中','退回待补充'].map(status=>[status,0]));
+ for(const item of pending){
+  const status=applicationStatus(item);
+  counts.set(status,(counts.get(status)||0)+1);
+ }
+ $('reviewTotal').textContent=pending.length;
+ const statuses=[...counts];
+ $('reviewTrack').innerHTML=statuses.filter(([,count])=>count>0).map(([status,count])=>
+  '<span data-status="'+esc(status)+'" style="flex:'+count+'"></span>').join('');
+ $('reviewStats').innerHTML=statuses.map(([status,count])=>
+  '<div data-status="'+esc(status)+'"><dt>'+esc(status)+'</dt><dd>'+count+'</dd></div>').join('');
+}
+function attendanceIds(slot){
+ return meetings[slot].participantIds??(meetingNoticeOptions?.people||[]).filter(person=>person.is_default).map(person=>person.id);
+}
+function attendancePeople(slot,ids=attendanceIds(slot)){
+ const directory=new Map((meetingNoticeOptions?.people||[]).map(person=>[person.id,person]));
+ return Array.from(ids,id=>directory.get(id)).filter(Boolean);
+}
+function storeMeetingDrafts(){localStorage.setItem(meetingStorageKey,JSON.stringify(meetings))}
+function meetingModeFields(info){return {meetingMode:info.meetingMode||'onsite',onlineNotice:{ballotTitles:info.onlineNotice?.ballotTitles||{}}}}
+function renderMeetingMode(){
+ const online=meetings[activeAgenda].meetingMode==='online';
+ $('agendaPanel').classList.toggle('online-agenda',online);
+ for(const id of ['onsiteMeetingTime','onsiteMeetingPlace','onsiteExports','onsiteBooking'])$(id).hidden=online;
+ for(const id of ['onlineIssueRequired','onlineBallotTool','onlineMaterialsTool'])$(id).hidden=!online;
+ for(const [id,active] of [['onsiteMeeting',!online],['onlineMeeting',online]]){
+  $(id).classList.toggle('on',active);$(id).setAttribute('aria-pressed',String(active));
+ }
+}
+function mailDeliveryKey(info){return info.meetingMode==='online'?'onlineMailDelivery':'mailDelivery'}
+function meetingMailPending(delivery){return ['preparing','queued','sending'].includes(delivery?.state)}
+function renderMeetingNoticeControls(){
+ const draft=meetings[activeAgenda],people=attendancePeople(activeAgenda),delivery=draft[mailDeliveryKey(draft)];
+ renderMeetingMode();
+ const ready=Boolean(meetingNoticeOptions);
+ $('meetingPeopleSummary').textContent=!ready?'正在读取出席名单…':people.length?'已选 '+people.length+' 人 · '+people.map(person=>person.name).join('、'):'未选择出席人';
+ $('openMeetingBooking').disabled=!ready;
+ const recipient=meetingNoticeOptions?.recipient;
+ const simulated=meetingNoticeOptions?.mailConfigured===false;
+ $('meetingMailRecipient').textContent=recipient?'收件公邮 '+recipient+(simulated?' · 发件邮箱未配置，仅生成本机模拟邮件。':''):'请配置综合管理部公邮。';
+ const mailButton=$('sendMeetingMail');
+ mailButton.disabled=!recipient||meetingMailPending(delivery);
+ mailButton.textContent=['sent','simulated','uncertain'].includes(delivery?.state)?'重新发送至公邮':'发送至公邮';
+ if(simulated)mailButton.textContent=delivery?.state==='simulated'?'重新生成模拟邮件':'生成模拟邮件';
+ const label=delivery?.state==='preparing'?'正在生成邮件附件…':delivery?.state==='simulated'?'模拟邮件已生成':postMailLabels[delivery?.state];
+ $('meetingMailMessage').textContent=delivery?[label,delivery.error].filter(Boolean).join(' · '):'';
+ const link=$('meetingMailDownload');
+ link.hidden=delivery?.state!=='simulated';
+ if(!link.hidden)link.href='./api/meeting-notice-mail?download=1&id='+encodeURIComponent(delivery.id);
+ else link.removeAttribute?.('href');
+}
+function renderMeetingPeopleChoices(){
+ const {people}=meetingPeopleSelection,search=issueSearchTerms($('meetingPeopleSearch').value);
+ $('meetingPeopleChoices').innerHTML=meetingNoticeOptions.people.filter(person=>
+  issueSearchMatches(search,[person.name,person.department,person.title])).map(person=>
+  '<label class="meeting-person-option"><input type="checkbox" data-meeting-person="'+esc(person.id)+'"'+
+  (people.has(person.id)?' checked':'')+'><span>'+esc(person.name)+'<small>'+
+  esc(person.department+' · '+person.title+(person.wecomEligible===false?' · 不接收通知':''))+'</small></span></label>').join('')||'<p class="hint">未找到匹配人员</p>';
+}
+function bookingRecipients(ids){
+ return (meetingNoticeOptions?.people||[]).filter(person=>ids.has(person.id)&&person.wecomEligible!==false);
+}
+function wecomNoticeText(slot,info,people=attendancePeople(slot),agenda=agendaItems(slot)){
+ const titles=agenda.map((item,index)=>(index+1)+'. '+item.values.title).join('\n');
+ const names=people.map(person=>person.name).join('、');
+ return '总裁办公会议通知'+(info.meetingIssue?' · 第'+info.meetingIssue+'期':'')+
+  '\n会议时间：'+([info.meetingDate,info.meetingTime].filter(Boolean).join(' ')||'待填写')+
+  '\n会议地点：'+(info.meetingPlace||'待填写')+'\n参会人员：'+(names||'待选择')+
+  '\n\n会议议程\n'+(titles||'暂无议题')+'\n\n请各位合理安排工作，确保参会。\n感谢大家配合与支持🙏';
+}
+function noticeAttachmentName(info,extension,withNotes=false){
+ const issue=String(info.meetingIssue??'').trim()||meetingNoticeOptions?.defaultMeetingIssue||'54';
+ return '总裁办公会议通知('+info.meetingDate.slice(0,4)+'-'+issue+')'+(withNotes?'_备注':'')+'.'+extension;
+}
+function refreshBookingNotice(){
+ const {slot,people,edited,downloading}=meetingPeopleSelection;
+ const fields=Object.fromEntries(new FormData($('meetingBookingForm')));
+ const info={...meetings[slot],...fields};
+ if(!edited)$('bookingNoticeContent').value=wecomNoticeText(slot,info,attendancePeople(slot,people));
+ const button=$('bookingNoticeDownload'),ready=Boolean(info.meetingDate&&agendaItems(slot).length);
+ button.disabled=!ready||downloading===true;
+ button.textContent=ready?noticeAttachmentName(info,'pdf'):'下载会议通知 PDF';
+ if(!downloading)$('bookingAttachmentHint').textContent=ready?'':'填写会议日期并安排议题后可下载。';
+}
+function renderBookingSelection(){
+ const {slot,people}=meetingPeopleSelection,selected=attendancePeople(slot,people);
+ $('bookingPeopleCount').textContent='已选 '+selected.length+' 人';
+ $('bookingSelected').innerHTML=selected.map(person=>'<button type="button" data-remove-person="'+esc(person.id)+
+  '" aria-label="移除 '+esc(person.name)+'">'+esc(person.name)+' ×</button>').join('');
+ $('bookingMessage').textContent='';
+ refreshBookingNotice();
+}
+$('openMeetingBooking').onclick=()=>{
+ const slot=activeAgenda,draft=meetings[slot],form=$('meetingBookingForm');
+ meetingPeopleSelection={slot,people:new Set(attendancePeople(slot).map(person=>person.id)),edited:Boolean(draft.wecomNoticeContent?.trim())};
+ $('bookingMeetingTitle').textContent='总裁办公会议'+(draft.meetingIssue?' · 第'+draft.meetingIssue+'期':'');
+ for(const field of form.querySelectorAll('[name]'))field.value=draft[field.name]||'';
+ $('notifyWecom').checked=draft.notifyWecom!==false;
+ $('bookingNoticeContent').value=draft.wecomNoticeContent??'';
+ $('meetingPeopleSearch').value='';
+ renderBookingSelection();renderMeetingPeopleChoices();
+ $('meetingPeopleDialog').showModal();
+};
+$('meetingPeopleSearch').oninput=renderMeetingPeopleChoices;
+$('meetingPeopleSearch').onkeydown=e=>{if(e.key==='Enter')e.preventDefault()};
+$('meetingPeopleChoices').onchange=e=>{
+ const id=e.target.dataset.meetingPerson;
+ if(!id)return;
+ if(e.target.checked)meetingPeopleSelection.people.add(id);else meetingPeopleSelection.people.delete(id);
+ renderBookingSelection();
+};
+$('bookingSelected').onclick=e=>{
+ const button=e.target.closest('[data-remove-person]');
+ if(!button)return;
+ meetingPeopleSelection.people.delete(button.dataset.removePerson);
+ renderBookingSelection();renderMeetingPeopleChoices();$('meetingPeopleSearch').focus();
+};
+$('meetingBookingForm').oninput=e=>{
+ if(e.target.id==='bookingNoticeContent')meetingPeopleSelection.edited=true;
+ if(e.target.name)refreshBookingNotice();
+ $('bookingMessage').textContent='';
+};
+$('bookingNoticeDownload').onclick=async()=>{
+ const booking=meetingPeopleSelection,{slot}=booking,dialog=$('meetingPeopleDialog');
+ const fields=Object.fromEntries(new FormData($('meetingBookingForm')));
+ const info={...meetings[slot],...fields,meetingIssue:String(meetings[slot].meetingIssue??'').trim()};
+ const hint=$('bookingAttachmentHint');
+ booking.downloading=true;refreshBookingNotice();
+ hint.textContent='正在生成会议通知…';
+ let message='';
+ try{
+  await agendaSave;
+  const response=await fetch('./api/export',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({...info,kind:'plain',format:'pdf',agenda:agendaItems(slot)})});
+  if(dialog.open&&meetingPeopleSelection===booking)await savePostDownload(response,['application/pdf']);
+ }catch(error){message=error.message}
+ finally{
+  booking.downloading=false;
+  if(dialog.open&&meetingPeopleSelection===booking){refreshBookingNotice();if(message)hint.textContent=message}
+ }
+};
+$('meetingBookingForm').onsubmit=e=>{
+ e.preventDefault();
+ const dialog=$('confirmBookingDialog');
+ if(dialog.open)return;
+ const {slot,people,edited}=meetingPeopleSelection,notify=$('notifyWecom').checked;
+ const content=$('bookingNoticeContent').value.trim();
+ if(notify&&!bookingRecipients(people).length){
+  $('bookingMessage').textContent='请至少选择一位可接收企微通知的参与人，或取消发送通知。';
+  $('meetingPeopleSearch').focus();
+  return;
+ }
+ if(notify&&!content){$('bookingMessage').textContent='请填写描述。';$('bookingNoticeContent').focus();return}
+ const fields=Object.fromEntries(Array.from(new FormData(e.currentTarget),([key,value])=>[key,value.trim()]));
+ meetingPeopleSelection.confirmation={fields,participantIds:[...people],notify,edited,content};
+ $('bookingConfirmationDetails').innerHTML=meetingReviewMarkup({...fields,slot,meetingIssue:meetings[slot].meetingIssue,notifyWecom:notify},attendancePeople(slot,people));
+ $('bookingConfirmationNotice').hidden=!content;
+ $('bookingConfirmationDescription').textContent=content;
+ dialog.showModal();
+};
+$('confirmBooking').onclick=()=>{
+ const dialog=$('confirmBookingDialog');
+ if(!dialog.open)return;
+ const {slot,confirmation}=meetingPeopleSelection,draft=meetings[slot];
+ const {fields,participantIds,notify,edited,content}=confirmation;
+ Object.assign(draft,fields,{participantIds,notifyWecom:notify});
+ for(const [key,value] of Object.entries(fields))$(key).value=value;
+ if(edited&&content)draft.wecomNoticeContent=content;
+ else delete draft.wecomNoticeContent;
+ storeMeetingDrafts();dialog.close();$('meetingPeopleDialog').close();renderMeetingNoticeControls();
+ renderAgendaDraftStatus();
+};
+$('cancelMeetingPeople').onclick=()=>$('meetingPeopleDialog').close();
+async function followMeetingMail(draft,key){
+ for(let attempt=0;attempt<30&&meetingMailPending(draft[key]);attempt++){
+  await new Promise(resolve=>setTimeout(resolve,1000));
+  try{draft[key]=await apiJson('./api/meeting-notice-mail?id='+encodeURIComponent(draft[key].id));storeMeetingDrafts();renderMeetingNoticeControls()}
+  catch(error){if(draft===meetings[activeAgenda])$('meetingMailMessage').textContent='无法读取发送状态，请刷新。';return}
+ }
+}
+$('sendMeetingMail').onclick=async()=>{
+ const slot=activeAgenda,draft=meetings[slot],key=mailDeliveryKey(draft);
+ if(importingAgenda||$('submitMeeting').disabled){$('meetingMailMessage').textContent='议程正在保存，请稍后发送。';return}
+ if(meetingMailPending(draft[key]))return;
+ const payload={...agendaDraftFields(draft),...meetingModeFields(draft),agendaSlot:slot,
+  agendaIds:agendaItems(slot).map(item=>item.id),participantIds:attendancePeople(slot).map(person=>person.id)};
+ openMailComposer('会议通知邮件预览','./api/meeting-notice-mail',payload,'确认发送',delivery=>{
+  draft[key]=delivery;
+  storeMeetingDrafts();renderMeetingNoticeControls();followMeetingMail(draft,key);
+ },agendaSave);
+};
+let mailComposer=null;
+function openMailComposer(title,endpoint,payload,buttonText,onSent,ready){
+ const dialog=$('mailComposeDialog'),fields=$('mailComposeFields'),submit=$('confirmMailCompose');
+ if(dialog.open)return;
+ const draft=mailComposer={endpoint,payload,onSent,buttonText,preview:null};
+ $('mailComposeTitle').textContent=title;
+ fields.hidden=fields.disabled=true;submit.disabled=true;submit.textContent=buttonText;
+ $('mailOnlineDatesHint').hidden=payload.meetingMode!=='online';
+ dialog.showModal();
+ loadMailPreview(draft,ready);
+}
+async function loadMailPreview(draft,ready){
+ const dialog=$('mailComposeDialog'),fields=$('mailComposeFields'),submit=$('confirmMailCompose');
+ const {endpoint,payload,buttonText}=draft;
+ $('mailComposeStatus').textContent='正在准备邮件…';
+ submit.disabled=fields.disabled=true;submit.textContent=buttonText;
+ try{
+  await ready;
+  const preview=await apiJson(endpoint+'/preview',payload);
+  if(!dialog.open||mailComposer!==draft)return;
+  draft.preview=preview;
+  const retry=preview.delivery?.state==='failed',resend=Boolean(preview.resendFrom);
+  const recorded=Boolean(preview.delivery&&!retry&&!resend);
+  if(preview.recipient&&!recorded){
+   $('mailComposeRecipient').textContent=preview.recipient;
+   $('mailComposeSubject').value=preview.subject;
+   $('mailComposeBody').value=preview.body;
+   $('mailComposeAttachments').innerHTML=preview.attachments.map((name,index)=>'<li>'+(payload.meetingMode==='online'?
+    '<button type="button" data-online-attachment="'+(index===0?'ballot':'online-materials')+'">'+esc(name)+'</button>':esc(name))+'</li>').join('');
+   $('mailLookupScopeHint').hidden=!preview.fullUploadedMinutes;
+   $('mailLookupPreview').hidden=endpoint!=='./api/lookup-requests/review';
+   fields.hidden=false;
+   fields.disabled=false;
+  }else if(!preview.recipient)submit.textContent='确认同意';
+  const status=retry?'上次发送失败'+(preview.delivery.error?'，'+preview.delivery.error:'')+'。核对后可重试。':
+   resend?(preview.delivery.state==='uncertain'?'上次发送结果待核对，请先检查公邮。':'这场会议已有发送记录。请核对邮件后确认重新发送。'):
+   recorded?'这场会议的邮件正在发送，请稍后再试。':
+   preview.recipient?'':'该申请没有接收邮箱，仅记录批复。';
+  $('mailComposeStatus').textContent=status;
+  if(retry)submit.textContent='确认重试';
+  if(resend)submit.textContent='确认重新发送';
+  if(preview.simulated){
+   $('mailComposeStatus').textContent='发件邮箱未配置，仅在本机生成模拟邮件。';
+   submit.textContent=endpoint==='./api/lookup-requests/review'?'确认同意并生成模拟邮件':resend?'确认重新生成模拟邮件':'确认生成模拟邮件';
+  }
+  submit.disabled=recorded;
+ }catch(error){
+  if(dialog.open&&mailComposer===draft)$('mailComposeStatus').textContent=
+   endpoint==='./api/lookup-requests/review'&&error.message.includes('请先保存当前文书')?
+    '请先在「会议档案」保存或上传该场会议纪要，再批复查阅申请。':error.message;
+ }
+}
+$('mailComposeAttachments').onclick=async event=>{
+ const button=event.target.closest('[data-online-attachment]');
+ if(!button||!mailComposer||button.disabled)return;
+ button.disabled=true;
+ try{await exportOnlineFile(mailComposer.payload,button.dataset.onlineAttachment)}
+ catch(error){$('mailComposeStatus').textContent=error.message}
+ finally{button.disabled=false}
+};
+$('mailLookupPreview').onclick=()=>{
+ const {payload,preview}=mailComposer;
+ showLookupDocument(payload.id,preview.previewToken);
+};
+$('cancelMailCompose').onclick=()=>$('mailComposeDialog').close();
+$('mailComposeDialog').oncancel=e=>{if($('cancelMailCompose').disabled)e.preventDefault()};
+$('mailComposeForm').onsubmit=async e=>{
+ e.preventDefault();
+ const draft=mailComposer,submit=$('confirmMailCompose'),cancel=$('cancelMailCompose');
+ if(!draft?.preview||submit.disabled)return;
+ submit.disabled=cancel.disabled=true;
+ $('mailComposeStatus').textContent='正在提交…';
+ try{
+  const preview=draft.preview;
+  const edits=preview.recipient?{previewToken:preview.previewToken,
+   emailSubject:$('mailComposeSubject').value,emailBody:$('mailComposeBody').value}:{};
+  if(preview.resendFrom)edits.resendFrom=preview.resendFrom;
+  const result=await apiJson(draft.endpoint,{...draft.payload,...edits});
+  $('mailComposeDialog').close();
+  draft.onSent(result);
+ }catch(error){$('mailComposeStatus').textContent=error.message}
+ finally{submit.disabled=cancel.disabled=false}
+};
+function normalizePostIssue(value){return String(value??'').trim().replace(/^第\s*|\s*期$/g,'').replace(/^0+(?=\d)/,'')}
+function postMeetingInfo(item){return Object.fromEntries(archivedMeetingFields.map(key=>[key,item[key]??'']))}
+function postMeetingYear(item){return item.meetingDate?.slice(0,4)||'未填写日期'}
+function matchingMeetingTopics(item){
+ const period=normalizePostIssue(item.meetingIssue);
+ const periodFields=period?[period,'第'+period+'期']:[];
+ const topicTerms=(postMeetingFilter.terms||[]).filter(term=>!issueSearchMatches([term],periodFields));
+ return topicTerms.length?item.agenda.filter(issue=>issueSearchMatches(topicTerms,[issue.values.title])):null;
+}
+function filteredPostMeetings(){
+ const {from,to}=postMeetingFilter;
+ return postMeetings.filter(item=>{
+  const day=item.meetingDate||'';
+  if((from||to)&&(!day||from&&day<from||to&&day>to))return false;
+  const topics=matchingMeetingTopics(item);
+  return topics===null||topics.length>0;
+ }).sort((a,b)=>(b.meetingDate||'').localeCompare(a.meetingDate||''));
+}
+function syncPostSelection(){
+ const rows=document.querySelectorAll('#postMeetingList [data-post-check]');
+ for(const row of rows)row.checked=postSelectedIds.has(row.dataset.postCheck);
+ for(const group of document.querySelectorAll('#postMeetingList .post-year')){
+  const checks=[...group.querySelectorAll('[data-post-check]')];
+  const yearCheck=group.querySelector('[data-post-year-check]');
+  yearCheck.checked=checks.every(row=>row.checked);
+  yearCheck.indeterminate=!yearCheck.checked&&checks.some(row=>row.checked);
+ }
+ const count=postSelectedIds.size,all=$('postArchiveSelectAll');
+ all.disabled=!rows.length;
+ all.textContent=rows.length&&count===rows.length?'取消全选':'全选';
+ $('postArchiveCount').textContent='已选 '+count+' 场 / 共 '+rows.length+' 场';
+ for(const button of document.querySelectorAll('[data-post-batch-kind]'))button.disabled=!count||postBatchExporting;
+ $('postExport').disabled=!count;
+}
+function selectedVisibleMeetings(){
+ return filteredPostMeetings().filter(item=>postSelectedIds.has(item.id)).map(item=>item.id);
+}
+function renderPostMeetingList(){
+ const list=filteredPostMeetings(),visibleIds=new Set(list.map(item=>item.id)),groups=new Map();
+ for(const id of postSelectedIds)if(!visibleIds.has(id))postSelectedIds.delete(id);
+ for(const item of list){
+  const year=postMeetingYear(item);
+  if(!groups.has(year))groups.set(year,[]);
+  groups.get(year).push(item);
+ }
+ const header='<div class="post-overview-head"><span></span><span>召开时间</span><span>会议编号</span><span>地点</span><span>议题数</span><span>纪要</span><span>记录</span></div>';
+ $('postMeetingList').innerHTML=(list.length?header:'')+([...groups].map(([year,items],index)=>{
+  const collapsed=collapsedPostYears.has(year),label=year==='未填写日期'?year:year+'年',rowsId='postYearRows'+index;
+  const rows=items.map(item=>{
+   const status=item.documentView?.status||{};
+   const label=kind=>item.activeUploads?.[kind]?'已上传':status[kind]?'已补录':'待补录';
+   const matched=matchingMeetingTopics(item);
+   return '<div class="post-row post-overview-row" data-wb-row="[data-post-open]"><input type="checkbox" aria-label="选择'+esc(item.meetingDate)+'会议" data-post-check="'+esc(item.id)+'">'+
+    '<button type="button" data-post-open="'+esc(item.id)+'"><strong>'+esc([item.meetingDate,item.meetingTime].filter(Boolean).join(' ')||'—')+'</strong>'+
+    (matched?'<small>匹配议题：'+matched.map(issue=>esc(issue.values.title)).join('、')+'</small>':'')+'</button>'+
+    '<span>'+esc(item.meetingIssue?'第'+item.meetingIssue+'期':'—')+'</span><span>'+esc(item.meetingMode==='online'?'线上会议':item.meetingPlace||'—')+'</span>'+
+    '<span>'+item.agenda.length+'</span><small>'+label('minutes')+'</small><small>'+label('record')+'</small></div>';
+  }).join('');
+  return '<section class="post-year"><div class="post-year-head" data-wb-row="[data-post-year]"><input type="checkbox" aria-label="勾选'+esc(label)+'的会议" data-post-year-check><button type="button" data-post-year="'+esc(year)+'" aria-expanded="'+!collapsed+'" aria-controls="'+rowsId+'"><strong>'+esc(label)+'</strong><small>'+items.length+' 场会议</small></button></div><div id="'+rowsId+'" class="post-year-rows" '+(collapsed?'hidden':'')+'>'+rows+'</div></section>';
+ }).join('')||'<p class="empty-list">'+(postMeetings.length?'没有符合筛选条件的会议':'尚无已提交会议')+'</p>');
+ syncPostSelection();
+}
+function renderPostMeetings(){renderPostMeetingList();renderPostMeetingDetail()}
+function getPostDraft(item){
+ if(!postDrafts.has(item.id)){
+  postDrafts.set(item.id,{...JSON.parse(JSON.stringify(item.documentView)),archive:{...item.archive},dirty:new Set()});
+ }
+ return postDrafts.get(item.id);
+}
+function postDocStatus(draft,kind){return draft.status[kind]?'已补录':'待补录'}
+function postSourceDetails(issue){
+ const values=issue.values;
+ return '<details><summary>查看申报内容</summary><p>汇报人：'+esc(values.presenter||'—')+'；列席人：'+esc(values.attendees||'—')+'；汇报时长：'+esc(values.duration||'—')+'分钟</p><p>'+esc(values.details||'').replace(/\n/g,'<br>')+'</p></details>';
+}
+function postPaperText(key,label,value,attrs){
+ return '<label class="post-paper-line"><span>'+label+'：</span><textarea rows="1" '+attrs+'="'+key+'" placeholder="待补">'+esc(value||'')+'</textarea></label>';
+}
+function postMinuteBody(draft){
+ const minutes=draft.minutes;
+ const rows=minutes.entries.map((entry,index)=>'<li><textarea rows="1" data-minute-text="'+index+'" aria-label="议题'+(index+1)+'纪要正文">'+esc(entry.text)+'</textarea></li>').join('');
+ const additional=minutes.additionalEntries.map((entry,index)=>{
+  const number=minutes.entries.length+index+1;
+  return '<li><div class="post-minute-supplement"><textarea rows="1" data-minute-additional="'+index+'" aria-label="第'+number+'条纪要补充内容" placeholder="填写新增纪要内容">'+esc(entry)+'</textarea><button type="button" data-remove-minute="'+index+'" aria-label="移除第'+number+'条纪要补充内容">移除</button></div></li>';
+ }).join('');
+ return (draft.legacy?'<details class="post-legacy" open><summary>已有会议内容 · 待确认归属</summary><p class="post-legacy-text">'+esc(draft.legacy)+'</p></details>':'')+
+ '<ol class="post-agenda post-minute-list">'+rows+additional+'</ol><button type="button" id="postAddMinute">添加条目</button><div class="post-paper-address">'+postPaperText('sendTo','主送',minutes.sendTo,'data-minute-field')+postPaperText('copyTo','抄送',minutes.copyTo,'data-minute-field')+'</div>';
+}
+function postRecordBody(draft){
+ return '<label class="post-full-label">会议记录正文<textarea rows="10" id="postRecordBody" placeholder="填写发言、讨论过程及会议结论">'+esc(draft.record.body)+'</textarea></label>';
+}
+async function loadPostMaterials(id){
+ const list=$('postMaterialRows');
+ const files=await apiJson('./api/post-materials?'+new URLSearchParams({id}));
+ if(list!==$('postMaterialRows'))return;
+ list.innerHTML=files.map(file=>{
+  const {name,source,fileId,issueId}=file;
+  const ref=fileId?{id,fileId,name}:{id,issueId,name};
+  const url='./api/post-materials?'+new URLSearchParams(ref);
+  return '<li class="post-row"><div><a class="post-link" href="'+esc(url)+'">'+esc(name)+'</a><small class="muted">'+esc(source)+'</small></div>'+
+   '<button type="button" class="danger" data-remove-post-material="'+esc(JSON.stringify(ref))+'" aria-label="删除 '+esc(name)+'">删除</button></li>';
+ }).join('')||'<li class="hint">暂无会议材料</li>';
+}
+function renderPostMeetingDetail(){
+ const item=postMeetings.find(x=>x.id===selectedPostId);
+ const agenda=$('postMeetingAgenda');
+ $('postMeetingOverview').hidden=!!item;
+ $('postArchiveDetail').hidden=!item;
+ if(!item?.documentView){agenda.dataset.meetingId='';$('postMeetingDetail').innerHTML='';return}
+ $('postMeetingHeading').textContent=[item.meetingDate,item.meetingTime,item.meetingIssue?'第'+item.meetingIssue+'期':'',item.meetingMode==='online'?'线上会议':item.meetingPlace].filter(Boolean).join(' · ');
+ const meetingId=item.id;
+ if(agenda.dataset.meetingId!==meetingId){
+  agenda.dataset.meetingId=meetingId;
+  $('postAgendaPane').open=false;
+  $('postAgendaSummary').textContent='本场议题（'+item.agenda.length+'）';
+  const matchingIds=new Set((matchingMeetingTopics(item)||[]).map(issue=>issue.id));
+  agenda.innerHTML='<ol class="post-agenda">'+item.agenda.map(issue=>'<li>'+
+   (matchingIds.has(issue.id)?'<span class="post-agenda-match">'+esc(issue.values.title)+'</span>':esc(issue.values.title))+
+   postSourceDetails(issue)+'</li>').join('')+'</ol>';
+ }
+ const kind=postDocumentKind,draft=getPostDraft(item),meta=draft.shared,name=postDocumentNames[kind];
+ const tabs=Object.entries({...postDocumentNames,materials:'附件'}).map(([key,label])=>
+  '<button type="button" class="'+(key===kind?'on':'')+'" data-post-document-kind="'+key+'" aria-pressed="'+(key===kind)+'">'+label+
+  (key==='materials'?'':' · '+(item.activeUploads?.[key]?'已上传':postDocStatus(draft,key)))+'</button>').join('');
+ const toolbar='<div class="post-document-toolbar"><div class="post-document-tabs">'+tabs+'</div>';
+ if(kind==='materials'){
+  $('postMeetingDetail').innerHTML=toolbar+'<div class="post-document-actions"><button id="postPickMaterials" type="button" disabled>添加文件</button>'+
+   '<input id="postMaterialInput" type="file" multiple hidden></div></div>'+
+   '<section class="board-list post-materials"><p id="postDocMessage" class="post-doc-message small" role="status"></p>'+
+   '<ul id="postMaterialRows"><li class="hint">正在读取会议材料…</li></ul></section>';
+  const pick=$('postPickMaterials'),list=$('postMaterialRows');
+  loadPostMaterials(item.id).catch(error=>{list.textContent=error.message}).finally(()=>{pick.disabled=false});
+  return;
+ }
+ const attachment=item[kind==='minutes'?'minutesFile':'recordFile'];
+ const uploaded=item.activeUploads?.[kind];
+ const fileLink=attachment&&!uploaded?'<a class="post-link" href="./api/post-file?id='+encodeURIComponent(item.id)+'&kind='+kind+'&name='+encodeURIComponent(attachment)+'">下载原附件</a>':'';
+ const fieldset=archiveFields.filter(([key])=>!paperFields.some(([field])=>field===key))
+  .map(([key,label])=>'<label>'+label+'<input '+(key==='meetingNumber'?'readonly id="postMeetingNumber"':'data-post-field="'+key+'"')+
+   ' value="'+esc((key==='meetingNumber'?item.meetingIssue:draft.archive[key])||'')+'"></label>').join('');
+ $('postMeetingDetail').innerHTML=
+  toolbar+
+  '<div class="post-document-actions"><button id="postSave" class="primary">'+(uploaded?'保存备查信息':'保存')+'</button><button id="postPickWord">上传</button>'+
+  '<input type="file" id="postWordUpload" accept=".doc,.docx" hidden>'+fileLink+'<button id="postDownloadWord" type="button" aria-haspopup="dialog">导出</button></div></div>'+
+  '<p id="postDocMessage" class="post-doc-message small" role="status"></p>'+
+  '<div class="post-document-body">'+(uploaded?'<p class="post-preview-origin small">当前版本：'+esc(uploaded)+'</p><iframe class="post-preview-frame" title="'+name+' Word 预览" src="./api/post-document-preview?id='+encodeURIComponent(item.id)+'&kind='+kind+'"></iframe>':
+  '<article class="post-paper"><div class="post-paper-brand"><img alt="国泰君安期货" src="./post-document-logo.png"></div>'+
+  '<h3 class="post-paper-title">总裁办公'+name+'</h3><p class="post-paper-issue">（<span id="postIssueYear">'+esc(meta.meetingDate.slice(0,4)||'待补')+'</span>-<input data-doc-shared="meetingIssue" inputmode="numeric" aria-label="会议期次" placeholder="待补" value="'+esc(meta.meetingIssue)+'">）</p>'+
+  '<div class="post-paper-line"><span>时 间：</span><div class="post-paper-datetime"><input data-doc-shared="meetingDate" type="date" aria-label="会议日期" value="'+esc(meta.meetingDate)+'"><input data-doc-shared="meetingTime" type="time" aria-label="会议时间" value="'+esc(meta.meetingTime)+'"></div></div>'+
+  paperFields.map(([key,label])=>postPaperText(key,label,meta[key],'data-doc-shared')).join('')+
+  (kind==='minutes'?postMinuteBody(draft):postRecordBody(draft))+
+  '</article>')+'<details class="post-word-meta"><summary>归档与备查信息</summary><div class="post-fields">'+fieldset+'</div></details></div>';
+ for(const area of $('postMeetingDetail').querySelectorAll('textarea'))sizePostTextarea(area);
+}
+function postRequestRow(item){
+ return '<div class="post-request" data-wb-row="summary" data-request-id="'+esc(item.id)+'"><h3>'+esc(item.applicant)+' · '+esc(item.issueTitle)+'</h3><div class="small">会议：'+esc(item.meetingDate)+' · 第'+esc(item.meetingIssue||'—')+'期'+
+  (item.email?'　接收邮箱：'+esc(item.email):item.recipient?'　原接收人：'+esc(item.recipient):'')+'　纪要形式：'+(item.scope==='single'?'单个议题':item.scope==='all'?'所有议题':'旧申请')+
+  '</div><details data-notice-read><summary>查看申请</summary><div class="small"><strong>查阅理由：</strong>'+esc(item.reason)+'</div></details><div class="small">状态：'+esc(item.status)+(item.reviewNote?'　批复意见：'+esc(item.reviewNote):'')+
+  '</div>'+(item.delivery?'<div class="small">邮件：'+esc(postMailLabels[item.delivery.state])+(item.delivery.error?' · '+esc(item.delivery.error):'')+'</div>':'')+
+  '<div class="actions"><button data-open-request="'+esc(item.id)+'">查看会议纪要</button></div>'+
+  (item.status==='待批复'?'<textarea data-review-note placeholder="批复意见（可选）"></textarea><div class="actions"><button class="primary" data-review="同意">同意</button><button class="danger" data-review="不同意">不同意</button></div>':'')+'</div>';
+}
+function renderPostRequests(){
+ $('postRequestList').innerHTML=postRequests.map(postRequestRow).join('')||'<p class="empty-list">暂无查阅申请</p>';
+}
+function showPostTab(){
+ $('postTitle').textContent=postTabs[postTab][2];
+ for(const [key,[navId,panelId]] of Object.entries(postTabs)){
+  $(panelId).hidden=postTab!==key;
+  const active=!$('postView').hidden&&postTab===key;
+  $(navId).classList.toggle('on',active);
+  $(navId).setAttribute('aria-current',active?'page':'false');
+ }
+}
+function renderAdminNavigation(){
+ const onDrafts=!$('agendaDraftView').hidden;
+ const onProjects=!onDrafts&&$('postView').hidden;
+ for(const [id,active] of [['pendingNav',onProjects&&activeList==='pending'],['approvedNav',onProjects&&activeList==='approved'],['agendaDraftsNav',onDrafts]]){
+  $(id).classList.toggle('on',active);
+  $(id).setAttribute('aria-current',active?'page':'false');
+ }
+ showPostTab();
+}
+function showAdminView(view){
+ for(const id of ['boardView','detailView','agendaDraftView','postView'])$(id).hidden=id!==view;
+ renderAdminNavigation();
+}
+function resetPostFilters(){
+ $('postArchiveFilters').reset();
+ $('postFilterMessage').textContent='';
+ postMeetingFilter={};
+}
+function canLeavePostDocument(){
+ if($('postView').hidden||postTab!=='archive')return true;
+ if(postDocumentBusy){postDocumentMessage('文件正在处理，请稍后切换。');return false}
+ return !postDrafts.get(selectedPostId)?.dirty.size||confirm('本场会议有未保存的编辑。离开后可回到本场继续填写，关闭页面前请保存。继续切换？');
+}
+function canSwitchAdminView(){
+ return ($('agendaDraftView').hidden||!draftBusy)&&canLeavePostDocument();
+}
+async function openArchivedIssue(row){
+ const dialog=$('postIssueEditor'),form=$('postIssueForm'),message=$('postIssueStatus');
+ const params=new URLSearchParams({meetingId:row.meetingId,issueId:row.issueId});
+ editingArchivedIssue=null;form.hidden=true;$('postIssueOwner').textContent='';
+ dialog.dataset.target=String(params);
+ message.textContent='正在读取议题…';dialog.showModal();
+ try{
+  const item=await apiJson('./api/archived-issue?'+params);
+  if(!dialog.open||dialog.dataset.target!==String(params))return;
+  editingArchivedIssue=item;
+  for(const key of fields)form.elements.namedItem(key).value=item.values[key]||'';
+  for(const key of archivedMeetingFields)form.elements.namedItem(key).value=item.meeting[key]||'';
+  $('postIssueOwner').textContent=[item.applicant&&'申报人：'+item.applicant,item.department&&'申报部门：'+item.department].filter(Boolean).join(' · ');
+  $('postIssueFiles').innerHTML=projectMaterialList({...item,id:item.issueId});
+  renderMaterialHistory($('postIssueMaterialHistory'),item);
+  message.textContent='';form.hidden=false;
+ }catch(error){if(dialog.open&&dialog.dataset.target===String(params))message.textContent=error.message}
+}
+$('closePostIssue').onclick=()=>$('postIssueEditor').close();
+$('postIssueEditor').oncancel=event=>{if($('savePostIssue').disabled)event.preventDefault()};
+$('postIssueForm').onsubmit=async event=>{
+ event.preventDefault();
+ const item=editingArchivedIssue,form=event.currentTarget,message=$('postIssueStatus'),button=$('savePostIssue');
+ if(!item||button.disabled)return;
+ const changed=(names,original)=>Object.fromEntries(names.map(key=>[key,form.elements.namedItem(key).value.trim()]).filter(([key,value])=>value!==String(original[key]??'')));
+ const values=changed(fields,item.values),meta=changed(archivedMeetingFields,item.meeting);
+ if(!Object.keys(values).length&&!Object.keys(meta).length){message.textContent='没有需要保存的修改。';return}
+ button.disabled=true;$('closePostIssue').disabled=true;message.textContent='正在保存…';
+ try{
+  const result=await apiJson('./api/archived-issue/update',{meetingId:item.meetingId,issueId:item.issueId,values,meeting:meta,previousMeeting:item.meeting});
+  Object.assign(item.values,values);Object.assign(item.meeting,meta);
+  const draft=postDrafts.get(item.meetingId);
+  if(draft?.dirty.size){
+   const latest=result.documentView;
+   for(const key of ['shared','minutes','record'])if(!draft.dirty.has(key))draft[key]=latest[key];
+   if(draft.dirty.has('shared'))Object.assign(draft.shared,meta);
+   draft.legacy=latest.legacy;
+  }else postDrafts.delete(item.meetingId);
+  const notes=['已保存修改。'];
+  if(result.uploaded.length)notes.push('如需同步已上传'+result.uploaded.join('、')+'的正文，请更换 Word 原件。');
+  if(result.reviewMinutes||draft?.dirty.has('minutes')&&Object.hasOwn(values,'title'))notes.push('请核对会议纪要中的议题正文。');
+  message.textContent=notes.join(' ');
+  try{const rows=await apiJson('./api/query-issues');replaceIssueRows?.(rows)}
+  catch(error){message.textContent+=' 事项列表刷新失败，可从左侧重新进入。'}
+ }catch(error){message.textContent=error.message}
+ finally{button.disabled=false;$('closePostIssue').disabled=false}
+};
+async function openPostView(tab){
+ if(!canSwitchAdminView())return;
+ selectedPostId=null;
+ postTab=tab;
+ showAdminView('postView');
+ if(tab==='issues'){
+  const issues=await apiJson('./api/query-issues');
+  if(postTab===tab&&!$('postView').hidden)replaceIssueRows=mountIssueSearch($('postIssuesPanel'),issues,{onOpen:openArchivedIssue});
+  return;
+ }
+ if(tab==='requests'){
+  postRequests=await apiJson('./api/lookup-requests');
+  if(postTab===tab&&!$('postView').hidden)renderPostRequests();
+  globalThis.workbenchNotices?.refresh();
+  return;
+ }
+ renderPostMeetingDetail();
+ const meetings=await apiJson('./api/post-meetings');
+ if(postTab!==tab||$('postView').hidden)return;
+ postMeetings=meetings;
+ renderPostMeetings();
+}
+function openProjectBoard(list){
+ if(list==='approved'&&(activeList!==list||!$('postView').hidden))compactAgenda=false;
+ activeList=list;
+ showAdminView('boardView');renderDashboard();
+ if(list==='pending')reloadPendingProjects();
+}
+async function reloadPendingProjects(){
+ try{
+  await agendaSave;
+  const latest=await apiJson('./api/projects');
+  if(activeList==='pending'&&!$('boardView').hidden){
+   projects=latest;s=projects.find(item=>item.id===s?.id)||projects[0];renderDashboard();
+  }
+  globalThis.workbenchNotices?.refresh();
+ }catch(error){$('boardActionMessage').textContent=error.message}
+}
+$('pendingNav').onclick=()=>{
+ if(!canSwitchAdminView())return;
+ openProjectBoard('pending');
+};
+async function showNewPostRequests(){
+ try{
+  const latest=await apiJson('./api/lookup-requests');
+  if(postTab!=='requests'||$('postView').hidden)return;
+  const known=new Set(postRequests.map(item=>item.id));
+  const added=latest.filter(item=>!known.has(item.id));
+  if(!added.length)return;
+  const list=$('postRequestList');
+  list.querySelector('.empty-list')?.remove();
+  list.insertAdjacentHTML('afterbegin',added.map(postRequestRow).join(''));
+  postRequests=[...added,...postRequests];
+ }catch(error){$('postRequestMessage').textContent=error.message}
+}
+if(typeof window!=='undefined')document.addEventListener('workbench-notices-arrived',event=>{
+ if(event.detail.includes('admin-lookup')&&postTab==='requests'&&!$('postView').hidden)showNewPostRequests();
+});
+if(typeof window!=='undefined')document.addEventListener('workbench-projects-changed',event=>{
+ if(!event.detail.includes('admin-review'))return;
+ if(s&&!$('detailView').hidden)refreshAdminMaterials(s.id);
+ else if(activeList==='pending'&&!$('boardView').hidden)reloadPendingProjects();
+});
+$('approvedNav').onclick=()=>{if(canSwitchAdminView())openProjectBoard('approved')};
+$('backToBoard').onclick=()=>openProjectBoard(activeList);
+$('postArchiveTab').onclick=()=>openPostView('archive').catch(error=>{$('postMessage').textContent=error.message});
+$('postIssuesTab').onclick=()=>openPostView('issues').catch(error=>{$('postIssuesPanel').textContent=error.message});
+$('postRequestsTab').onclick=$('postRefresh').onclick=()=>openPostView('requests').catch(error=>{$('postRequestMessage').textContent=error.message});
+$('postArchiveBack').onclick=()=>{if(canLeavePostDocument()){selectedPostId=null;renderPostMeetings()}};
+$('editPostMeeting').onclick=()=>{
+ const item=postMeetings.find(row=>row.id===selectedPostId);
+ if(!item||postDocumentBusy)return;
+ const form=$('postMeetingEditForm'),previousMeeting=postMeetingInfo(item);
+ editingPostMeeting={id:item.id,previousMeeting};
+ for(const key of archivedMeetingFields)form.elements.namedItem(key).value=previousMeeting[key];
+ $('postMeetingEditMessage').textContent='';
+ $('postMeetingEditor').showModal();
+};
+$('cancelPostMeetingEdit').onclick=()=>$('postMeetingEditor').close();
+$('postMeetingEditor').oncancel=event=>{if(postDocumentBusy)event.preventDefault()};
+$('postMeetingEditForm').onsubmit=async event=>{
+ event.preventDefault();
+ if(!editingPostMeeting||postDocumentBusy)return;
+ const form=event.currentTarget,message=$('postMeetingEditMessage'),save=$('savePostMeetingEdit'),cancel=$('cancelPostMeetingEdit');
+ const meeting=Object.fromEntries(archivedMeetingFields.map(key=>[key,form.elements.namedItem(key).value.trim()]));
+ if(archivedMeetingFields.every(key=>meeting[key]===editingPostMeeting.previousMeeting[key])){
+  $('postMeetingEditor').close();return;
+ }
+ postDocumentBusy=true;save.disabled=true;cancel.disabled=true;message.textContent='正在保存…';
+ try{
+  const updated=await apiJson('./api/post-meetings/update',{...editingPostMeeting,meeting});
+  applyPostDocumentUpdate(updated,{meeting});
+  $('postMeetingEditor').close();
+  $('postMessage').textContent='会议信息已更新。';
+  postDocumentMessage(Object.keys(updated.activeUploads||{}).length?'会议信息已更新。文书原件如需同步，请上传修订版。':'会议信息已更新。');
+ }catch(error){message.textContent=error.message}
+ finally{postDocumentBusy=false;save.disabled=false;cancel.disabled=false}
+};
+$('postArchiveFilters').onsubmit=e=>{
+ e.preventDefault();
+ const terms=issueSearchTerms($('postIssueFilter').value).map(term=>term.replace(/^(第?)0+(?=\d+期?$)/,'$1'));
+ const from=$('postDateFrom').value,to=$('postDateTo').value;
+ if(from&&to&&from>to){$('postFilterMessage').textContent='结束日期不能早于起始日期。';return}
+ postMeetingFilter={terms,from,to};
+ $('postFilterMessage').textContent='';
+ $('postMessage').textContent='';
+ renderPostMeetingList();
+};
+$('postFilterReset').onclick=()=>{resetPostFilters();$('postMessage').textContent='';renderPostMeetingList()};
+$('postArchiveSelectAll').onclick=()=>{
+ const ids=filteredPostMeetings().map(item=>item.id);
+ postSelectedIds=new Set(ids.every(id=>postSelectedIds.has(id))?[]:ids);
+ syncPostSelection();
+};
+$('postMeetingList').onclick=e=>{
+ const yearButton=e.target.closest('[data-post-year]');
+ if(yearButton){
+  const year=yearButton.dataset.postYear,collapsed=!collapsedPostYears.has(year);
+  if(collapsed)collapsedPostYears.add(year);else collapsedPostYears.delete(year);
+  $(yearButton.getAttribute('aria-controls')).hidden=collapsed;
+  yearButton.setAttribute('aria-expanded',String(!collapsed));
+  return;
+ }
+ const button=e.target.closest('[data-post-open]');
+ if(button&&button.dataset.postOpen!==selectedPostId&&canLeavePostDocument()){
+  selectedPostId=button.dataset.postOpen;postDocumentKind='minutes';renderPostMeetings();
+  $('postMeetingHeading').focus();
+ }
+};
+$('postMeetingList').onchange=e=>{
+ const input=e.target;
+ const checks=input.matches('[data-post-year-check]')?input.closest('.post-year').querySelectorAll('[data-post-check]'):[input];
+ for(const check of checks){
+  const id=check.dataset.postCheck;
+  if(id){if(input.checked)postSelectedIds.add(id);else postSelectedIds.delete(id)}
+ }
+ syncPostSelection();
+};
+function postDocumentMessage(line){const target=$('postDocMessage');if(target)target.textContent=line}
+function sizePostTextarea(area){area.style.height='auto';area.style.height=area.scrollHeight+4+'px'}
+function applyPostDocumentUpdate(item,payload){
+ postMeetings=postMeetings.map(row=>row.id===item.id?item:row);
+ const draft=postDrafts.get(item.id);
+ if(draft){
+  const latest=item.documentView;
+  draft.saved=latest.saved;draft.status=latest.status;
+  if(payload?.meeting){
+   Object.assign(draft.shared,postMeetingInfo(item));
+   draft.archive.meetingNumber=item.meetingIssue;
+   if(Object.keys(latest.shared).every(key=>draft.shared[key]===latest.shared[key]))draft.dirty.delete('shared');
+  }else if(payload){
+   const savedFields=payload.document?[['shared',payload.shared],[payload.kind,payload.document],['archive',payload.archive]]:[['archive',payload.archive]];
+   for(const [key,before] of savedFields){
+    if(JSON.stringify(draft[key])===JSON.stringify(before)){
+     draft[key]=key==='archive'?item.archive:latest[key];
+     draft.dirty.delete(key);
+    }
+   }
+  }
+ }
+ if(payload?.meeting){
+  if(!filteredPostMeetings().some(row=>row.id===item.id))resetPostFilters();
+  collapsedPostYears.delete(postMeetingYear(item));
+ }
+ renderPostMeetingList();
+ if(selectedPostId===item.id)renderPostMeetingDetail();
+}
+$('postMeetingDetail').oninput=e=>{
+ const draft=postDrafts.get(selectedPostId),input=e.target;
+ if(!draft)return;
+ const {docShared,minuteText,minuteAdditional,minuteField,postField}=input.dataset;
+ if(docShared){
+  draft.shared[docShared]=input.value;draft.dirty.add('shared');
+  if(docShared==='meetingDate')$('postIssueYear').textContent=input.value.slice(0,4)||'待补';
+ }else if(minuteText!==undefined){
+  draft.minutes.entries[Number(minuteText)].text=input.value;draft.dirty.add('minutes');
+ }else if(minuteAdditional!==undefined){
+  draft.minutes.additionalEntries[Number(minuteAdditional)]=input.value;draft.dirty.add('minutes');
+ }else if(minuteField){
+  draft.minutes[minuteField]=input.value;draft.dirty.add('minutes');
+ }else if(input.id==='postRecordBody'){
+  draft.record.body=input.value;draft.dirty.add('record');
+ }else if(postField){
+  draft.archive[postField]=input.value;draft.dirty.add('archive');
+ }
+ if(input.tagName==='TEXTAREA')sizePostTextarea(input);
+};
+$('postMeetingDetail').onclick=async e=>{
+ const button=e.target.closest('button'),draft=postDrafts.get(selectedPostId);
+ if(!button||!draft||postDocumentBusy)return;
+ if(button.dataset.postDocumentKind){
+  postDocumentKind=button.dataset.postDocumentKind;renderPostMeetingDetail();return;
+ }
+ if(button.id==='postPickMaterials'){$('postMaterialInput').click();return}
+ if(button.dataset.removePostMaterial){
+  const file=JSON.parse(button.dataset.removePostMaterial);
+  if(!confirm('从本场会议档案删除「'+file.name+'」？'))return;
+  postDocumentBusy=true;button.disabled=true;
+  try{
+   await apiJson('./api/post-materials/remove',file);
+   await loadPostMaterials(file.id);
+   postDocumentMessage('已删除 '+file.name+'。');
+  }catch(error){postDocumentMessage(error.message)}
+  finally{postDocumentBusy=false;button.disabled=false}
+  return;
+ }
+ if(button.id==='postAddMinute'){
+  const index=draft.minutes.additionalEntries.push('')-1;
+  draft.dirty.add('minutes');renderPostMeetingDetail();
+  $('postMeetingDetail').querySelector('[data-minute-additional="'+index+'"]').focus();
+  return;
+ }
+ if(button.dataset.removeMinute!==undefined){
+  draft.minutes.additionalEntries.splice(Number(button.dataset.removeMinute),1);
+  draft.dirty.add('minutes');renderPostMeetingDetail();$('postAddMinute').focus();
+  return;
+ }
+ if(button.id==='postPickWord'){$('postWordUpload').click();return}
+ const uploaded=postMeetings.find(item=>item.id===selectedPostId)?.activeUploads?.[postDocumentKind];
+ if(button.id==='postDownloadWord'){
+  openPostExportDialog(postDocumentKind);
+  return;
+ }
+ if(button.id!=='postSave')return;
+ const kind=postDocumentKind;
+ const payload=JSON.parse(JSON.stringify(uploaded?{id:selectedPostId,archive:draft.archive}:{id:selectedPostId,kind,shared:draft.shared,archive:draft.archive,document:draft[kind]}));
+ if(!uploaded)payload.previousMeeting=postMeetingInfo(postMeetings.find(item=>item.id===selectedPostId));
+ postDocumentBusy=true;button.disabled=true;
+ try{
+  const saved=await apiJson('./api/post-meetings/update',payload);
+  applyPostDocumentUpdate(saved,payload);
+  postDocumentMessage(uploaded?'备查信息已保存。':postDocumentNames[kind]+'已保存。');
+ }catch(error){postDocumentMessage(error.message)}
+ finally{postDocumentBusy=false;button.disabled=false}
+};
+async function addPostMaterialFiles(input){
+ const files=Array.from(input.files),id=selectedPostId,pick=$('postPickMaterials');
+ if(!files.length)return;
+ postDocumentBusy=true;pick.disabled=true;
+ postDocumentMessage('正在添加会议材料…');
+ const errors=[];
+ try{
+  for(const file of files){
+   try{
+    const response=await fetch('./api/post-materials/upload?'+new URLSearchParams({id,name:file.name}),{method:'POST',body:file});
+    if(!response.ok)throw new Error((await response.json()).error||'上传失败');
+   }catch(error){errors.push(file.name+'（'+error.message+'）')}
+  }
+  await loadPostMaterials(id);
+  const added=files.length-errors.length;
+  postDocumentMessage([added?'已添加 '+added+' 个文件。':'',errors.length?'添加失败 '+errors.join('、'):''].filter(Boolean).join(' '));
+ }catch(error){postDocumentMessage(error.message)}
+ finally{postDocumentBusy=false;pick.disabled=false;input.value=''}
+}
+$('postMeetingDetail').onchange=async e=>{
+ const input=e.target,draft=postDrafts.get(selectedPostId);
+ if(!draft||postDocumentBusy)return;
+ if(input.id==='postMaterialInput'){await addPostMaterialFiles(input);return}
+ if(input.id!=='postWordUpload'||!input.files?.[0])return;
+ const file=input.files[0],kind=postDocumentKind,id=selectedPostId;
+ const params=new URLSearchParams({id,kind,name:file.name});
+ postDocumentBusy=true;
+ postDocumentMessage('正在上传'+postDocumentNames[kind]+'原件…');
+ try{
+  const response=await fetch('./api/post-document/upload?'+params,{method:'POST',body:file});
+  const updated=await response.json();
+  if(!response.ok)throw new Error(updated.error||'上传失败');
+  draft[kind]=updated.documentView[kind];draft.dirty.delete(kind);
+  applyPostDocumentUpdate(updated);
+  postDocumentMessage(postDocumentNames[kind]+'已上传并用于当前预览。');
+ }catch(error){postDocumentMessage(error.message)}
+ finally{postDocumentBusy=false;input.value=''}
+};
+if(typeof window!=='undefined')window.addEventListener('beforeunload',e=>{
+ if([...postDrafts.values()].some(draft=>draft.dirty.size)){e.preventDefault();e.returnValue=''}
+});
+async function showLookupDocument(id,previewToken){
+ const dialog=$('postRequestPreview'),frame=$('postRequestPreviewFrame'),word=$('postRequestWord'),status=$('postRequestPreviewStatus');
+ const params=new URLSearchParams({id});
+ if(previewToken)params.set('previewToken',previewToken);
+ const source='./api/lookup-document?'+params;
+ const notices=globalThis.workbenchNotices,version=notices?.token('admin-lookup',id);
+ frame.hidden=true;word.hidden=true;status.textContent='正在生成预览…';
+ const request=new AbortController();
+ dialog.onclose=()=>{
+  request.abort();
+  if(frame.src.startsWith('blob:'))URL.revokeObjectURL(frame.src);
+  frame.removeAttribute('src');
+ };
+ dialog.showModal();
+ try{
+  const result=await fetch(source+'&preview=1',{signal:request.signal});
+  if(!result.ok)throw new Error((await result.json()).error||'会议纪要预览失败');
+  const pdf=await result.blob();
+  if(request.signal.aborted)return;
+  frame.src=URL.createObjectURL(pdf);frame.hidden=false;
+  word.href=source;word.hidden=false;status.textContent='';
+  if(version)notices.read('admin-lookup',id,version);
+ }catch(error){if(!request.signal.aborted)status.textContent=error.message}
+}
+$('postRequestList').onclick=async e=>{
+ const open=e.target.closest('[data-open-request]');
+ if(open){showLookupDocument(open.dataset.openRequest);return}
+ const button=e.target.closest('[data-review]'),row=button?.closest('[data-request-id]');if(!row)return;
+ const payload={id:row.dataset.requestId,status:button.dataset.review,reviewNote:row.querySelector('[data-review-note]').value};
+ const recordReview=updated=>{
+  postRequests=postRequests.map(x=>x.id===updated.id?updated:x);renderPostRequests();
+  globalThis.workbenchNotices?.refresh();
+  $('postRequestMessage').textContent=updated.delivery?'批复已记录，纪要已保存。邮件'+postMailLabels[updated.delivery.state]+'。':'批复已记录。';
+ };
+ if(payload.status==='不同意'){
+  if(!confirm('确认不同意这条查阅申请？'))return;
+  button.disabled=true;
+  try{recordReview(await apiJson('./api/lookup-requests/review',payload))}
+  catch(error){$('postRequestMessage').textContent=error.message}
+  finally{button.disabled=false}
+  return;
+ }
+ openMailComposer('查阅批复邮件预览','./api/lookup-requests/review',payload,'确认同意并发送',recordReview);
+};
+$('closePostRequestPreview').onclick=()=>$('postRequestPreview').close();
+function openPostExportDialog(kind,batch=false){
+ const dialog=$('postExportDialog');
+ dialog.dataset.kind=kind;
+ dialog.dataset.batch=batch?'1':'0';
+ $('postExportTitle').textContent='导出'+postDocumentNames[kind];
+ dialog.showModal();
+ dialog.querySelector('[data-post-export-format]').focus();
+}
+async function savePostDownload(response,types){
+ if(!response.ok)throw new Error((await response.json().catch(()=>({}))).error||'导出失败');
+ const blob=await response.blob();
+ const encoded=response.headers.get('Content-Disposition')?.match(/filename\*=UTF-8''([^;]+)/)?.[1];
+ if(!blob.size||!types.includes(blob.type)||!encoded)throw new Error('导出服务未返回有效的文件。');
+ downloadBlob(blob,decodeURIComponent(encoded));
+}
+function downloadBlob(blob,filename){
+ const link=document.createElement('a');
+ const url=URL.createObjectURL(blob);
+ link.download=filename;link.href=url;
+ link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function downloadPostDocument(kind,format){
+ const draft=postDrafts.get(selectedPostId),button=$('postDownloadWord');
+ const uploaded=postMeetings.find(item=>item.id===selectedPostId)?.activeUploads?.[kind];
+ if(!uploaded&&(!draft.saved.includes(kind)||draft.dirty.has(kind)||draft.dirty.has('shared'))){
+  postDocumentMessage('请先保存当前文书，再导出填写版。');return;
+ }
+ postDocumentBusy=true;button.disabled=true;
+ const label=postDocumentNames[kind]+' '+(format==='pdf'?'PDF':'Word');
+ postDocumentMessage('正在生成'+label+'…');
+ try{
+  const params=new URLSearchParams({id:selectedPostId,kind,format});
+  const response=await fetch('./api/post-document?'+params);
+  const types=format==='pdf'?['application/pdf']:['application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+  await savePostDownload(response,types);
+  postDocumentMessage('已生成'+label+'。');
+ }catch(error){postDocumentMessage(error.message)}
+ finally{postDocumentBusy=false;button.disabled=false}
+}
+async function downloadPostBatch(kind,format){
+ const ids=selectedVisibleMeetings();
+ if(!ids.length||postBatchExporting)return;
+ const message=$('postMessage');
+ postBatchExporting=true;syncPostSelection();
+ message.textContent='正在生成 '+ids.length+' 场会议的导出文件…';
+ try{
+  const response=await fetch('./api/post-archive-export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids,kind,format})});
+  await savePostDownload(response,['application/zip']);
+  const count=Number(response.headers.get('X-Export-Files')),warnings=Number(response.headers.get('X-Export-Warnings'));
+  message.textContent='已导出 '+count+' 个文件。';
+  if(warnings){
+   const first=decodeURIComponent(response.headers.get('X-Export-First-Warning')||'');
+   message.textContent+='有 '+warnings+' 项未导出，详见 ZIP 内的《未导出清单》。\n'+first;
+  }
+ }catch(error){message.textContent=error.message}
+ finally{postBatchExporting=false;syncPostSelection()}
+}
+$('postArchiveExports').onclick=e=>{
+ const kind=e.target.closest('[data-post-batch-kind]')?.dataset.postBatchKind;
+ if(kind==='materials')downloadPostBatch(kind);
+ else if(kind)openPostExportDialog(kind,true);
+};
+$('postExportDialog').onclick=e=>{
+ const format=e.target.closest('[data-post-export-format]')?.dataset.postExportFormat;
+ if(!format)return;
+ const dialog=$('postExportDialog'),{kind,batch}=dialog.dataset;
+ dialog.close();
+ if(batch==='1')downloadPostBatch(kind,format);
+ else downloadPostDocument(kind,format);
+};
+$('postExport').onclick=async()=>{
+ const ids=selectedVisibleMeetings();
+ if(!ids.length){$('postMessage').textContent='请先勾选会议。';return}
+ try{
+  const response=await fetch('./api/archive-export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({ids})});
+  if(!response.ok)throw new Error((await response.json()).error||'导出失败');
+  downloadBlob(await response.blob(),'总办会留档备查.xlsx');
+  $('postMessage').textContent='已生成 '+ids.length+' 场会议的备查表。';
+ }catch(error){$('postMessage').textContent=error.message}
+};
+const agendaSlotNames={current:'当期会议',next:'下期会议'};
+function draftTime(value){
+ return new Date(value).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+function agendaDraftFields(info){
+ return Object.fromEntries(archivedMeetingFields.map(key=>[key,String(info[key]??'').trim()]));
+}
+function agendaDraftPayload(slot){
+ const info=meetings[slot];
+ return {...agendaDraftFields(info),...meetingModeFields(info),agendaSlot:slot,draftVersionId:info.draftVersionId??null,agendaIds:agendaPayload()[slot],
+  participantIds:attendancePeople(slot).map(person=>person.id),notifyWecom:info.notifyWecom??null,wecomNoticeContent:(info.wecomNoticeContent||'').trim()};
+}
+function applyAgendaDraftFields(draft){
+ const info=meetings[draft.slot];
+ Object.assign(info,agendaDraftFields(draft),meetingModeFields(draft),{draftVersionId:draft.id,participantIds:draft.participants.map(person=>person.id),
+  notifyWecom:draft.notifyWecom,wecomNoticeContent:draft.wecomNoticeContent||undefined});
+}
+function unsavedAgendaChanges(slot){
+ const working=agendaDraftPayload(slot),version=agendaDrafts.find(draft=>draft.id===working.draftVersionId&&draft.active);
+ if(!version)return working.agendaIds.length>0||Object.values(agendaDraftFields(working)).some(Boolean)||Object.hasOwn(meetings[slot],'participantIds')||
+  JSON.stringify(meetingModeFields(working))!==JSON.stringify(meetingModeFields({}));
+ return archivedMeetingFields.some(key=>working[key]!==version[key])
+  ||JSON.stringify(working.agendaIds)!==JSON.stringify(version.agenda.map(item=>item.id))
+  ||JSON.stringify(working.participantIds)!==JSON.stringify(version.participants.map(person=>person.id))
+  ||working.notifyWecom!==version.notifyWecom||working.wecomNoticeContent!==version.wecomNoticeContent
+  ||JSON.stringify(meetingModeFields(working))!==JSON.stringify(meetingModeFields(version));
+}
+function renderAgendaDraftStatus(){
+ $('saveAgendaDraft').disabled=!draftsReady||!meetingNoticeOptions||draftBusy||importingAgenda;
+ const saved=agendaDrafts.find(draft=>draft.slot===activeAgenda&&draft.active);
+ $('agendaDraftStatus').textContent=!draftsReady?'':[
+  saved?'已保存 '+draftTime(saved.createdAt):'',meetingNoticeOptions&&unsavedAgendaChanges(activeAgenda)?'有未保存的修改':''
+ ].filter(Boolean).join(' · ');
+}
+function setActiveAgendaDraft(draft){
+ agendaDrafts=agendaDrafts.filter(row=>row.id!==draft.id).map(row=>row.slot===draft.slot?{...row,active:false}:row);
+ agendaDrafts.push(draft);
+}
+async function saveAgendaVersion(slot){
+ const info=meetings[slot];
+ const draft=await apiJson('./api/agenda-drafts',agendaDraftPayload(slot));
+ setActiveAgendaDraft(draft);
+ info.draftVersionId=draft.id;
+ storeMeetingDrafts();
+ globalThis.workbenchNotices?.refresh();
+}
+$('saveAgendaDraft').onclick=async()=>{
+ if(draftBusy||importingAgenda)return;
+ const slot=activeAgenda;
+ draftBusy=true;renderAgendaDraftStatus();
+ $('agendaDraftStatus').textContent='正在保存草稿…';
+ try{await agendaSave;await saveAgendaVersion(slot);renderAgendaDraftStatus()}
+ catch(error){$('agendaDraftStatus').textContent=error.message}
+ finally{draftBusy=false;$('saveAgendaDraft').disabled=!meetingNoticeOptions||importingAgenda}
+};
+function meetingReviewMarkup(info,participants,extra=[]){
+ const online=info.meetingMode==='online';
+ const fields=[['会议',agendaSlotNames[info.agendaSlot||info.slot]],['会议方式',online?'线上会议':'线下会议'],['会议日期',info.meetingDate||'待填写'],
+  ['会议期次',info.meetingIssue?'第'+info.meetingIssue+'期':'待填写'],...(online?[]:[['会议时间',info.meetingTime||'—'],['会议地点',info.meetingPlace||'—'],
+   ['出席人员',participants.map(person=>person.name).join('、')||'未选择'],['企微通知',info.notifyWecom?'已勾选':'未勾选']]),...extra];
+ return '<dl class="agenda-draft-detail">'+fields.map(([label,value])=>'<dt>'+label+'</dt><dd>'+esc(value)+'</dd>').join('')+'</dl>';
+}
+function agendaReviewMarkup(info,agenda,participants,extra=[]){
+ return meetingReviewMarkup(info,participants,extra)+'<h4>议题顺序（'+agenda.length+' 项）</h4>'+(agenda.length?'<ol class="agenda-draft-topics">'+
+   agenda.map(item=>'<li>'+esc(item.title||'未命名议题')+(item.presenter?' · '+esc(item.presenter):'')+
+    (item.duration?' · '+esc(item.duration)+'分钟':'')+
+    (item.files?'<div class="hint">附件 '+esc(item.files.join('、')||'暂无')+'</div>':'')+'</li>').join('')+'</ol>':'<p class="hint">暂无议题</p>');
+}
+function showAgendaDraftList(){
+ viewedAgendaDraft=null;
+ $('agendaDraftTitle').textContent='议程草稿';
+ $('agendaDraftList').hidden=false;$('agendaDraftPreview').hidden=true;
+ $('agendaDraftViewStatus').textContent='';
+ $('agendaDraftRows').innerHTML=agendaDrafts.filter(draft=>!draft.meetingId).sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).map(draft=>
+  '<tr data-wb-row="[data-view-agenda-draft]"><td>'+agendaSlotNames[draft.slot]+'</td><td>'+esc([draft.meetingDate,draft.meetingIssue?'第'+draft.meetingIssue+'期':''].filter(Boolean).join(' · ')||'待填写')+
+  '</td><td>'+draft.agenda.length+'</td><td>'+esc(draftTime(draft.createdAt))+'</td><td>草稿</td>'+
+  '<td><button type="button" data-view-agenda-draft="'+esc(draft.id)+'">查看</button>'+
+  '<button type="button" data-load-agenda-draft="'+esc(draft.id)+'">编辑</button>'+
+  '<button class="danger" type="button" data-delete-agenda-draft="'+esc(draft.id)+'">删除</button></td></tr>').join('')||
+  '<tr><td colspan="6" class="muted">暂无已保存草稿</td></tr>';
+}
+$('agendaDraftsNav').onclick=async()=>{
+ if(!canSwitchAdminView())return;
+ showAgendaDraftList();showAdminView('agendaDraftView');
+ $('agendaDraftViewStatus').textContent='正在读取草稿…';
+ try{
+  agendaDrafts=await apiJson('./api/agenda-drafts');
+  if(!$('agendaDraftView').hidden&&!viewedAgendaDraft)showAgendaDraftList();
+  globalThis.workbenchNotices?.refresh();
+ }catch(error){$('agendaDraftViewStatus').textContent=error.message}
+};
+$('backToAgendaDrafts').onclick=()=>{showAgendaDraftList();$('agendaDraftTitle').focus()};
+function previewAgendaDraft(draft){
+ viewedAgendaDraft=draft;
+ $('agendaDraftTitle').textContent='查看草稿';
+ $('agendaDraftList').hidden=true;$('agendaDraftPreview').hidden=false;
+ $('agendaDraftDetails').innerHTML=agendaReviewMarkup(draft,draft.agenda,draft.participants,
+  [['保存时间',draftTime(draft.createdAt)],['状态','草稿']]);
+ $('agendaDraftViewStatus').textContent='';
+ $('agendaDraftTitle').focus();
+}
+async function loadAgendaVersion(draft){
+ if(draftBusy||importingAgenda)return;
+ const slot=draft.slot,message=$('agendaDraftViewStatus'),shouldSave=unsavedAgendaChanges(slot);
+ if(shouldSave&&!confirm(agendaSlotNames[slot]+'有未保存的修改。先保存当前版本，再载入所选草稿？'))return;
+ draftBusy=true;
+ $('loadAgendaDraft').disabled=$('backToAgendaDrafts').disabled=$('submitAgendaDraft').disabled=true;
+ message.textContent='正在载入草稿…';
+ try{
+  await agendaSave;
+  if(shouldSave)await saveAgendaVersion(slot);
+  const {draftVersionId,agendaIds}=agendaDraftPayload(slot);
+  const loaded=await apiJson('./api/agenda-drafts/load',{id:draft.id,draftVersionId,agendaIds});
+  projects=loaded.projects;s=projects.find(item=>item.id===s?.id)||projects[0];
+  setActiveAgendaDraft(loaded.draft);applyAgendaDraftFields(loaded.draft);
+  activeAgenda=slot;selectedAgenda.clear();
+  storeMeetingDrafts();
+  openProjectBoard('approved');
+  render();
+  $('boardTitle').focus();
+ }catch(error){message.textContent=error.message}
+ finally{
+  draftBusy=false;$('loadAgendaDraft').disabled=$('backToAgendaDrafts').disabled=$('submitAgendaDraft').disabled=false;
+  renderAgendaDraftStatus();
+ }
+}
+async function deleteAgendaVersion(draft){
+ if(!draft||draftBusy||importingAgenda)return;
+ const {slot,active,id}=draft;
+ const effect=active?'仍在本场议程中的草稿议题会移回待安排列表。':'将删除所选历史版本。';
+ if(!confirm('删除'+agendaSlotNames[slot]+'于 '+draftTime(draft.createdAt)+' 保存的草稿？'+effect))return;
+ draftBusy=true;
+ const message=$('agendaDraftViewStatus');
+ $('deleteAgendaDraft').disabled=$('backToAgendaDrafts').disabled=true;
+ message.textContent='正在删除草稿…';
+ try{
+  await agendaSave;
+  const {draftVersionId,agendaIds}=agendaDraftPayload(slot),keepWorking=unsavedAgendaChanges(slot);
+  const result=await apiJson('./api/agenda-drafts/delete',{id,active,draftVersionId,agendaIds});
+  agendaDrafts=agendaDrafts.filter(row=>row.id!==id);
+  projects=result.projects;s=projects.find(item=>item.id===s?.id)||projects[0];
+  if(meetings[slot].draftVersionId===id){
+   if(keepWorking)delete meetings[slot].draftVersionId;
+   else meetings[slot]=emptyMeeting();
+  }
+  storeMeetingDrafts();
+  showAgendaDraftList();renderDashboard();
+  message.textContent=result.returned?'草稿已删除，'+result.returned+' 项议题已移回待安排列表。':'草稿已删除。';
+  $('agendaDraftTitle').focus();
+  globalThis.workbenchNotices?.refresh();
+ }catch(error){message.textContent=error.message}
+ finally{
+  draftBusy=false;$('deleteAgendaDraft').disabled=$('backToAgendaDrafts').disabled=false;
+  renderAgendaDraftStatus();
+ }
+}
+$('agendaDraftRows').onclick=event=>{
+ const button=event.target.closest('[data-view-agenda-draft],[data-load-agenda-draft],[data-delete-agenda-draft]');
+ if(!button||draftBusy)return;
+ const id=button.dataset.loadAgendaDraft||button.dataset.viewAgendaDraft||button.dataset.deleteAgendaDraft;
+ const draft=agendaDrafts.find(row=>!row.meetingId&&row.id===id);
+ if(!draft)return;
+ if(button.dataset.deleteAgendaDraft){deleteAgendaVersion(draft);return}
+ previewAgendaDraft(draft);
+ if(button.dataset.loadAgendaDraft)loadAgendaVersion(draft);
+};
+$('loadAgendaDraft').onclick=()=>loadAgendaVersion(viewedAgendaDraft);
+$('deleteAgendaDraft').onclick=()=>deleteAgendaVersion(viewedAgendaDraft);
+async function openMeetingSubmission(draft,button,message){
+ if(importingAgenda||draftBusy||adminMaterialBusy){message.textContent='议程或材料正在保存，请稍后提交。';return}
+ if(!draftsReady||!meetingNoticeOptions){message.textContent='正在读取议程和出席名单，请稍后再试。';return}
+ button.disabled=true;
+ try{
+  await agendaSave;
+  const slot=draft?.slot??activeAgenda,info=meetings[slot],payload=agendaDraftPayload(slot);
+  let agenda=agendaItems(slot);
+  if(draft){
+   if($('agendaDraftView').hidden||viewedAgendaDraft!==draft)return;
+   agenda=draft.agenda.map(entry=>projects.find(item=>item.id===entry.id));
+   if(agenda.some(item=>!item||item.status!=='已通过'||item.submittedMeetingId||item.agenda&&item.agenda!==slot)){
+    throw new Error('草稿含已安排到另一场、已归档或不可用的议题，请先核对议题安排。');
+   }
+   Object.assign(payload,agendaDraftFields(draft),meetingModeFields(draft),{submitDraftId:draft.id,participantIds:draft.participants.map(person=>person.id),
+    notifyWecom:draft.notifyWecom,wecomNoticeContent:draft.wecomNoticeContent||''});
+  }
+  const delivery=info[mailDeliveryKey(payload)];
+  if(delivery?.state==='preparing')throw new Error('邮件附件正在生成，请稍后提交。');
+  if(!payload.meetingDate)throw new Error(draft?'请点击「编辑」填写会议日期后再提交。':'请填写会议日期。');
+  if(!agenda.length)throw new Error('当前会议尚无议题。');
+  if(payload.meetingIssue&&!/^\d{1,4}$/.test(payload.meetingIssue))throw new Error('会议期次应为 1 至 4 位数字。');
+  if(payload.meetingMode==='online'){
+   if(!payload.meetingIssue)throw new Error('请填写线上会议期次。');
+   Object.assign(payload,{participantIds:[],notifyWecom:false,wecomNoticeContent:''});
+  }
+  if(payload.notifyWecom&&!bookingRecipients(new Set(payload.participantIds)).length)throw new Error('请至少选择一位可接收企微通知的参与人。');
+  const latest=new Map((await apiJson('./api/projects')).map(item=>[item.id,item]));
+  if(draft&&($('agendaDraftView').hidden||viewedAgendaDraft!==draft))return;
+  for(const item of agenda){
+   const fresh=latest.get(item.id);
+   if(fresh&&(fresh.materialVersion||0)>(item.materialVersion||0)){
+    Object.assign(item,{files:fresh.files,materialVersion:fresh.materialVersion,materialHistory:fresh.materialHistory});
+   }
+  }
+  payload.notifyWecom=payload.notifyWecom===true;
+  payload.agenda=agenda.map(item=>({id:item.id,values:{...item.values},files:[...(item.files||[])]}));
+  payload.materialVersions=agenda.map(item=>item.materialVersion||0);
+  const people=attendancePeople(slot,payload.participantIds);
+  payload.wecomNoticeContent=payload.notifyWecom?(payload.wecomNoticeContent||wecomNoticeText(slot,payload,people,agenda)):'';
+  const signature=JSON.stringify(payload);
+  const submissionId=meetingSubmission?.signature===signature?meetingSubmission.payload.submissionId:crypto.randomUUID().replaceAll('-','');
+  meetingSubmission={signature,payload:{...payload,submissionId}};
+  $('meetingSubmissionDetails').innerHTML=agendaReviewMarkup(payload,payload.agenda.map(item=>({...item.values,files:item.files})),people,[
+   ['最近一次公邮',postMailLabels[delivery?.state]||'暂无发送记录']
+  ]);
+  message.textContent='';
+  const omitted=payload.agendaIds.filter(id=>!agenda.some(item=>item.id===id)).length;
+  $('returnToAgenda').textContent=draft?'返回草稿':'返回编辑';
+  $('meetingConfirmMessage').textContent=[
+   draft&&unsavedAgendaChanges(slot)?'当前编辑中的未保存修改会随这次提交清除。':'',
+   omitted?'当前议程中其余 '+omitted+' 项议题将移回待安排列表。':'',
+   slot==='current'?'提交后，下期议程和草稿将前移到当期。':''
+  ].filter(Boolean).join(' ');
+  $('confirmMeetingDialog').showModal();
+ }catch(error){message.textContent=error.message}
+ finally{button.disabled=false}
+}
+$('submitMeeting').onclick=()=>openMeetingSubmission(null,$('submitMeeting'),$('submitMeetingMessage'));
+$('submitAgendaDraft').onclick=()=>{
+ if(viewedAgendaDraft)openMeetingSubmission(viewedAgendaDraft,$('submitAgendaDraft'),$('agendaDraftViewStatus'));
+};
+$('confirmMeetingDialog').addEventListener('cancel',event=>{if($('confirmMeetingSubmission').disabled)event.preventDefault()});
+$('confirmMeetingSubmission').onclick=async()=>{
+ const button=$('confirmMeetingSubmission'),message=$('meetingConfirmMessage');
+ if(button.disabled||!meetingSubmission)return;
+ const {payload}=meetingSubmission,slot=payload.agendaSlot;
+ button.disabled=$('returnToAgenda').disabled=$('submitMeeting').disabled=true;
+ message.textContent='正在提交会议…';
+ try{
+  const created=await apiJson('./api/post-meetings',payload);
+  const ids=new Set(payload.agenda.map(item=>item.id));
+  for(const item of projects){
+   if(ids.has(item.id)){
+    item.agenda=null;item.order=null;item.submittedMeetingId=created.id;
+    item.history.unshift('议题随会议提交至会后事项管理');
+   }else if(item.agenda===slot){
+    item.agenda=null;item.order=null;item.approvedEnteredAt=Date.now();
+    item.history.unshift('会议按草稿提交，议题移回待安排列表');
+   }
+  }
+  agendaDrafts=agendaDrafts.map(draft=>{
+   if(draft.meetingId)return draft;
+   if(draft.slot===slot)return {...draft,active:false,meetingId:created.id};
+   return slot==='current'?{...draft,slot:'current'}:draft;
+  });
+  if(slot==='current'){
+   projects.filter(item=>item.agenda==='next').forEach(item=>item.agenda='current');
+   meetings.current=meetings.next;activeAgenda='current';
+  }
+  meetings.next=emptyMeeting();meetingSubmission=null;
+  storeMeetingDrafts();render();
+  $('confirmMeetingDialog').close();
+  if(payload.submitDraftId)showAgendaDraftList();
+  $(payload.submitDraftId?'agendaDraftViewStatus':'submitMeetingMessage').textContent='会议已提交，可在会议档案查看。';
+  globalThis.workbenchNotices?.refresh();
+ }catch(error){message.textContent=error.message}
+ finally{button.disabled=$('returnToAgenda').disabled=$('submitMeeting').disabled=false}
+};
+$('searchProjects').oninput=renderDashboard;
+$('filterButton').onclick=()=>{const panel=$('filterPanel');panel.hidden=!panel.hidden;$('filterButton').setAttribute('aria-expanded',String(!panel.hidden))};
+$('filterStatus').onchange=()=>{filters.pending.status=$('filterStatus').value;renderDashboard()};
+$('filterUrgency').onchange=()=>{filters[activeList].urgency=$('filterUrgency').value;renderDashboard()};
+$('resetFilter').onclick=()=>{filters[activeList].urgency='';if(activeList==='pending')filters.pending.status='';renderDashboard()};
+$('sortButton').onclick=()=>{sortNewest[activeList]=!sortNewest[activeList];renderDashboard()};
+$('currentTab').onclick=()=>{activeAgenda='current';selectedAgenda.clear();renderDashboard()};
+$('nextTab').onclick=()=>{activeAgenda='next';selectedAgenda.clear();renderDashboard()};
+$('projectList').addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')){const id=e.target.closest('[data-id]')?.dataset.id;if(!id)return;e.target.checked?selectedApproved.add(id):selectedApproved.delete(id);renderDashboard()}});
+$('agendaZone').addEventListener('change',e=>{if(e.target.matches('input[type=checkbox]')){const id=e.target.closest('[data-id]')?.dataset.id;if(!id)return;e.target.checked?selectedAgenda.add(id):selectedAgenda.delete(id);renderDashboard()}});
+$('selectAllApproved').onchange=e=>{for(const row of $('projectList').querySelectorAll('[data-id]')){e.target.checked?selectedApproved.add(row.dataset.id):selectedApproved.delete(row.dataset.id)}renderDashboard()};
+$('importSelected').onclick=async()=>{
+ if(importingAgenda)return;
+ if(compactAgenda){compactAgenda=false;renderDashboard();return}
+ if(!selectedApproved.size){compactAgenda=true;renderDashboard();return}
+ if($('submitMeeting').disabled)return;
+ const slot=activeAgenda,selection=new Set(selectedApproved),message=$('agendaImportMessage');
+ importingAgenda=true;message.textContent='正在导入议题…';renderDashboard();
+ try{
+  await agendaSave;
+  const ids=projects.filter(item=>selection.has(item.id)&&item.status==='已通过'&&!item.agenda&&!item.submittedMeetingId).map(item=>item.id);
+  if(!ids.length)throw new Error('所选议题已不在待安排列表中。');
+  const payload=agendaPayload();
+  payload[slot].push(...ids);
+  projects=await apiJson('./api/secretary/agenda',payload);
+  globalThis.workbenchNotices?.refresh();
+  s=projects.find(item=>item.id===s?.id)||projects[0];
+  ids.forEach(id=>selectedApproved.delete(id));
+  compactAgenda=true;
+  if($('exportDownload').hidden)$('exportMessage').textContent='会议日期必填；其他信息留空时沿用模板。';
+  render();
+  message.textContent='';
+ }catch(error){
+  message.textContent='导入失败：'+error.message;
+ }finally{
+  importingAgenda=false;renderDashboard();
+ }
+};
+$('removeSelected').onclick=()=>{const now=Date.now();for(const item of projects.filter(x=>selectedAgenda.has(x.id)&&x.agenda===activeAgenda)){item.agenda=null;item.order=null;item.approvedEnteredAt=now;item.history.unshift('从'+(activeAgenda==='current'?'当期':'下期')+'会议议程移回待安排议题列表')}projects.filter(x=>x.agenda===activeAgenda).sort((a,b)=>a.order-b.order).forEach((item,i)=>item.order=i);selectedAgenda.clear();render();persistAgenda()};
+for(const key of archivedMeetingFields)$(key).oninput=()=>{meetings[activeAgenda][key]=$(key).value;storeMeetingDrafts();renderMeetingMode();renderAgendaDraftStatus()};
+for(const [id,mode] of [['onsiteMeeting','onsite'],['onlineMeeting','online']])$(id).onclick=()=>{
+ meetings[activeAgenda].meetingMode=mode;storeMeetingDrafts();renderMeetingNoticeControls();renderAgendaDraftStatus();
+};
+$('editOnlineBallot').onclick=async()=>{
+ const slot=activeAgenda,info=meetings[slot],agenda=agendaItems(slot),status=$('onlineBallotStatus');
+ if(!info.meetingDate||!/^\d{1,4}$/.test(info.meetingIssue||'')||!agenda.length){status.textContent='请填写会议日期、期次，并安排议题。';return}
+ const button=$('editOnlineBallot');
+ button.disabled=true;status.textContent='';
+ try{
+  await agendaSave;
+  const payload=agendaDraftPayload(slot);
+  const preview=await apiJson('./api/export',{...payload,kind:'ballot-preview'});
+  if(slot!==activeAgenda||info.meetingMode!=='online'||info.meetingDate!==payload.meetingDate||info.meetingIssue!==payload.meetingIssue)return;
+  const dialog=$('onlineBallotDialog'),titles=payload.onlineNotice.ballotTitles;
+  $('onlineBallotTitle').textContent=preview.title;
+  $('onlineBallotSignature').textContent=preview.signature;
+  $('onlineBallotWaiver').hidden=!preview.waiver;
+  $('onlineBallotRows').innerHTML=agendaItems(slot).map((item,index)=>'<tr><td><div class="online-ballot-topic"><span aria-hidden="true">'+(index+1)+'、</span><textarea rows="2" maxlength="500" aria-label="第'+(index+1)+'项表决议题" data-ballot-issue="'+esc(item.id)+'">'+
+   esc(titles[item.id]||item.values.title)+'</textarea></div></td><td></td><td></td></tr>').join('');
+  dialog.dataset.slot=slot;dialog.showModal();dialog.querySelector('.online-ballot-scroll').scrollTop=0;
+ }catch(error){status.textContent=error.message}
+ finally{button.disabled=false}
+};
+$('cancelOnlineBallot').onclick=()=>$('onlineBallotDialog').close();
+$('onlineBallotForm').onsubmit=event=>{
+ event.preventDefault();
+ const dialog=$('onlineBallotDialog'),slot=dialog.dataset.slot,info=meetings[slot];
+ const original=new Map(agendaItems(slot).map(item=>[item.id,item.values.title]));
+ const titles=[...$('onlineBallotRows').querySelectorAll('[data-ballot-issue]')].map(input=>[input.dataset.ballotIssue,input.value.trim()]);
+ info.onlineNotice={ballotTitles:Object.fromEntries(titles.filter(([id,value])=>value&&original.has(id)&&value!==original.get(id)))};
+ storeMeetingDrafts();renderAgendaDraftStatus();$('onlineBallotStatus').textContent='表决票已保存。';dialog.close();
+};
+async function exportOnlineFile(payload,kind){
+ const response=await fetch('./api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,kind})});
+ const type=kind==='ballot'?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'application/zip';
+ await savePostDownload(response,[type]);
+}
+for(const [id,kind,statusId] of [['downloadOnlineBallot','ballot','onlineBallotStatus'],['downloadOnlineMaterials','online-materials','onlineMaterialsStatus']])$(id).onclick=async()=>{
+ const button=$(id),status=$(statusId),slot=activeAgenda;
+ button.disabled=true;status.textContent='正在生成文件…';
+ try{await agendaSave;await exportOnlineFile(agendaDraftPayload(slot),kind);status.textContent='文件已生成。'}
+ catch(error){status.textContent=error.message}
+ finally{button.disabled=false}
+};
+$('agendaPanel').addEventListener('click',async e=>{
+ const button=e.target.closest('[data-export]');
+ if(!button||button.disabled)return;
+ const kind=button.dataset.export,slot=activeAgenda,info={...meetings[slot]};
+ const message=$('exportMessage'),link=$('exportDownload');
+ if(!info.meetingDate){message.textContent='请先填写会议日期。';$('meetingDate').focus();return}
+ if(importingAgenda){message.textContent='议程正在保存，请稍后导出。';return}
+ const buttons=$('agendaPanel').querySelectorAll('[data-export]');
+ buttons.forEach(option=>option.disabled=true);
+ if(link.href)URL.revokeObjectURL(link.href);
+ link.removeAttribute('href');link.hidden=true;
+ message.textContent='正在生成文件…';
+ try{
+  await agendaSave;
+  const agenda=agendaItems(slot);
+  if(!agenda.length)throw new Error((slot==='current'?'当期':'下期')+'会议尚无议题，请先安排议程。');
+  info.meetingIssue=String(info.meetingIssue??'').trim();
+  const response=await fetch('./api/export',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...info,kind,agenda})})
+   .catch(()=>{throw new Error('暂时无法连接导出服务，请刷新页面后重试。')});
+  if(response.status===401)throw new Error('登录已失效，请重新登录后导出。');
+  if(!response.ok){
+   const error=await response.json().catch(()=>({}));
+   throw new Error(error.error||'导出服务返回错误（'+response.status+'）。');
+  }
+  const blob=await response.blob();const disposition=response.headers.get('Content-Disposition')||'';
+  const extension=kind==='zip'?'zip':'docx';
+  if(!blob.size||!blob.type.includes(extension==='zip'?'application/zip':'wordprocessingml.document'))throw new Error('导出服务未返回有效的会议材料。');
+  const encoded=disposition.match(/filename\*=UTF-8''([^;]+)/)?.[1];
+  const filename=encoded?decodeURIComponent(encoded):kind==='zip'?'总裁办公会议材料_'+info.meetingDate+'.zip':
+   noticeAttachmentName(info,extension,kind==='notes');
+  link.href=URL.createObjectURL(blob);link.download=filename;link.hidden=false;
+  message.textContent='已生成 '+filename;
+  link.click();
+ }catch(error){
+  message.textContent=error.message;
+ }finally{
+  buttons.forEach(option=>option.disabled=false);
+ }
+});
+for(const id of ['projectList','agendaZone']){
+ $(id).addEventListener('click',openFrom);
+ $(id).addEventListener('keydown',e=>{if(e.target.closest('input,button,label'))return;if(e.key==='Enter'||e.key===' '){e.preventDefault();openFrom(e)}});
+ $(id).addEventListener('dragstart',e=>{const row=e.target.closest('[data-id]');if(!row)return;draggedId=row.dataset.id;e.dataTransfer.setData('text/plain',draggedId);e.dataTransfer.effectAllowed='move'});
+}
+$('agendaZone').addEventListener('dragover',e=>{
+ e.preventDefault();const zone=$('agendaZone');zone.classList.add('over');
+ const target=e.target.closest('.agenda-item');const line=zone.querySelector('.drop-line')||document.createElement('div');line.className='drop-line';
+ if(target){const after=e.clientY>target.getBoundingClientRect().top+target.getBoundingClientRect().height/2;let next=after?target.nextElementSibling:target;if(next?.classList.contains('drop-line'))next=next.nextElementSibling;dropBeforeId=next?.classList.contains('agenda-item')?next.dataset.id:null;zone.insertBefore(line,after?target.nextSibling:target)}
+ else{dropBeforeId=null;zone.appendChild(line)}
+});
+$('agendaZone').addEventListener('dragleave',e=>{const zone=$('agendaZone');if(!zone.contains(e.relatedTarget)){zone.classList.remove('over');zone.querySelector('.drop-line')?.remove()}});
+$('agendaZone').addEventListener('drop',e=>{e.preventDefault();const zone=$('agendaZone');zone.classList.remove('over');zone.querySelector('.drop-line')?.remove();const id=draggedId||e.dataTransfer.getData('text/plain');if(dropBeforeId!==id)moveToAgenda(id,dropBeforeId);draggedId=null;dropBeforeId=null});
+$('approvedDropZone').addEventListener('dragover',e=>{if(activeList!=='approved'||!projects.some(x=>x.id===draggedId&&x.agenda))return;e.preventDefault();$('approvedDropZone').classList.add('return-over')});
+$('approvedDropZone').addEventListener('dragleave',e=>{if(!$('approvedDropZone').contains(e.relatedTarget))$('approvedDropZone').classList.remove('return-over')});
+$('approvedDropZone').addEventListener('drop',e=>{if(activeList!=='approved')return;e.preventDefault();$('approvedDropZone').classList.remove('return-over');moveBackToApproved(draggedId||e.dataTransfer.getData('text/plain'));draggedId=null;dropBeforeId=null});
+$('agendaZone').addEventListener('dragend',()=>{$('approvedDropZone').classList.remove('return-over');draggedId=null});
+let adminMaterialReplacement='',adminMaterialBusy=false;
+function acceptAdminMaterials(item){
+ const previous=projects.find(row=>row.id===item.id);
+ if(!previous||(item.materialVersion||0)<(previous.materialVersion||0))return;
+ const updated={...previous,...item};
+ projects=projects.map(row=>row.id===item.id?updated:row);
+ if(s?.id===item.id){
+  if(updated.status==='审核中'&&(s.status!==updated.status||(s.round||0)!==(updated.round||0)))$('reviewNote').value=updated.reviewNote||'';
+  s=updated;
+ }
+ render();
+}
+function refreshAdminMaterials(id){
+ if(adminMaterialBusy||importingAgenda)return;
+ return agendaSave.then(()=>apiJson('./api/projects?id='+encodeURIComponent(id)))
+  .then(item=>{acceptAdminMaterials(item);return item}).catch(()=>null);
+}
+async function changeAdminMaterials(work,message){
+ const item=s;
+ if(!item||item.submittedMeetingId||adminMaterialBusy)return;
+ adminMaterialBusy=true;render();
+ try{await work(item);if(s?.id===item.id)$('formMessage').textContent=message}
+ catch(error){if(s?.id===item.id)$('formMessage').textContent=error.message}
+ finally{adminMaterialBusy=false;render()}
+}
+$('fileNames').onclick=e=>{
+ const button=e.target.closest('[data-replace-material],[data-remove-material]');
+ if(!button||adminMaterialBusy)return;
+ if(button.dataset.replaceMaterial!==undefined){
+  adminMaterialReplacement=button.dataset.replaceMaterial;$('files').multiple=false;$('files').click();return;
+ }
+ const name=button.dataset.removeMaterial;
+ if(!confirm('移除附件「'+name+'」？'))return;
+ changeAdminMaterials(async item=>{
+  acceptAdminMaterials(await apiJson('./api/projects/action',{id:item.id,action:'remove-material',name}));
+ },'附件已移除。');
+};
+$('files').oncancel=()=>{adminMaterialReplacement='';$('files').multiple=true};
+$('files').onchange=async e=>{
+ const files=[...e.target.files],replace=adminMaterialReplacement;
+ adminMaterialReplacement='';e.target.value='';e.target.multiple=true;
+ if(!files.length)return;
+ if(files.some(f=>!['html','htm','doc','docx','ppt','pptx','pdf'].includes(f.name.split('.').pop().toLowerCase()))){alert('请选择页面列出的文件格式');return}
+ await changeAdminMaterials(async item=>{
+  for(const file of files){
+   const response=await fetch('./api/upload?'+new URLSearchParams({id:item.id,name:file.name,replace}),{method:'POST',body:file});
+   const result=await response.json();
+   if(!response.ok)throw new Error(result.error||'上传失败');
+   acceptAdminMaterials(result.project);
+  }
+ },'附件已上传。');
+};
+if(typeof window!=='undefined')window.addEventListener('focus',()=>{if(s&&!$('detailView').hidden)refreshAdminMaterials(s.id)});
+$('save').onclick=async()=>{try{const values=Object.fromEntries(reviewFields.map(key=>[key,$(key).value.trim()]));const updated=await apiJson('./api/projects/action',{id:s.id,action:'save',values});projects=projects.map(x=>x.id===updated.id?updated:x);loadProject(updated,true);$('formMessage').textContent='申报表已保存。'}catch(error){$('formMessage').textContent=error.message}};
+$('deleteProject').onclick=async()=>{
+ const item=s,button=$('deleteProject');
+ if(!item||item.submittedMeetingId||!confirm('删除「'+(item.values.title||'未命名事项')+'」？'+(item.agenda?'该事项也会移出会议议程。':'')))return;
+ button.disabled=true;
+ try{
+  await agendaSave;
+  await apiJson('./api/projects/action',{id:item.id,action:'delete'});
+  projects=projects.filter(project=>project.id!==item.id);
+  if(s?.id===item.id){s=projects[0];openProjectBoard(activeList)}
+  $('boardActionMessage').textContent='事项已删除。';
+  render();
+  globalThis.workbenchNotices?.refresh();
+ }catch(error){$('formMessage').textContent=error.message}
+ finally{button.disabled=false}
+};
+$('return').onclick=async()=>{try{const updated=await apiJson('./api/projects/action',{id:s.id,action:'return',round:s.round||0,reviewNote:$('reviewNote').value});projects=projects.map(x=>x.id===updated.id?updated:x);loadProject(updated)}catch(error){alert(error.message)}};
+$('approve').onclick=async()=>{
+ try{
+  const updated=await apiJson('./api/projects/action',{id:s.id,action:'approve',round:s.round||0,reviewNote:$('reviewNote').value});
+  projects=projects.map(x=>x.id===updated.id?updated:x);
+  if(s?.id===updated.id&&!$('detailView').hidden&&$('postView').hidden){
+   s=updated;openProjectBoard(activeList);
+  }else renderDashboard();
+  globalThis.workbenchNotices?.refresh();
+ }catch(error){alert(error.message)}
+};
+$('logout').onclick=async()=>{await apiJson('./api/logout',{});location.href='./index.html'};
+render();
+(async()=>{
+ const me=await apiJson('./api/me');$('secretaryIdentity').textContent='管理员 '+me.display_name+'　'+me.department;
+ projects=await apiJson('./api/projects');s=projects[0];render();
+ try{meetingNoticeOptions=await apiJson('./api/meeting-notice-options');renderMeetingNoticeControls();
+  for(const draft of Object.values(meetings))for(const key of ['mailDelivery','onlineMailDelivery'])if(draft[key]?.id)followMeetingMail(draft,key);
+ }catch(error){$('meetingPeopleSummary').textContent='无法读取出席名单，请刷新页面。'}
+ try{
+  agendaDrafts=await apiJson('./api/agenda-drafts');
+  for(const slot of Object.keys(agendaSlotNames)){
+   const version=agendaDrafts.find(draft=>draft.slot===slot&&draft.active);
+   if(version?.id===meetings[slot].draftVersionId)continue;
+   if(!version&&!meetings[slot].draftVersionId)continue;
+   meetings[slot]=emptyMeeting();
+   if(version)applyAgendaDraftFields(version);
+  }
+  draftsReady=true;storeMeetingDrafts();renderDashboard();
+ }catch(error){$('agendaDraftStatus').textContent='无法读取草稿，请刷新页面。'}
+})().catch(error=>{$('boardActionMessage').textContent=error.message});
+</script>
+</body></html>
