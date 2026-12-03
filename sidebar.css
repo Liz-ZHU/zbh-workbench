@@ -171,13 +171,15 @@ html:has(.workbench-ui),.workbench-ui{overflow-x:clip}
 .workbench-ui{--wb-list-back-inset:clamp(24px,3.5vw,44px)}
 .workbench-ui button.wb-list-back{
  --wb-button-fill:var(--wb-paper);--wb-hover-transform:none;
- position:fixed;z-index:40;right:calc(var(--wb-list-back-inset) + env(safe-area-inset-right,0px));bottom:calc(var(--wb-list-back-inset) + env(safe-area-inset-bottom,0px));
+ position:fixed;z-index:40;right:calc(var(--wb-list-back-inset) + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));
  display:inline-flex;align-items:center;justify-content:center;gap:8px;
  min-height:44px;margin:0;padding:7px 14px;border:1px solid var(--wb-rule);border-radius:10px;
  color:var(--wb-brand);box-shadow:var(--wb-float);font:600 14px/1.35 var(--wb-font);white-space:nowrap;
 }
 .wb-list-back>span{font-size:17px;line-height:1}
-.wb-list-detail::after{content:"";display:block;height:calc(52px + var(--wb-list-back-inset) + env(safe-area-inset-bottom,0px))}
+.workbench-ui:has(.wb-list-back:not([hidden], [hidden] *)) .workbench-masthead{
+ padding-inline-end:calc(var(--wb-list-back-inset) + 108px + env(safe-area-inset-right,0px));
+}
 .workbench-ui button.danger{--wb-button-fill:var(--wb-danger-bg);color:var(--wb-danger)}
 .workbench-ui button:is(.list-item,.example-link,.post-meeting):not(.on){--wb-button-fill:transparent}
 .workbench-ui button:is([data-post-open],.issue-title-button){--wb-button-fill:transparent;cursor:inherit}
